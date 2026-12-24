@@ -5,7 +5,11 @@ import me.usainsrht.utimber.UTimber;
 import me.usainsrht.utimber.event.TreeDestroyEvent;
 import me.usainsrht.utimber.model.DetectedTree;
 import me.usainsrht.utimber.model.Tree;
+import net.md_5.bungee.api.ChatMessageType;
+import net.md_5.bungee.api.chat.TextComponent;
+import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
+import org.bukkit.event.block.BlockDamageEvent;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -29,6 +33,33 @@ public class BreakListener implements Listener {
 
     public BreakListener() {
         plugin = UTimber.instance;
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onDamage(BlockDamageEvent e) {
+        Player player = e.getPlayer();
+
+        if (!player.isSneaking() || !plugin.getConfig().getBoolean("crouch_disable", true))
+            return;
+
+        if (!plugin.isTimberEnabled(player))
+            return;
+
+        String message = plugin.getConfig().getString("crouch_warning_message", "");
+        if (message == null || message.isEmpty())
+            return;
+
+        if (plugin.getConfig().getBoolean("require_tool", false)
+                && !TimberUtil.isTimberTool(player.getInventory().getItemInMainHand().getType())) {
+            return;
+        }
+
+        List<Tree> trees = TimberUtil.detectTree(e.getBlock());
+        if (trees == null || trees.isEmpty())
+            return;
+
+        player.spigot().sendMessage(ChatMessageType.ACTION_BAR,
+                TextComponent.fromLegacyText(ChatColor.translateAlternateColorCodes('&', message)));
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

@@ -1,5 +1,7 @@
 
 crouch_disable: true
+# Action bar warning shown when starting to break a potential tree while crouching. Leave empty to disable.
+crouch_warning_message: "&eTimber is disabled while sneaking"
 
 # Players listed here have timber disabled.
 timber_disabled: []
@@ -192,6 +194,24 @@ tree:
     leaf_distance_y: 2
     min_logs: 24
     min_leaves: 12
+    separate_leaves: false
+    diagonal_leaves: false
+  poplar:
+    logs:
+      - POPLAR_LOG
+      - STRIPPED_POPLAR_LOG
+    leaves:
+      - RED_POPLAR_LEAVES
+      - ORANGE_POPLAR_LEAVES
+      - YELLOW_POPLAR_LEAVES
+    sapling: POPLAR_SAPLING
+    log_distance_x: 3
+    log_distance_y: 11
+    large_log: false
+    leaf_distance_x: 5
+    leaf_distance_y: 4
+    min_logs: 6
+    min_leaves: 24
     separate_leaves: false
     diagonal_leaves: false
   large_spruce:
