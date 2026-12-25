@@ -1,0 +1,23 @@
+Cross-check: simulator vs the real plugin on a Paper server
+
+Server:   Paper 26.4 build 71 (paper-26.4-71.jar, sha256 78efd34434bddbce82c796b2a5829ecebe1a7ef96260ecb66d380e0da5c69ddd)
+Plugins:  UTimber 1.3.0 built from this repo (detection code of commit 455dde9, default config.yml)
+          XProbe (tools/xprobe): runs the same calls as BreakListener (TimberUtil.detectTree(block), first non-null
+          TimberUtil.detectTree(block, tree)) and writes every log and leaf it would remove
+World:    a copy of test world 2 (seed 20261225), imported by Paper from the vanilla 26.4 save
+Cut list: made by tools/CrossSim.java "plan" from the same world
+  S lines (detect only, world unchanged): 4162 tree bases in the inner part of these areas:
+          forest, dark_forest, pale_garden, cherry_grove, dappled_forest, mangrove_swamp, jungle, taiga,
+          snowy_taiga, old_growth_spruce_taiga, savanna
+  C lines (detect, then set every detected block and the cut block to air; cuts add up): 537 cuts that clear,
+          row by row, one whole area each of dappled_forest, taiga, savanna, mangrove_swamp, dark_forest
+
+Results by felled config (both sides):
+  spruce 1359, birch 772, dark_oak 534, oak 513, fancy_oak 471, mangrove 281, jungle 208, pale_oak 119, acacia 86,
+  poplar 83, large_spruce 77, red_mushroom 68, cherry 59, large_jungle 39, brown_mushroom 10, azalea 3, NONE 15,
+  trunk already gone (taken by an earlier cut) 2
+
+Simulator output (tools/CrossSim.java "sim") and Paper output (XProbe actual.txt), 4699 lines each:
+  sha256 simulator 774c282f7693f99e622b6e1d7e0cde239be0434d5364853c40dc629b05d841bc
+  sha256 paper     774c282f7693f99e622b6e1d7e0cde239be0434d5364853c40dc629b05d841bc
+  -> byte for byte identical: same tree config, same logs and same leaves (every coordinate) for every cut.

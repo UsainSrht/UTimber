@@ -23,16 +23,19 @@ public class RealTest {
     static class Agg {
         int cuts, felled, floatCuts, nbrLogCuts, nbrLeaf5Cuts, capCuts;
         long floating, nbrLogs, nbrLeaves, ownCanopy, ownLeft, nanos, maxNanos;
+        Left.Tally left = new Left.Tally();
         Map<String, Integer> configs = new TreeMap<>();
     }
 
     static class Clear {
         int trees, felled, takenEarlier, notFelled;
         long ownLogs, logsFloating, logsStanding, ownLeaves, leavesStay, ownCaps, capsLeft, capsFloating;
+        Left.Tally left = new Left.Tally();
         void add(Clear c) {
             trees += c.trees; felled += c.felled; takenEarlier += c.takenEarlier; notFelled += c.notFelled;
             ownLogs += c.ownLogs; logsFloating += c.logsFloating; logsStanding += c.logsStanding;
             ownLeaves += c.ownLeaves; leavesStay += c.leavesStay; ownCaps += c.ownCaps; capsLeft += c.capsLeft; capsFloating += c.capsFloating;
+            left.add(c.left);
         }
     }
 
@@ -107,19 +110,22 @@ public class RealTest {
             String type = g.type + (g.bases.size() > 1 ? " (2x2)" : "");
             for (long[] b : g.bases) {
                 Agg t = A_TYPE.computeIfAbsent(type, k -> new Agg());
-                cutOnce(ar, g, (int) b[0], (int) b[1], (int) b[2], t, area);
+                curWorld = worldName; curArea = areaName;
+                cutOnce(ar, g, (int) b[0], (int) b[1], (int) b[2], t, area, "single cut " + type);
             }
             long[] b = g.bases.get(0);
             int h = 0; while (w.get((int) b[0], (int) b[1] + h, (int) b[2]).equals(g.type)) h++;
-            if (h >= 4) cutOnce(ar, g, (int) b[0], (int) b[1] + 2, (int) b[2], B_TYPE.computeIfAbsent(type, k -> new Agg()), null);
+            if (h >= 4) cutOnce(ar, g, (int) b[0], (int) b[1] + 2, (int) b[2], B_TYPE.computeIfAbsent(type, k -> new Agg()), null, "2 above bottom " + type);
         }
 
         // C: clear the area, two orders
-        for (String order : new String[]{"row by row", "random"}) {
+        for (String order : new String[]{"row by row", "reverse", "random"}) {
             List<RealWorld.TreeBase> list = new ArrayList<>();
             for (RealWorld.TreeBase g : ar.trees) if (ar.inner(g.bases.get(0))) list.add(g);
             list.sort(Comparator.<RealWorld.TreeBase>comparingLong(g -> g.bases.get(0)[0]).thenComparingLong(g -> g.bases.get(0)[2]));
+            if (order.equals("reverse")) Collections.reverse(list);
             if (order.equals("random")) Collections.shuffle(list, new Random(areaKey.hashCode()));
+            curWorld = worldName; curArea = areaName; curOrder = order;
             Clear c = clear(ar, list, counted);
             C_AREA.computeIfAbsent(areaName + " | " + order, k -> new Clear()).add(c);
             C_TOTAL.computeIfAbsent((dim.equals("overworld") ? "overworld" : "nether") + " | " + order, k -> new Clear()).add(c);
@@ -215,10 +221,19 @@ public class RealTest {
         ar.owner.forEach((k, o) -> { if (!ar.wood.contains(k)) o.canopy.add(k); });
     }
 
-    static void cutOnce(Area ar, RealWorld.TreeBase g, int x, int y, int z, Agg t, Agg area) {
+    static String curWorld, curArea, curOrder;
+    static final Map<String, String> SEEDS = new HashMap<>();
+    static { SEEDS.put("server", "8675309"); SEEDS.put("server2", "20261225"); }
+    static final Map<String, List<String>> EXAMPLES = new TreeMap<>();
+    static int EXAMPLES_PER_LABEL = 3;
+
+    static String where() { return curWorld + " (seed " + SEEDS.getOrDefault(curWorld, "?") + ") " + curArea; }
+
+    static void cutOnce(Area ar, RealWorld.TreeBase g, int x, int y, int z, Agg t, Agg area, String label) {
         RealWorld.RW w = ar.w;
         long t0 = System.nanoTime();
-        DetectedTree d = Detect.breakBlock(w.block(x, y, z));
+        me.usainsrht.utimber.model.Probe.Res pr = me.usainsrht.utimber.model.Probe.breakBlock(w.block(x, y, z));
+        DetectedTree d = pr.detected;
         long dt = System.nanoTime() - t0;
         Set<Long> removed = new HashSet<>();
         removed.add(Detect.key(x, y, z));
@@ -236,6 +251,26 @@ public class RealTest {
             }
             for (long k : g.canopy) if (!removed.contains(k)) ownLeft++;
         }
+        Left.Tally lt = new Left.Tally();
+        Map<Long, Character> marks = new HashMap<>();
+        if (d != null) {
+            Set<Long> pre = Left.keys(pr.preDrop);
+            @SuppressWarnings("unchecked") Set<Long>[] ideal = new Set[1];
+            long orphanHere = 0, leftHere = 0;
+            for (long k : g.canopy) {
+                lt.own++;
+                if (removed.contains(k)) continue;
+                int r = Left.reason(k, pre, pr, ideal);
+                boolean orphan = Left.orphan(w, removed, k);
+                lt.left++; leftHere++;
+                if (orphan) { lt.orphan++; lt.orphanBy[r]++; orphanHere++; } else { lt.attached++; lt.attachedBy[r]++; }
+                marks.put(k, orphan ? Left.LETTER[r] : Character.toLowerCase(Left.LETTER[r]));
+            }
+            lt.unit(orphanHere, leftHere);
+            if (orphanHere > 0) example(label, ar, g, d, removed, marks, Detect.key(x, y, z),
+                    "felled as " + d.tree.name + " | cut at " + x + " " + y + " " + z + " | own canopy " + lt.own + ", left " + leftHere + ", orphaned " + orphanHere
+                            + " (N " + lt.orphanBy[0] + ", O " + lt.orphanBy[1] + ", R " + lt.orphanBy[2] + ")");
+        }
         int floating = d == null ? 0 : RealWorld.floatingCreated(w, ar.wood, removed, x, y, z, ar.minY);
         int caps = d == null ? 0 : RealWorld.floatingCaps(w, ar.wood, removed, x, y, z);
         for (Agg a : new Agg[]{t, area}) {
@@ -250,7 +285,26 @@ public class RealTest {
             a.nbrLeaves += nbrLeaves;
             if (caps > 0) a.capCuts++;
             a.ownCanopy += g.canopy.size(); a.ownLeft += ownLeft;
+            a.left.add(lt);
         }
+    }
+
+    /** picture of one tree as it was before, marked */
+    static void example(String label, Area ar, RealWorld.TreeBase g, DetectedTree d, Set<Long> removed, Map<Long, Character> marks, long cut, String info) {
+        List<String> ex = EXAMPLES.computeIfAbsent(label, k -> new ArrayList<>());
+        if (ex.size() >= EXAMPLES_PER_LABEL) return;
+        Set<Long> box = new HashSet<>(g.canopy);
+        ar.owner.forEach((k, o) -> { if (o == g && ar.wood.contains(k)) { box.add(k); marks.put(k, removed.contains(k) ? 'T' : 't'); } });
+        for (long k : g.canopy) marks.putIfAbsent(k, '+');
+        if (d != null) {
+            for (org.bukkit.block.Block b : d.logs) marks.putIfAbsent(Detect.keyOf(b), 'X');
+            for (org.bukkit.block.Block b : d.leaves) marks.putIfAbsent(Detect.keyOf(b), '%');
+        }
+        marks.put(cut, '*');
+        Map<Long, Integer> saved = new HashMap<>(ar.w.over);
+        ar.w.over.clear();
+        ex.add(label + " | " + where() + " | " + info + "\n" + Left.picture(ar.w, box, marks, 1));
+        ar.w.over.putAll(saved);
     }
 
     static Clear clear(Area ar, List<RealWorld.TreeBase> order, Set<RealWorld.TreeBase> counted) {
@@ -259,6 +313,8 @@ public class RealTest {
         Set<Long> wood = new HashSet<>(ar.wood);
         Set<Long> groundedBefore = groundedWood(ar, wood);
         Set<RealWorld.TreeBase> cleared = new HashSet<>();
+        Map<Long, Integer> reason = new HashMap<>();
+        Map<Long, Character> cutMarks = new HashMap<>();
         for (RealWorld.TreeBase g : order) {
             long[] cut = null;
             for (long[] b : g.bases) if (w.get((int) b[0], (int) b[1], (int) b[2]).equals(g.type)) { cut = b; break; }
@@ -266,31 +322,32 @@ public class RealTest {
             cleared.add(g);
             if (count) c.trees++;
             if (cut == null) { if (count) c.takenEarlier++; continue; }
-            DetectedTree d = Detect.breakBlock(w.block((int) cut[0], (int) cut[1], (int) cut[2]));
+            me.usainsrht.utimber.model.Probe.Res pr = me.usainsrht.utimber.model.Probe.breakBlock(w.block((int) cut[0], (int) cut[1], (int) cut[2]));
+            DetectedTree d = pr.detected;
             long ck = Detect.key((int) cut[0], (int) cut[1], (int) cut[2]);
-            w.setAir(ck); wood.remove(ck);
-            if (d == null && System.getProperty("why") != null) {
-                StringBuilder sb = new StringBuilder("WHY " + g.type + " " + cut[0] + " " + cut[1] + " " + cut[2] + " colH=" + g.column.size() + " nowCol=");
-                int h = 0; while (w.get((int) cut[0], (int) cut[1] + h, (int) cut[2]).equals(g.type)) h++; sb.append(h);
-                for (me.usainsrht.utimber.model.Tree t : me.usainsrht.utimber.TimberUtil.detectTree(w.block((int) cut[0], (int) cut[1], (int) cut[2]))) {
-                    me.usainsrht.utimber.model.TreeDetector td = new me.usainsrht.utimber.model.TreeDetector(w.block((int) cut[0], (int) cut[1], (int) cut[2]), t); td.start();
-                    try { java.lang.reflect.Field lf = td.getClass().getDeclaredField("logs"), vf = td.getClass().getDeclaredField("leaves"); lf.setAccessible(true); vf.setAccessible(true);
-                        sb.append(" | ").append(t.name).append(" L").append(((Set<?>) lf.get(td)).size()).append("/").append(t.minLogs).append(" V").append(((Set<?>) vf.get(td)).size()).append("/").append(t.minLeaves);
-                    } catch (Exception ex) { throw new RuntimeException(ex); }
-                }
-                int ownCan = 0, ownCanNow = 0; for (long k : g.canopy) { ownCan++; if (Detect.isCanopy(w.get(Detect.kx(k), Detect.ky(k), Detect.kz(k)))) ownCanNow++; }
-                sb.append(" ownCanopy ").append(ownCanNow).append("/").append(ownCan);
-                System.err.println(sb);
-            }
-            if (d == null) { if (count) c.notFelled++; continue; }
+            if (d == null) { if (count) c.notFelled++; w.setAir(ck); wood.remove(ck); cleared.remove(g); continue; }
             if (count) c.felled++;
-            for (Block b : d.logs) { long k = Detect.keyOf(b); w.setAir(k); wood.remove(k); }
-            for (Block b : d.leaves) w.setAir(Detect.keyOf(b));
+            cutMarks.put(ck, '*');
+            Set<Long> removed = Left.keys(d.logs);
+            removed.addAll(Left.keys(d.leaves));
+            removed.add(ck);
+            Set<Long> pre = Left.keys(pr.preDrop);
+            for (long k : pre) if (!removed.contains(k)) reason.merge(k, Left.NBR, Math::min);
+            // leftovers of every tree this cut touched, judged against this cut before the world changes
+            Set<RealWorld.TreeBase> touched = new HashSet<>();
+            touched.add(g);
+            for (long k : removed) { RealWorld.TreeBase o = ar.owner.get(k); if (o != null && ar.wood.contains(k)) touched.add(o); }
+            @SuppressWarnings("unchecked") Set<Long>[] ideal = new Set[1];
+            for (RealWorld.TreeBase tt : touched) for (long k : tt.canopy) {
+                if (removed.contains(k) || !Detect.isCanopy(w.get(Detect.kx(k), Detect.ky(k), Detect.kz(k)))) continue;
+                reason.merge(k, Left.reason(k, pre, pr, ideal), Math::min);
+            }
+            for (long k : removed) { w.setAir(k); wood.remove(k); }
         }
-        // what is left of the cleared trees
+        // what is left of the cleared trees (felled by their own cut or taken by an earlier cut)
         Set<Long> groundedAfter = groundedWood(ar, wood);
-        Set<Long> supported = supportedLeaves(ar, wood);
-        Set<Long> capsAttached = attachedCaps(ar, wood);
+        Map<RealWorld.TreeBase, long[]> perTree = new HashMap<>(); // orphan, left
+        Map<Long, Character> marks = new HashMap<>();
         for (Map.Entry<Long, RealWorld.TreeBase> e : ar.owner.entrySet()) {
             RealWorld.TreeBase g = e.getValue();
             if (!cleared.contains(g) || !counted.contains(g)) continue;
@@ -303,13 +360,36 @@ public class RealTest {
                     if (groundedAfter.contains(k)) c.logsStanding++;
                     else if (groundedBefore.contains(k)) c.logsFloating++;
                 }
-            } else if (Detect.isDecayingLeaf(orig)) {
-                c.ownLeaves++;
-                if (now.equals(orig) && supported.contains(k)) c.leavesStay++;
             } else if (Detect.isCanopy(orig)) {
-                c.ownCaps++;
-                if (now.equals(orig)) { c.capsLeft++; if (!capsAttached.contains(k)) c.capsFloating++; }
+                if (Detect.isDecayingLeaf(orig)) c.ownLeaves++; else c.ownCaps++;
+                c.left.own++;
+                long[] pt = perTree.computeIfAbsent(g, x -> new long[2]);
+                if (!now.equals(orig)) continue;
+                if (!Detect.isDecayingLeaf(orig)) c.capsLeft++;
+                int r = reason.getOrDefault(k, Left.REACH);
+                boolean orphan = Left.orphan(w, null, k);
+                c.left.left++; pt[1]++;
+                if (orphan) { c.left.orphan++; c.left.orphanBy[r]++; pt[0]++; if (!Detect.isDecayingLeaf(orig)) c.capsFloating++; }
+                else { c.left.attached++; c.left.attachedBy[r]++; if (Detect.isDecayingLeaf(orig)) c.leavesStay++; }
+                marks.put(k, orphan ? Left.LETTER[r] : Character.toLowerCase(Left.LETTER[r]));
             }
+        }
+        for (RealWorld.TreeBase g : cleared) if (counted.contains(g)) { long[] pt = perTree.getOrDefault(g, new long[2]); c.left.unit(pt[0], pt[1]); }
+        // pictures of the worst trees
+        List<Map.Entry<RealWorld.TreeBase, long[]>> worst = new ArrayList<>(perTree.entrySet());
+        worst.removeIf(e -> e.getValue()[0] == 0);
+        worst.sort((a, b) -> Long.compare(b.getValue()[0], a.getValue()[0]));
+        for (Map.Entry<RealWorld.TreeBase, long[]> e : worst) {
+            RealWorld.TreeBase g = e.getKey();
+            Map<Long, Character> m = new HashMap<>(cutMarks);
+            for (long k : g.canopy) { Character ch = marks.get(k); m.put(k, ch != null ? ch : '+'); }
+            Set<Long> removedView = new HashSet<>();
+            for (long k : g.canopy) if (!Detect.isCanopy(w.get(Detect.kx(k), Detect.ky(k), Detect.kz(k)))) removedView.add(k);
+            ar.owner.forEach((k, o) -> { if (o == g && ar.wood.contains(k) && !Detect.isWood(w.get(Detect.kx(k), Detect.ky(k), Detect.kz(k)))) removedView.add(k); });
+            long[] b = g.bases.get(0);
+            example("clear area (" + curOrder + ") " + g.type + (g.bases.size() > 1 ? " (2x2)" : ""), ar, g, null, removedView, m, Detect.key((int) b[0], (int) b[1], (int) b[2]),
+                    "tree at " + b[0] + " " + b[1] + " " + b[2] + " after the whole area was cleared | orphaned leaves " + e.getValue()[0]
+                            + " | picture: before clearing, marked with what happened (x/, = other trees, all of them were cut too)");
         }
         return c;
     }
@@ -386,25 +466,36 @@ public class RealTest {
     static String avg(long a, long b) { return b == 0 ? "0" : String.format(Locale.ROOT, "%.1f", (double) a / b); }
 
     static void header(String first) {
-        System.out.printf("%-34s %6s %7s %9s %9s %9s %9s %10s %10s %9s %9s %6s %6s  %s%n", first, "cuts", "felled", "floatLog%", "avgFloat",
-                "nbrLog%", "avgNbrLog", "nbrLeaf5+%", "avgNbrLeaf", "ownLeft%", "floatCap%", "avgMs", "maxMs", "configs");
+        System.out.printf("%-34s %6s %7s %9s %9s %9s %10s %10s %11s %8s %8s %-16s %9s %8s %-16s %9s %6s %6s  %s%n", first, "cuts", "felled", "floatLog%", "avgFloat",
+                "nbrLog%", "avgNbrLog", "avgNbrLeaf", "orphanCuts%", "avgOrph", "maxOrph", "why", "heldCuts%", "avgHeld", "why held", "floatCap%", "avgMs", "maxMs", "configs");
     }
     static void row(String k, Agg a) {
-        System.out.printf("%-34s %6d %7s %9s %9s %9s %9s %10s %10s %9s %9s %6.2f %6.1f  %s%n", k, a.cuts, pct(a.felled, a.cuts), pct(a.floatCuts, a.felled), avg(a.floating, a.floatCuts),
-                pct(a.nbrLogCuts, a.felled), avg(a.nbrLogs, a.nbrLogCuts), pct(a.nbrLeaf5Cuts, a.felled), avg(a.nbrLeaves, a.felled), pct(a.ownLeft, a.ownCanopy),
+        Left.Tally t = a.left;
+        System.out.printf("%-34s %6d %7s %9s %9s %9s %10s %10s %11s %8s %8d %-16s %9s %8s %-16s %9s %6.2f %6.1f  %s%n", k, a.cuts, pct(a.felled, a.cuts), pct(a.floatCuts, a.felled), avg(a.floating, a.floatCuts),
+                pct(a.nbrLogCuts, a.felled), avg(a.nbrLogs, a.nbrLogCuts), avg(a.nbrLeaves, a.felled),
+                Left.pct(t.unitsWithOrphan, t.units), Left.avg(t.orphan, t.units), t.maxOrphan, t.reasons(t.orphanBy),
+                Left.pct(t.unitsWithLeft - t.unitsWithOrphan, t.units), Left.avg(t.attached, t.units), t.reasons(t.attachedBy),
                 pct(a.capCuts, a.felled), a.nanos / 1e6 / Math.max(1, a.cuts), a.maxNanos / 1e6, Detect.fmtAll(a.configs));
     }
     static void clearHeader() {
-        System.out.printf("%-44s %6s %8s %13s %10s %13s %14s %14s %12s %13s%n", "", "trees", "felled", "takenByEarlier", "notFelled",
-                "logsFloating", "stumpsLeft", "leavesStay", "capsLeft", "capsFloating");
+        System.out.printf("%-44s %6s %7s %8s %9s %12s %9s %8s %-16s %10s %-16s %12s %11s%n", "", "trees", "felled", "takenBy", "notFelled",
+                "orphanTrees%", "orphans", "maxOrph", "why", "heldLeft", "why held", "logsFloating", "stumpsLeft");
     }
     static void clearRow(String k, Clear c) {
-        System.out.printf("%-44s %6d %8s %13s %10s %13s %14s %14s %12s %13s%n", k, c.trees, pct(c.felled, c.trees), pct(c.takenEarlier, c.trees), pct(c.notFelled, c.trees),
-                c.logsFloating + " (" + pct(c.logsFloating, c.ownLogs) + ")", c.logsStanding + " (" + pct(c.logsStanding, c.ownLogs) + ")",
-                c.leavesStay + " (" + pct(c.leavesStay, c.ownLeaves) + ")", c.capsLeft + " (" + pct(c.capsLeft, c.ownCaps) + ")", c.capsFloating + " (" + pct(c.capsFloating, c.ownCaps) + ")");
+        Left.Tally t = c.left;
+        System.out.printf("%-44s %6d %7s %8s %9s %12s %9s %8d %-16s %10s %-16s %12s %11s%n", k, c.trees, pct(c.felled, c.trees), pct(c.takenEarlier, c.trees), pct(c.notFelled, c.trees),
+                Left.pct(t.unitsWithOrphan, t.units), t.orphan + " (" + Left.pct1(t.orphan, t.own) + ")", t.maxOrphan, t.reasons(t.orphanBy),
+                t.attached + " (" + Left.pct1(t.attached, t.own) + ")", t.reasons(t.attachedBy),
+                c.logsFloating + " (" + pct(c.logsFloating, c.ownLogs) + ")", c.logsStanding + " (" + pct(c.logsStanding, c.ownLogs) + ")");
     }
 
     static void print() {
+        System.out.println("orphan = an own leaf (or wart/mushroom block) of a felled tree left with nothing holding it: no log within 6 leaf steps");
+        System.out.println("         (it hangs until it decays) or, for wart/mushroom blocks, no wood attached (floats forever). FAIL if > 0.");
+        System.out.println("held   = an own leaf left that a standing log still holds (a neighbour, or an unfelled part).");
+        System.out.println("why    = N neighbour rule (collected, then given to another log), O search order (the same search reaches it when every");
+        System.out.println("         search start runs on its own), R out of reach (outside the leaf_distance box or not connected through leaves)");
+        System.out.println();
         System.out.println("=== A. CUT AT EVERY BOTTOM LOG, PER TRUNK TYPE (each cut on an untouched world; rates over felled cuts) ===");
         header("trunk");
         A_TYPE.forEach(RealTest::row);
@@ -414,10 +505,10 @@ public class RealTest {
         System.out.println("\n=== B. CUT 2 BLOCKS ABOVE THE BOTTOM (stump stays) ===");
         header("trunk");
         B_TYPE.forEach(RealTest::row);
-        System.out.println("\n=== C. CLEAR EVERY TREE IN THE AREA ONE AFTER ANOTHER (cuts add up); what is left of the cleared trees ===");
-        System.out.println("felled = felled by its own cut; takenByEarlier = its trunk was already taken by a neighbour's cut; notFelled = timber did not trigger");
-        System.out.println("logsFloating / stumpsLeft: own logs left in the air / standing on the ground; leavesStay: own leaves that will never decay (still near a log);");
-        System.out.println("capsLeft / capsFloating: own wart and mushroom blocks left (they never decay) / of those, not attached to any wood");
+        System.out.println("\n=== C. CLEAR EVERY TREE IN THE AREA ONE AFTER ANOTHER (cuts add up); what is left of the felled trees ===");
+        System.out.println("felled = felled by its own cut; takenBy = its trunk was already taken by a neighbour's cut; notFelled = timber did not trigger (tree stays, not counted below)");
+        System.out.println("orphanTrees% = felled/taken trees with at least one orphaned own leaf at the end; orphans = orphaned own leaves (share of their canopy);");
+        System.out.println("heldLeft = own leaves left that a standing log (an unfelled tree, a tree outside the area) still holds");
         clearHeader();
         C_TOTAL.forEach(RealTest::clearRow);
         System.out.println();
@@ -427,5 +518,17 @@ public class RealTest {
         FALSE.forEach((k, v) -> { if (v[0] > 0) System.out.printf("%-34s tested %5d  triggered %4d  logs removed %5d%n", k, v[0], v[1], v[2]); for (int i = 0; i < 3; i++) tot[i] += v[i]; });
         System.out.printf("%-34s tested %5d  triggered %4d  logs removed %5d%n", "TOTAL", tot[0], tot[1], tot[2]);
         FALSE_EX.forEach(e -> System.out.println("  e.g. " + e));
+        writeExamples();
+    }
+
+    static void writeExamples() {
+        String f = System.getProperty("examples");
+        if (f == null) return;
+        try (PrintWriter p = new PrintWriter(new FileWriter(f))) {
+            p.println(Left.LEGEND);
+            p.println("Coordinates are real: open the world with that seed in 26.4 to look at the tree.");
+            p.println();
+            EXAMPLES.forEach((k, list) -> list.forEach(x -> { p.println(x); p.println(); }));
+        } catch (IOException e) { throw new UncheckedIOException(e); }
     }
 }

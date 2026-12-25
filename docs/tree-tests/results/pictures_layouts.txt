@@ -1,0 +1,630 @@
+legend: * cut block | T own log taken, t own log left | + own leaf taken | N/O/R own leaf LEFT and orphaned (N neighbour rule, O search order, R out of reach), n/o/r own leaf left but still held by a standing log | X other tree's log taken, x other log | % other tree's leaf taken, , other leaf | _ ground, ~ water
+
+centre cut acacia grid gap 0 | felled as acacia | cut at 0 64 0 | own canopy 10, left 3, orphaned 3 (N 0, O 3, R 0)
+  x -5..4 (left to right), z -2..6 (top to bottom)
+  y=70         y=69         y=68         y=67         y=66         y=65         y=64
+    %%%%%%%      %%X%%%%        %%%%%%      %%%%%       %%%
+    %%X%%%X      %%XX%X%%       X%XX%%     %%XXX%%     +%%XXX          XXX          XXX
+    %%%X%%%      %%X%X%%       %XXX%%%     %%XXX%%     ++TXTX          TTX          X*X
+    %%XX%%%      %%X%%%%       %XX%%%%     %%XTX%%     %%%XXX          XXX          XXX
+    %%%T%%%      %%%T%%%       %%T%%%%     %%%%%%%      %%%
+    %%%%%%%       %%%%%         %%%        %%%%%%%
+    %%%++++                                 %%%%%
+     ,,OOO
+
+centre cut acacia line gap 0 | felled as acacia | cut at 0 64 0 | own canopy 50, left 5, orphaned 5 (N 0, O 5, R 0)
+  x -6..6 (left to right), z -4..3 (top to bottom)
+  y=72            y=71            y=70            y=69            y=68            y=67            y=66
+                                                     %%% %%%        %%%%%%%%%
+                        %%+++          %%%%%         %%% %%%        %%X%%%X%%          %%%%%
+          +            %%%+++O      ++%%%%%%%        %%% %%%        %%%%%%%%%         X%%%X%%
+         +++        +++%%%%++O     +++%%%%%%%                        %%%%%%%          %%%%%%%         X   X
+        +++++       +++%%%T%+O     ++T%%%XT%%         T  T             TTX%%          %XTXX%%         XXTXX
+         +++        +++%%%%++O     +++%%%%%%%                         %%%X%          %%%%%%%%          X
+          +            %%%%%%O      ++%%%X%%%            X            %%%%           %%X%%%%%
+                        %%%%%         %%%%%%%                         %%%            %%%%%%%
+  y=65            y=64
+
+centre cut azalea_tree grid gap 0 | felled as azalea | cut at 0 64 0 | own canopy 20, left 2, orphaned 1 (N 0, O 0, R 1)
+  x -6..1 (left to right), z -3..3 (top to bottom)
+  y=71       y=70       y=69       y=68       y=67       y=66       y=65       y=64
+      % %%       %%%%      %%%%%      %%%%%        %%%       % %%
+   R  + %%     +%%%%%    n%%%%%%     %%%%%%      %%%%%       %%%%
+    ++ %%%    +%+%%XX   ,, %XXX%   ,,%%%XX%    ,%%%XXX      %%XXX        XXX        XXX
+    +++%%%    ++TT%%%    ,%%T%%%   ,,%%%TXX     %%%%TX    , %%XTX        XTX        X*X
+   + +%%%%     +%%%XX   , %%%%XX   ,xXX%%%%   ,,%X%XX%     %%X%XX        XXX        XXX
+    ++%%%%     ++%%XX    ,%%%X%%    ,%%%XX%   ,,%%%%%X      %%%%%
+      %%%%      %%%XX   , %%%XXX    ,%%%%%X    ,%%%%%%    ,%%%%%
+
+centre cut azalea_tree line gap 0 | felled as azalea | cut at 0 64 0 | own canopy 49, left 1, orphaned 1 (N 0, O 0, R 1)
+  x -3..3 (left to right), z -6..1 (top to bottom)
+  y=71      y=70      y=69      y=68      y=67      y=66      y=65      y=64
+
+centre cut azalea_tree line gap 2 | felled as azalea | cut at 0 64 0 | own canopy 40, left 2, orphaned 2 (N 0, O 1, R 1)
+  x -3..3 (left to right), z -6..1 (top to bottom)
+  y=69      y=68      y=67      y=66      y=65      y=64
+
+centre cut azalea_tree line gap 5 | felled as azalea | cut at 0 64 0 | own canopy 78, left 2, orphaned 2 (N 0, O 2, R 0)
+  x -3..3 (left to right), z -5..3 (top to bottom)
+  y=70      y=69      y=68      y=67      y=66      y=65      y=64
+
+centre cut cherry grid gap 0 | felled as cherry | cut at 0 64 0 | own canopy 51, left 8, orphaned 8 (N 0, O 8, R 0)
+  x -5..9 (left to right), z -4..4 (top to bottom)
+  y=74              y=73              y=72              y=71              y=70              y=69
+                         %%%              %%%%%%           %%%%%%%          %%%%X%%%          %%%XX%%%
+                         %%%%             %%%%%%%++     %%%%%%%%%%+++     %%%%%%%%%% +      %+%%%%X%%%
+        %%%            %%%%%%%++      %%%%%%%%%%%++O    %%%%%%%%%%%++O    %%%%%%%%%%%%%O    %%%%%%X%%%
+       %%%%%++      %+%%%%%%%%+++     %%%%%%%%%%%++O    %%%%%%%X%%%%%     %%%%%%XX%%%%%,    %%%%XXXX%%%%%,
+      +%%%%+++      %%%%%%%%%%+++     %%%%%%%%%%%++O    %%%%%TX%%%T%%     XTX%%TX%%TT%%,    %TX%XTX%%T%%%,
+      +%%% +++      %% %%%%%%%+++     %%%%%%%%%%%%+O    %%%%%%%%%%%%%O    %%%%%%X%%%%%%,    %%XX%%X%%%X%%,
+       %%               %%%%%%++      %%%%%%%%%%%%+O    %%%%%%X%%%%%%     %%%%%XX%%%%%%,    %%%%%XX%%%%%%,
+       %%%              %%%%%            %%%%%%%++      %%%%%%X%%%%%%     %%%%%X%%%%%%%     %%%%%%X%%%%%%
+       %%               %%%%%            %%%%%%%          %%%%%%%%        %%%%%%%%%%%%%       %%%%%%%%%%
+  y=68              y=67              y=66              y=65              y=64
+     %%X%%%              XX                 X
+     %%%%%             % X               % XX
+   %%%%%X%%            % %                 XX
+  %%%%%XXX %%%          XXXX   %          XXX               XXX               XXX
+  %TX%XTTTTT%%%      TTTTTX               XTX               XTX               X*X
+  %%%XX%X%%%X%%         XXXXXXX           XXX               XXX               XXX
+  %%%%%XX%%%%%%,         XX
+   %%%%%%%%%%%%         %   %  %          %      %
+      %%%%%
+
+centre cut cherry line gap 0 | felled as cherry | cut at 0 64 0 | own canopy 36, left 4, orphaned 4 (N 0, O 4, R 0)
+  x -6..9 (left to right), z -4..4 (top to bottom)
+  y=73               y=72               y=71               y=70               y=69               y=68
+       %%%%%             %%%%%%%            %%%X%%%            %%%X%%             %  X
+       %%%%%         ,, %%%%%%%%        ,,,%%%%%%%%%++     ,+ %%%%%%%%%%%        % % X%%%%%             %
+  ,,,%%%%%%          ,,,%%%%%%%%+++     ,,,%%%%%%%%%%%O    ,%%%%%%%%%%%%%     ,++ %%%X%%%%%%      +   % X%%%%%%
+  ,,,%%%%%%%%+       ,,,%%%%%%%%%++     ,,,%%%%%%%%%%%O    ,%%%%%%%%%%%%%,    ,+%%%%%%%%%%%%        +   %%%%%%%
+  ,,,%%%%%%%%++      ,,,%%%%%%%%%%+     x,,%X%%X%%%%%%O    xT%%XXTXXTTT%%,    xTTTXXTXXTXX%%,    xXXTTXTXXTX%%%
+  ,,,%%%%%%% +       ,,,%%%%%%%%%%+     ,,,%%%%%%%%%%%O    ,%%%%%%%%%%%%%,    ,++%%%%%%%%%%%,           X%%%%%%
+  ,, %%%%%%%         ,,,%%%%%%%%+++     ,,,%%%%%%%%%%%     ,%%%%%%%%%%%%%,    ,++%%%%X%%%%%%,      +%%%%X%%%%%
+       %%%%%         ,,,%%%%%%%%        ,,,%%%%%%%%++      ,++% %%X%%%%%+          % X %%%%           %    %%
+       %%%%%             %%%%%%%            %%%X%%%             %%X%%              %
+  y=67               y=66               y=65               y=64
+
+centre cut cherry line gap 10 | felled as cherry | cut at 0 64 0 | own canopy 307, left 5, orphaned 2 (N 0, O 2, R 0)
+  x -6..9 (left to right), z -4..4 (top to bottom)
+  y=74               y=73               y=72               y=71               y=70               y=69
+                                                       ,                 ,,                 ,,                  ,
+                                         ++++++++ +++  ,   , + +++++ +++ ,,   ,%+  +        ,,                  ,
+                      +++ ++++ ++++     ,+++++++++++++O,   ,%%+++++++++++,,   ,%%+++++++++++ ,   ,+      +    +
+   ++   ++   +       ,+++++++++++++     ,%++++++++++++o,   ,%%+++++++++++,,   ,%++++++++++++ ,   ,%  +   +      ,
+   +++ +++  +++      ,+++++++++++++     ,%++++++++++++o,   ,%T+++T++++T++,,   ,%TTT+T++++T++ ,   ,%  T T TTTT   ,
+   ++   +   +++      ,+++++++++++++     ,%++++++++++++o,   ,%%+++++++++++,,   ,%%+++++++++++,,   ,%      +     ,,
+                     ,+++++++++++++     ,%++++++++++++O    ,%%+++++++++++ ,   ,%%+++++ +++++,,   ,%  +    +  + ,,
+                                         +++ +++ ++++      ,%++++ ++ ++ + ,   ,   +   + +   ,,                 ,,
+                                                                          ,                 ,,                 ,,
+  y=68               y=67               y=66               y=65               y=64
+
+centre cut mangrove grid gap 0 | felled as mangrove | cut at 0 66 0 | own canopy 37, left 1, orphaned 1 (N 0, O 0, R 1)
+  x -3..5 (left to right), z -6..4 (top to bottom)
+  y=74        y=73        y=72        y=71        y=70        y=69        y=68        y=67        y=66        y=65
+                           _           _           _           _           _
+   +  +_         ++_      _+++ _      _ %+%_      _R_%__      _ _  _      _ _           _           __          _t
+   + +_         +++%_      _++  _      %%+%%_      _%%%__      _ _ __      ___ __      ___ __      __t _        _t
+  _++++%%     _++%%%%     _%%T%%%     %%%+%%%     %%%%%%%     %%%%%       %%%%_       %   __        _tx_        x x_
+  _%%+ %_%    % %+%%%%_   %%%%%%%%_   %%%T%%%%_   %%%%%%%%_   %%%%%%++_   %%%%%%%__   %%%_%% __    __tx  __     x    __
+    _%% %%     %%%%%%%    %%%%%X%%    %%X%X%%%_   %%XX%%%%_   X%X%%%++_   %XX%%%%%_   %%X_%%%%_   %_Xtx       %xXx_
+      %%_     %%%%%%%%    %%%%%%%     %%%T%%%%    %XXTX%%%_   %%XXXT++_   %%%XX%%%_   %%%TX%% _   %%x*Xx___   %%xxxxxx_
+      %%       % %%_%%    %%%%%%_%    %%%%%%%%_   %%%%%%% _   %%%%%%++_   %XX%%%%%_   %%X_%%  _   _xXXx_      xxxXx
+                +_  __    %%%_%%__    %%%%%%%_    %%%%%%%_    %%%%%%++    %%%%%%%_    %%%_%%%_    %%xt% __    %%xx_  _
+                                        __  _     %%%%  _     %%_%%__     _%%% __     %%% %__     %%x_ _       %x_%_
+                                                                                                   _x          _x
+  y=64
+
+centre cut mangrove line gap 5 | felled as mangrove | cut at 0 66 0 | own canopy 209, left 4, orphaned 3 (N 0, O 0, R 3)
+  x -6..4 (left to right), z -3..6 (top to bottom)
+  y=74          y=73          y=72          y=71          y=70          y=69          y=68          y=67
+                     _             ___           ___           ___           ___  ,        ___ _,        _   _
+      _+  RR        ++++__       +++++_      +++++_++_,    _++++++ _,    _+++++  _,    __   _+ _,   ,,,_  _  _,
+       + +        + +++++       +++++++ _    +++++++++,     ++++++_,,     ++++++_ ,   , %  +  _ _   ,     _ _ ,
+       +++++     +++++++++     +++++TT++%   _++T++T+++,   _ ++T+T++_,   _ +++TT+__,   ,,  ++T+ _,   ,,, _ T __,
+      R_+++      +++ ++++      +++++++++%    +++++T++ ,   _++++++++_,   _n++++++ _,   ,,,+_+   _,   ,,       _,
+      _++++_       +++++++     +++++++++,    ++++++++_,    ++++++++_,     ++++++__,   ,,  +++  _,   ,,       _
+                   __+_ __       _+ ++__       _+++++_,      _+_+  _,      _ _+  _,   _    _   _    _    _   _
+                                     _  ,          _             _  ,          _             _
+
+centre cut pale_oak grid gap 0 | felled as pale_oak | cut at 0 64 0 | own canopy 50, left 3, orphaned 3 (N 0, O 3, R 0)
+  x -2..5 (left to right), z -3..7 (top to bottom)
+  y=70       y=69       y=68       y=67       y=66       y=65       y=64
+  %%%%       %%%%%      _ %%%      _          _          _          _
+  X%%%       XXX%%      XXX%%+     XXX_       XXX_       XX__       XX_
+  X%%%       XXX%%+     XXXT+++    XX_T  _    XXXT  _    XX T  _    XX _  _
+  %%%%_      %%%%%++    %%%+T++       _T        TT         TT         *T
+  X%%%%      X%%%+++    XT+++++    XTTT  _     TTT         TT         TT
+  XXX%%+     XXTT+++    X_TT++_    XXTT __    XX_T _     XX_  _     XX_
+  XX%%%+     XXTT+++    XXTT++     XX         XX         XX         XX
+  %%%%+      %%+++++    %%++++
+  %%%%       %%+++      %%++++       _
+             ,,OOO        _
+
+centre cut pale_oak grid gap 2 | felled as pale_oak | cut at 0 64 1 | own canopy 73, left 7, orphaned 5 (N 0, O 5, R 0)
+  x -4..5 (left to right), z -6..4 (top to bottom)
+  y=74         y=73         y=72         y=71         y=70         y=69         y=68         y=67         y=66
+
+centre cut pale_oak line gap 0 | felled as pale_oak | cut at 0 64 1 | own canopy 96, left 9, orphaned 3 (N 0, O 3, R 0)
+  x -4..5 (left to right), z -6..5 (top to bottom)
+  y=72         y=71         y=70         y=69         y=68         y=67         y=66         y=65         y=64
+
+centre cut pale_oak line gap 10 | felled as pale_oak | cut at 0 64 0 | own canopy 127, left 5, orphaned 5 (N 0, O 5, R 0)
+  x -4..7 (left to right), z -4..5 (top to bottom)
+  y=71           y=70           y=69           y=68           y=67           y=66           y=65           y=64
+
+centre cut pale_oak line gap 2 | felled as pale_oak | cut at 0 64 0 | own canopy 61, left 6, orphaned 5 (N 0, O 5, R 0)
+  x -4..4 (left to right), z -4..7 (top to bottom)
+  y=73        y=72        y=71        y=70        y=69        y=68        y=67        y=66        y=65        y=64
+                                      ,,,
+                   %%%,   ,,   ++%,   ,,,,%       ,,,,
+         %,       %%%%,   ,,, +%%%,   ,,,,%       ,,,,
+        %%,   ,,,,%%%%,   ,,,,+%T%,   xx,,% T     xx,,  T     x     T     x
+      +%%%,   ,,,+%%%Xx   ,,,%+%%Xx   xx,,%  Xx   xx,%TT  x   xx  TT  x   xx  TT  x   xx  TT  x   xx  TT  x   xx  *T  x
+     ++%%%,   ,,++%%%Xx   ,,%++%,,x   ,,,%TT  x   ,,,%TT  x   xx  TT  x   xx  TT  x   xx  TT  x   xx  TT  x   xx  TT  x
+    ++++%,,   ,+++TT%,,   ,%%TTT,xx   ,,%TTT xx   ,,%T   x
+    +++++,,    +++TT%,,   ,+++TT%,,   ,,%         ,,
+     ++++      ++++%%,,   , ++++%,,               ,
+      ++        +++++       +++++n
+                OOOOO
+
+centre cut pale_oak line gap 5 | felled as pale_oak | cut at 0 64 0 | own canopy 125, left 5, orphaned 5 (N 0, O 5, R 0)
+  x -4..7 (left to right), z -4..5 (top to bottom)
+  y=70           y=69           y=68           y=67           y=66           y=65           y=64
+
+centre cut poplar grid gap 10 | felled as poplar | cut at 0 64 0 | own canopy 312, left 6, orphaned 5 (N 0, O 5, R 0)
+  x -7..7 (left to right), z -7..7 (top to bottom)
+  y=72              y=71              y=70              y=69              y=68              y=67
+       ,,,                ,,
+        ,,                                                    O
+                                            ++               ++++               ++
+                         +++               ++++             ++++++             +++
+       +++              ++++              ++++++           ++++++++           ++++++
+      +++++            +++++++           ++++++++         +++++T++++          +++++++              +
+      ++++++           ++++++++         ++++++++++       O+++++T+++++       ++++++++++           ++T+
+  ,   +++++++          ++++T+++         +++++T+++++ ,    O+++TTTTT+++O      +++++T+++++           TT+
+  ,    ++++++           ++++++++         +++++++++  ,      ++++T+++++O       ++++++++++           +T++
+        +++++            +++++++          ++++++++         ++++T+++++         +++++++              ++
+         +++              +++++            ++++++           ++++++++           ++++++
+                           %%                +++             ++++++             ++++
+        ,,,,              ,,,,               %%               ++++               ++
+       ,,,,,,            ,,,,,,             ,,,,               ,o
+      ,,,,,,,,           ,,,,,,            ,,,,,,
+  y=66              y=65              y=64
+
+centre cut poplar grid gap 2 | felled as poplar | cut at 0 64 0 | own canopy 87, left 16, orphaned 13 (N 0, O 13, R 0)
+  x -8..4 (left to right), z -5..8 (top to bottom)
+  y=74            y=73            y=72            y=71            y=70            y=69            y=68
+                         %%             %%%%%          %%%%%%          ,,,,,,            ,,,,%            ,,
+        ++             %%%%%            %%%%%         %%%%%%%%        ,,,,,,,,,        ,,,,,,%           ,,,,,
+        +++           %%%%%%          %%%%X%%%       +%%%%T%%%%      n,,,,x,,,,       ,,,,x,,%,         ,,xx,,,
+      ++++++         +%%%%%%%%       +%%%%%%%%%     O+%%%%T%%%%     O+%%,,,,,%,      n,,,,,,%%,         ,,x,,,,
+      +++++++%       ++++++++%%      +++%%%%%%%    OO+%%%%T%%%%    OO%%%%%%%%%,     O%%%%%%%%X,        ,,,,%,,,
+       ++++++%%      +++++++%%%     O+++++T%%%%    OO%%TTTTTTT%    O,%%%%%T%%X,     ,%%%%%T%XXx       ,,%%TT,x,
+       +++++%%,       +++++%%%,      %%%++%%%%,     ,%%%%%T%%%%     ,,,,%%%%%%,      ,,,,%%%%X,      ,,,%%T%,,,
+        +++%%%,        n+++%%%,       ,,%%%%%X,      ,,,%%T%%%,      ,,,,%%%%%%     ,,,,,,%%%X%     ,,,,,%%%,,,
+         %%%%%,         ,%%%%X,       ,,,%%%XXx      ,,,,%T%%X,     ,,,x,,%%%X%    ,,,,x,,%%%X%    ,,,,x,,%,,x,
+          %,,,,          %%,,,,       , ,%%,,x,      ,,,,%%%,,,     ,,,,,,%,,,,    ,,,,,,,,,,x,    ,,,,,,,%   ,
+          %,,,            %,,,,          %%,,,,      ,,, %%%,,,      ,,,,,%,,,,     ,,,,,,,,,,,     ,,,,,,
+           ,,,             ,,,,           ,,,,,          ,,,,,,       ,  ,,,,,       ,,,, ,,          ,,,
+                            ,,             ,,,            O,,,,           O,,,        ,,              ,
+                                            ,,
+  y=67            y=66            y=65            y=64
+                                                       ______ _
+                                                        __ __
+         _x               x               x            ___x____
+             ,                                        _  ___ __
+           ,,x,                                    _    _______
+       ,% T%,xx           T  x            T  x        ____*__x_
+      ,,,%  ,,,        ,,                          ____________
+      ,,,,%  ,,       ,x,,                         ____________
+    ,,,x,,,  x       ,xxx    x         x     x     __ _x_____x_
+    ,,,,,,           ,,x,                            _____ ____
+     ,,,,             ,,                           _ ____  __ _
+      ,,                                                _
+                                                         ___
+
+centre cut poplar line gap 10 | felled as poplar | cut at 0 64 0 | own canopy 425, left 27, orphaned 21 (N 0, O 21, R 0)
+  x -7..7 (left to right), z -8..8 (top to bottom)
+  y=72              y=71              y=70              y=69              y=68              y=67
+
+centre cut poplar line gap 5 | felled as poplar | cut at 0 64 0 | own canopy 328, left 12, orphaned 7 (N 0, O 7, R 0)
+  x -5..7 (left to right), z -7..7 (top to bottom)
+  y=76            y=75            y=74            y=73            y=72            y=71            y=70
+
+centre cut tall_mangrove grid gap 0 | felled as mangrove | cut at 0 71 0 | own canopy 8, left 1, orphaned 1 (N 0, O 0, R 1)
+  x -3..5 (left to right), z -3..5 (top to bottom)
+  y=82        y=81        y=80        y=79        y=78        y=77        y=76        y=75        y=74        y=73
+  %%%%%       %%X%%_      %%%%%%%     %%X%%%_     %%%%%%%_    %%%%X%%_    _%%%X%%_%   %%%%%%%%%   %%%%%%%%%   % %%%%%%%
+  %%%%_        _%%%%%     %%X%%%%     %%%%%%%     %%X%%%%     %%%%%%%%%   %%%%X%%%%   %%%%X%%%%   %%%%%%%%%   %_%%%%%%%
+   %X%%%      %%X%%%%_    %%X%%%+_    %%X%%%%_    X%X%X%__    %XX%X%%_%   X%XXX%%%%   %XXXX%%%X   %%XXX%%X%   %%XXX%X%%
+  _%_%%       %%%+%%+     %_%TT%%     %%%T%%%     %%%TX%%     %%%T%%%%%   %%%T%%%%%   XT%X%%%%%   %XXTX%%%%   %%XXX%%%%
+  , %%+++_      %%%%%_    %%%%%%%_    %%%%X%%_    %%%%%%%_    %%%%%%%%_   %%XX%%%%%   %%X%%X%%%   %%X%X%%%%   %%XX%%%%%
+    %%+ _      R_%%%%        %%%%_     _%%%%%_    %_%%%%%_    %%%%%%%%    %%%%%%%%_   %%%%%%%__   %%%%%%%%_   %%%%%%%__
+                ,   %        %% _       %%%%_      %%%%%_     _%%%%%_     %%%%%%_%    __%%%%%     %%%%%%%%    ___%%%%
+                              _          __          __          __          __          __          __          __ _
+
+centre cut tall_mangrove grid gap 2 | felled as mangrove | cut at 0 69 0 | own canopy 202, left 1, orphaned 1 (N 0, O 0, R 1)
+  x -5..8 (left to right), z -7..7 (top to bottom)
+  y=81             y=80             y=79             y=78             y=77             y=76             y=75
+                                                                          _                _                _  _
+           _                _                _           _+ R             ++               +++,            +++%,
+             _                _           _    _         ++_             +++%   ,         +++%,,,        _%%+%%,_,,,
+                                       _++,,            +++,             ++%+,_ ,         +%T%,,,,_     %%_%%%%,,,,,
+          x            ++_ x __        +++,,x __        +++,,x ___       ++%,,x,,__       +%%%,x,,,_     %%%%TX,xx,,_
+           _          ++++ ,,,,        ++++,,,+++    _ _++T+,_++++    _ _+++%,,,,,,    _ _,%%%,,,,,_    _ _%%%%,,,,,_
+          _, ++       _+++ ,,+++       ++++,,++++    ,,,++++,+++++     ,,%+T%+%%+++      ,,%%%%%%%%+    ,,,%+%%%,,,,
+           ++_+       +_    +++       _+_+++++T++      ,++++++TT++    ,,,+%T++TT+++    ,,,,%T+TT+++_    ,,,%+TTT+%%
+           +++_            +++++    ,  ,%++ +++++     ,,,%++++++++     ,,,%++++++++    ,,x,,%+++++%,,    ,,,%%%%,,__,,
+           ++_       ,,    _++_     ,,, ,_+++++++     _,,,+++++++     ,,,,,%%%++++     ,,,,,,,%+++,,,   ,,x,,,,%,,,,,,
+                   ,,,,             ,,,,,   _   _     ,x,,   _   _    ,,x,,, ,_   _    ,,x,,,,,__ ,,,   ,,x,,x,,,,, ,,
+                   _,,              _, ,,            ,,,,,            ,,,,,,,          ,,x,,, ,    _,   ,,,,,,,  ,_,,_
+                     ,               _,,,             _,,,            ,,,,, _          ,,,,,,,      ,   ,,x,,,,_  , _,
+                   _ ,              , ,__            ,,,,_            ,,,,,            _,x,,_       _   ,,,,,__      _
+                   ,_,,,             ,,,,            ,,,,_            ,,x,,            ,,,,,            ,,,,
+  y=74             y=73             y=72             y=71             y=70             y=69             y=68
+      _  _             _  _                _                _
+       %%__             _  __            _  __            _  __          _ _  __          _ _  __          _ _  x
+   _%%%%%_,,,,      %%%%% ,,,,,      %%%%%,_,,,,     %%%%%  _ ,,      %%%%% ,_  _      %%%    _x                x
+  %%%%%%%,,,,,     _%%%%%,_,,,,     %%%%%%,__,,,     %%%%%%,_x, _     %%%%%%,_x  _     %%%    _x  _     _%   t _   _
+  _%%%%X%,x,,,_    %%X%X%,,xx,,_    %%XXX_,,x_,,_    %%XX%%xxxx,,_    %XX%%_x xx  _    %%X% tx  xx _    %%X_ tx   x
+  %%%%%T%,,,,,_     _%%%%%,,,,,_    %_%%%%%,,,, _    _%%%%%%_x        %%%%%+%_x        %%%% t _x        %%%%   _
+  %_%%%+%%,,,,      %%%%T%%,,,,     % %%%%+%,,,        %%%%+%,__      %%%%__   __       %% _t  x__       %x%_    __
+  , ,%+TT%,,_ __    __++T%,,,, __   ,_,%+TT%,,, __    ,,, T%+,,, __   %%,%%T_+,_  __    _x%t*ttx__ _     _x tt  ttt
+  ,,,,,%%,,,, ,,   _, _%%,,x,,,,,   ,,,,%+%,,,,,,,   ,,,,%+%,,,,,,    ,,x,  %,,,,      , x  t ,x,,            ,,x,
+   ,,,,,%,,,,,,,    ,,,,%,,,,,,,,   _,,,,%,,x,,,,,   ,,x,,+,,,,,_,_    ,x,,+,,,,,,,    ,_,,_t,, , _     __ _ ,,,,,_
+  _,x,x,,,,,,,,x   _,xx,,,,x,,,x,   ,,x,, _,x,,x,,    ,x,,_,,x,x,,    _xxxx_,,xx,,_    xxx xt,,x,, _        xx_xx,_ _
+  ,,x,,,,,, _,,,   _,,,,,,,,,,,,,    ,,,,_  ,_,,,,   ,,,,,  ,,,,,,_    ,x,, _,,,,,       x  t,,,,,,          ,,,_,
+  ,,,,,,,_ , ,,,    ,,_,,,_ _,,,,     ,,,  _ ,,,,    ___    _, ,,,    __   _  ,        __x  t,,,,       __   t,,,,
+  ,_,,___      _    _  ,__     __    __ ___    ___    __ ___   ___     __ _     ___      x _     ___        _     __
+                                                                                         x                x
+  y=67             y=66             y=65             y=64
+
+centre cut tall_mangrove line gap 10 | felled as mangrove | cut at 0 69 0 | own canopy 346, left 1, orphaned 1 (N 0, O 0, R 1)
+  x -7..4 (left to right), z -5..8 (top to bottom)
+  y=84           y=83           y=82           y=81           y=80           y=79           y=78           y=77
+
+centre cut warped_fungus line gap 0 | felled as large_warped_fungus | cut at 0 64 -1 | own canopy 225, left 19, orphaned 19 (N 0, O 19, R 0)
+  x -5..5 (left to right), z -5..5 (top to bottom)
+  y=76          y=75          y=74          y=73          y=72          y=71          y=70          y=69
+
+clear all (forward) acacia grid gap 0 | trees 9, felled 1, taken by earlier cuts 8, not felled 0 | orphaned leaves 6 (N 0, O 6, R 0) | picture: the layout before clearing, marked with what happened
+  x -6..7 (left to right), z -7..6 (top to bottom)
+  y=73             y=72             y=71             y=70             y=69             y=68             y=67
+
+clear all (forward) acacia line gap 0 | trees 5, felled 1, taken by earlier cuts 3, not felled 1 | orphaned leaves 5 (N 0, O 5, R 0) | picture: the layout before clearing, marked with what happened
+  x -7..7 (left to right), z -5..6 (top to bottom)
+  y=72              y=71              y=70              y=69              y=68              y=67
+
+clear all (forward) acacia line gap 5 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 1 (N 1, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -16..15 (left to right), z -5..5 (top to bottom)
+  y=71                               y=70                               y=69
+
+clear all (forward) azalea_tree grid gap 10 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 11 (N 0, O 0, R 11) | picture: the layout before clearing, marked with what happened
+  x -14..18 (left to right), z -14..17 (top to bottom)
+  y=71                                y=70                                y=69
+
+clear all (forward) azalea_tree grid gap 5 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 5 (N 1, O 1, R 3) | picture: the layout before clearing, marked with what happened
+  x -11..9 (left to right), z -9..11 (top to bottom)
+  y=71                    y=70                    y=69                    y=68                    y=67
+
+clear all (forward) azalea_tree line gap 0 | trees 5, felled 1, taken by earlier cuts 3, not felled 1 | orphaned leaves 1 (N 0, O 0, R 1) | picture: the layout before clearing, marked with what happened
+  x -8..4 (left to right), z -6..3 (top to bottom)
+  y=71            y=70            y=69            y=68            y=67            y=66            y=65
+
+clear all (forward) azalea_tree line gap 10 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 8 (N 0, O 0, R 8) | picture: the layout before clearing, marked with what happened
+  x -29..25 (left to right), z -7..7 (top to bottom)
+  y=71                                                      y=70
+
+clear all (forward) azalea_tree line gap 2 | trees 5, felled 4, taken by earlier cuts 0, not felled 1 | orphaned leaves 2 (N 0, O 0, R 2) | picture: the layout before clearing, marked with what happened
+  x -9..10 (left to right), z -7..3 (top to bottom)
+  y=70                   y=69                   y=68                   y=67                   y=66
+
+clear all (forward) azalea_tree line gap 5 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 3 (N 1, O 0, R 2) | picture: the layout before clearing, marked with what happened
+  x -18..15 (left to right), z -7..6 (top to bottom)
+  y=71                                 y=70                                 y=69
+
+clear all (forward) birch grid gap 0 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 12 (N 12, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -4..4 (left to right), z -4..4 (top to bottom)
+  y=71        y=70        y=69        y=68        y=67        y=66        y=65        y=64
+
+clear all (forward) birch grid gap 2 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 12 (N 12, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -6..6 (left to right), z -6..6 (top to bottom)
+  y=71            y=70            y=69            y=68            y=67            y=66            y=65
+
+clear all (forward) birch line gap 0 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 9 (N 9, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -5..5 (left to right), z -3..3 (top to bottom)
+  y=71          y=70          y=69          y=68          y=67          y=66          y=65          y=64
+
+clear all (forward) birch line gap 2 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 8 (N 8, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -9..9 (left to right), z -3..3 (top to bottom)
+  y=71                  y=70                  y=69                  y=68                  y=67
+
+clear all (forward) cherry grid gap 0 | trees 9, felled 1, taken by earlier cuts 8, not felled 0 | orphaned leaves 8 (N 0, O 8, R 0) | picture: the layout before clearing, marked with what happened
+  x -8..9 (left to right), z -10..9 (top to bottom)
+  y=74                 y=73                 y=72                 y=71                 y=70
+
+clear all (forward) cherry grid gap 10 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 13 (N 6, O 7, R 0) | picture: the layout before clearing, marked with what happened
+  x -20..18 (left to right), z -15..18 (top to bottom)
+  y=74                                      y=73
+
+clear all (forward) cherry grid gap 2 | trees 9, felled 5, taken by earlier cuts 0, not felled 4 | orphaned leaves 8 (N 0, O 8, R 0) | picture: the layout before clearing, marked with what happened
+  x -7..12 (left to right), z -11..10 (top to bottom)
+  y=74                   y=73                   y=72                   y=71                   y=70
+
+clear all (forward) cherry line gap 10 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 12 (N 3, O 9, R 0) | picture: the layout before clearing, marked with what happened
+  x -31..30 (left to right), z -7..6 (top to bottom)
+  y=74
+
+clear all (forward) cherry line gap 5 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 26 (N 7, O 19, R 0) | picture: the layout before clearing, marked with what happened
+  x -16..21 (left to right), z -9..9 (top to bottom)
+  y=74                                     y=73
+
+clear all (forward) crimson_fungus grid gap 0 | trees 9, felled 1, taken by earlier cuts 6, not felled 2 | orphaned leaves 87 (N 61, O 26, R 0) | picture: the layout before clearing, marked with what happened
+  x -4..5 (left to right), z -4..5 (top to bottom)
+  y=76         y=75         y=74         y=73         y=72         y=71         y=70         y=69         y=68
+
+clear all (forward) crimson_fungus grid gap 2 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 2 (N 2, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -6..6 (left to right), z -6..7 (top to bottom)
+  y=80            y=79            y=78            y=77            y=76            y=75            y=74
+
+clear all (forward) crimson_fungus line gap 0 | trees 5, felled 2, taken by earlier cuts 3, not felled 0 | orphaned leaves 4 (N 0, O 0, R 4) | picture: the layout before clearing, marked with what happened
+  x -5..5 (left to right), z -3..3 (top to bottom)
+  y=74          y=73          y=72          y=71          y=70          y=69          y=68          y=67
+
+clear all (forward) crimson_fungus line gap 2 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 1 (N 1, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -9..9 (left to right), z -4..4 (top to bottom)
+  y=80                  y=79                  y=78                  y=77                  y=76
+
+clear all (forward) crimson_fungus line gap 5 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 14 (N 0, O 14, R 0) | picture: the layout before clearing, marked with what happened
+  x -15..17 (left to right), z -5..5 (top to bottom)
+  y=88                                y=87                                y=86
+
+clear all (forward) fancy_oak grid gap 2 | trees 9, felled 6, taken by earlier cuts 0, not felled 3 | orphaned leaves 2 (N 2, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -10..6 (left to right), z -8..10 (top to bottom)
+  y=78                y=77                y=76                y=75                y=74                y=73
+
+clear all (forward) fancy_oak line gap 0 | trees 5, felled 1, taken by earlier cuts 4, not felled 0 | orphaned leaves 1 (N 0, O 1, R 0) | picture: the layout before clearing, marked with what happened
+  x -6..7 (left to right), z -5..6 (top to bottom)
+  y=77             y=76             y=75             y=74             y=73             y=72             y=71
+
+clear all (forward) fancy_oak line gap 2 | trees 5, felled 4, taken by earlier cuts 0, not felled 1 | orphaned leaves 1 (N 1, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -9..9 (left to right), z -4..7 (top to bottom)
+  y=78                  y=77                  y=76                  y=75                  y=74
+                                                                               ,                 ,,,,,,,
+                                                                              ,,,                 ,+,,,,
+                             +++                   ++++++                ++++++,                  +++,,,
+        +                   ++++++                ++++++++              ++++++++                +++++++
+       +++                  +++++++               ++++++++             +++++++++             +++T+++++++
+        +                   ++++++                ++++++++            ++++++++++            +++++++++++
+                             +++                 ++++++++             +++++++++             ++++++++++
+                                                  +                   +++++  +              ++++++++++
+                                                                       +++                   ++++++++
+                                                                                                +
+
+clear all (forward) huge_red_mushroom grid gap 2 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 24 (N 24, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -6..6 (left to right), z -6..6 (top to bottom)
+  y=76            y=75            y=74            y=73            y=72            y=71            y=70
+
+clear all (forward) huge_red_mushroom line gap 0 | trees 5, felled 3, taken by earlier cuts 2, not felled 0 | orphaned leaves 18 (N 18, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -4..5 (left to right), z -3..3 (top to bottom)
+  y=76         y=75         y=74         y=73         y=72         y=71         y=70         y=69         y=68
+
+clear all (forward) huge_red_mushroom line gap 2 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 9 (N 9, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -9..9 (left to right), z -3..3 (top to bottom)
+  y=72                  y=71                  y=70                  y=69                  y=68
+
+clear all (forward) jungle_tree grid gap 0 | trees 9, felled 5, taken by earlier cuts 4, not felled 0 | orphaned leaves 27 (N 23, O 0, R 4) | picture: the layout before clearing, marked with what happened
+  x -4..4 (left to right), z -4..4 (top to bottom)
+  y=76        y=75        y=74        y=73        y=72        y=71        y=70        y=69        y=68        y=67
+                                                                             __          __          __          __
+                                                                ++NN       _++N_       _ ___       _ ___       _ ___
+                            _  _        _+__        ++__       ++++N      _++++N      _ +++NN     _    +      _   +++
+                  _         ++++       +++++        +T+_       ++T++       ++T+++_      +T++++_      T+++__     _T+T+__
+    _+          _++        +++++       +++++        ++++_      N++T++     _N++T+++_   _ ++T+++_   _  _TN  _   _  _TNN _
+    +++         +T+_       ++T++_      ++T++_       _T+++       +T+T+_      +T+T++      +T+T++      _T_T_       _T_T_
+     +           ++       _+++++      _+++++      _    +_     _ __+++     _ _+++++_    _N+++++_    _ _    _    _ _  _ _
+                           _+++        _+++_       _   _       _   __      __+++++_     __+++__     __   __     __ _ __
+                              _           _           _           _           _ _           _           _           _
+  y=66        y=65        y=64
+     __           _           _
+   _ _++++_      _++++_           _
+  _  +++++_      +++++_      _ _  _
+     T+T++_      T+T++_     _*_*_
+  _  RTNNN_      RTNNN_      _*_
+    _TRTNN      _TRTNN      _*_*_
+   _    ___    _ _____       __  _
+    __ _ __     __   _
+        _
+
+clear all (forward) mangrove grid gap 2 | trees 9, felled 5, taken by earlier cuts 4, not felled 0 | orphaned leaves 2 (N 0, O 0, R 2) | picture: the layout before clearing, marked with what happened
+  x -9..8 (left to right), z -7..8 (top to bottom)
+  y=75                 y=74                 y=73                 y=72                 y=71
+                                                                                                  _
+                                                                               _               _+ ++_
+                                   +_                  ++_                   +++               +_+++
+                                   ++                 +++++                 + +                +++++
+                                 _++++_               +++++_               ++T++_             ++++T++_
+                                 +   +_            RR +++++_              ++++++_          + +++++T++_
+                                _++++                _+++++_            +++++T++_          ++++++++++_
+                                   ++              +_+++++_             +++++++_       __   _++T+++++_
+         +                   ++_+ +__            ++++++++++          +++++++++++_      ++++++++++++++_
+        +++                 +++++ +              +++++++             ++++++++++        ++++++++++++++
+        ++                  +++++++              ++T++++          + +++++TT++++        ++++++++T++++
+       +++                  +++++ +              +++++++           +++++++++ ++        +++++++++_++++
+       __+                  +_++_ +              +++++++            + ++++              ++++++++ __ _
+                                                                       _                    _
+
+clear all (forward) mangrove line gap 0 | trees 5, felled 1, taken by earlier cuts 4, not felled 0 | orphaned leaves 2 (N 0, O 0, R 2) | picture: the layout before clearing, marked with what happened
+  x -8..3 (left to right), z -3..3 (top to bottom)
+  y=74           y=73           y=72           y=71           y=70           y=69           y=68           y=67
+                                  _  _           _ __           _ __           _ __           _ __ _           __ _
+   _              _+++++         _+++++         _++++++        __++++++        _++++++        _++++++        _++++++_
+  _+++_+         __++++++       _++++++++      _ +++++++      _ ++++++++        +++++++        ++++++         +_+t++_
+     +++          ++++++_+       ++T+++++       +++T+T+_        +++TT+++_       ++TT++++       +++T+T+        ++t*TT+_
+   R ++           _+++ +        _++++++        _++++++_+_     __++++++++     _  ++++++++    _  +++++++        +++t+_
+     _++         _++++++ R      _+++++++       _+++++++       _ _+++++++     _ __++++ +_      __++++++_      __++_+_+_
+                                  _    _         __   _         __ _ _         __ _ _         __ _ __         _ _ __
+  y=66           y=65           y=64
+      __ _           __ _           __ _
+    _ _+   _             t_           t t_
+      _+t+t+         _ t t          _ t
+       tttTt_        _t ttt_        tt t t_
+        t+t            t              t
+    __ + +t _            t _            t
+       _ __           _  _           _  _
+
+clear all (forward) mangrove line gap 10 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 3 (N 0, O 0, R 3) | picture: the layout before clearing, marked with what happened
+  x -25..25 (left to right), z -5..5 (top to bottom)
+  y=71                                                  y=70
+
+clear all (forward) mangrove line gap 5 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 6 (N 0, O 0, R 6) | picture: the layout before clearing, marked with what happened
+  x -17..17 (left to right), z -6..6 (top to bottom)
+  y=74                                  y=73                                  y=72
+
+clear all (forward) pale_oak grid gap 10 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 10 (N 0, O 10, R 0) | picture: the layout before clearing, marked with what happened
+  x -16..19 (left to right), z -16..17 (top to bottom)
+  y=72                                   y=71                                   y=70
+
+clear all (forward) pale_oak grid gap 5 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 1 (N 1, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -13..12 (left to right), z -11..12 (top to bottom)
+  y=74                         y=73                         y=72                         y=71
+
+clear all (forward) pale_oak line gap 0 | trees 5, felled 3, taken by earlier cuts 2, not felled 0 | orphaned leaves 5 (N 0, O 5, R 0) | picture: the layout before clearing, marked with what happened
+  x -8..11 (left to right), z -4..5 (top to bottom)
+  y=73                   y=72                   y=71                   y=70                   y=69
+
+clear all (forward) pale_oak line gap 10 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 5 (N 0, O 5, R 0) | picture: the layout before clearing, marked with what happened
+  x -28..29 (left to right), z -4..5 (top to bottom)
+  y=73
+
+clear all (forward) pale_oak line gap 2 | trees 5, felled 4, taken by earlier cuts 1, not felled 0 | orphaned leaves 5 (N 5, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -12..13 (left to right), z -4..7 (top to bottom)
+  y=72                         y=71                         y=70                         y=69
+
+clear all (forward) poplar grid gap 10 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 52 (N 25, O 27, R 0) | picture: the layout before clearing, marked with what happened
+  x -18..19 (left to right), z -16..18 (top to bottom)
+  y=75                                     y=74
+
+clear all (forward) poplar grid gap 2 | trees 9, felled 8, taken by earlier cuts 0, not felled 1 | orphaned leaves 11 (N 4, O 7, R 0) | picture: the layout before clearing, marked with what happened
+  x -9..11 (left to right), z -9..11 (top to bottom)
+  y=76                    y=75                    y=74                    y=73                    y=72
+
+clear all (forward) poplar grid gap 5 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 17 (N 4, O 13, R 0) | picture: the layout before clearing, marked with what happened
+  x -13..11 (left to right), z -13..14 (top to bottom)
+  y=76                        y=75                        y=74                        y=73
+
+clear all (forward) poplar line gap 0 | trees 5, felled 2, taken by earlier cuts 2, not felled 1 | orphaned leaves 8 (N 0, O 8, R 0) | picture: the layout before clearing, marked with what happened
+  x -9..7 (left to right), z -7..7 (top to bottom)
+  y=73                y=72                y=71                y=70                y=69                y=68
+
+clear all (forward) poplar line gap 10 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 34 (N 7, O 27, R 0) | picture: the layout before clearing, marked with what happened
+  x -29..28 (left to right), z -8..8 (top to bottom)
+  y=75
+
+clear all (forward) poplar line gap 2 | trees 5, felled 4, taken by earlier cuts 0, not felled 1 | orphaned leaves 42 (N 4, O 38, R 0) | picture: the layout before clearing, marked with what happened
+  x -14..7 (left to right), z -8..8 (top to bottom)
+  y=74                     y=73                     y=72                     y=71
+
+clear all (forward) spruce grid gap 0 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 1 (N 1, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -4..4 (left to right), z -4..4 (top to bottom)
+  y=73        y=72        y=71        y=70        y=69        y=68        y=67        y=66        y=65        y=64
+
+clear all (forward) super_birch grid gap 0 | trees 9, felled 3, taken by earlier cuts 6, not felled 0 | orphaned leaves 36 (N 36, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -4..3 (left to right), z -4..4 (top to bottom)
+  y=73       y=72       y=71       y=70       y=69       y=68       y=67       y=66       y=65       y=64
+
+clear all (forward) super_birch grid gap 2 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 37 (N 37, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -6..6 (left to right), z -6..6 (top to bottom)
+  y=77            y=76            y=75            y=74            y=73            y=72            y=71
+
+clear all (forward) super_birch line gap 0 | trees 5, felled 3, taken by earlier cuts 2, not felled 0 | orphaned leaves 18 (N 18, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -5..5 (left to right), z -3..3 (top to bottom)
+  y=75          y=74          y=73          y=72          y=71          y=70          y=69          y=68
+
+clear all (forward) super_birch line gap 2 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 17 (N 17, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -9..9 (left to right), z -3..3 (top to bottom)
+  y=76                  y=75                  y=74                  y=73                  y=72
+
+clear all (forward) swamp_oak grid gap 0 | trees 9, felled 1, taken by earlier cuts 8, not felled 0 | orphaned leaves 31 (N 0, O 31, R 0) | picture: the layout before clearing, marked with what happened
+  x -5..5 (left to right), z -5..5 (top to bottom)
+  y=72          y=71          y=70          y=69          y=68          y=67          y=66          y=65
+                                      _          _  _         __ __         _____         _____         ____
+       _            __          _++++++       _+++++        __+++++       +++++++_     ++++++_ _           _ _
+     _+++_         +++++        +++++++       +++++++       +++++++O    _++++++++O    _+++++++      _
+     +++++        _+++++        +++++++      _+++++++_     _+++++++O    _++++++++O    _++++++++_    _        _
+    _+++++_       _++T++_       +++T+++       +++TT++_     _++TTT++O_    +++TTT++O_    +++TTT++O_       TTT   _
+    _+++++_       _+++++_       +++++++       +++T+++_     _+++T+++O     ++++T+++O     ++++T+++O         T
+      +++_         _+++_        +++++++_      +++++++_      +++TT++O_    ++++TT++O_    ++++TT++O_        TT   _
+      _             __          +++++++       _++++++_      +++++++_    _++++++++O_   _ +++++++O_   _         _
+                                    _          _++++_       +++++++_     _+++++++O     _+++++++O     _
+                                                  _         _ ____        OOOOOOO       _OOOOOOO      _
+                                                                          _   __        _   __ _      _   __ _
+  y=64
+      _ __
+     _   ___
+  _        _
+  _        _
+   _  *TT   _
+       T  __
+       TT   _
+  _      _  _
+   __  __
+    _  ___
+    _   __ _
+
+clear all (forward) swamp_oak line gap 0 | trees 5, felled 1, taken by earlier cuts 4, not felled 0 | orphaned leaves 13 (N 0, O 13, R 0) | picture: the layout before clearing, marked with what happened
+  x -5..5 (left to right), z -4..4 (top to bottom)
+  y=71          y=70          y=69          y=68          y=67          y=66          y=65          y=64
+                                               __  _         __ __         _____         _____         _____
+     _             _           _++++++       +++++++_        ++++++_       ++++++O
+    _+++          +++++_       +++++++_      ++++++++_     _+++++++O_    _ ++++++O_    _        _    _        _
+   _+++++        _++++++       ++++++++      ++++++++      _+++++++O     __++++++O_    __       _    __       _
+    +++++         ++T+++_      +++TT+++     _+++TTT++     _ ++TTT++O    _  +TTT++O    _   TTT       _   *TT
+    +++++         ++++++       ++++++++     _++++++++     _ +++++++O    _ _++++++O    _ _           _ _
+    _+++         _+++++       _+++++++_     _++++++++_    __+++++++O    ___++++++O    ___            __      _
+     _             ___         ++++++_       ++++++++        ++++++O        +++++O                          _
+                                   _             _ _         _____ _       _______       _______       __ ____
+
+clear all (forward) tall_mangrove grid gap 10 | trees 9, felled 8, taken by earlier cuts 1, not felled 0 | orphaned leaves 14 (N 0, O 0, R 14) | picture: the layout before clearing, marked with what happened
+  x -18..18 (left to right), z -19..17 (top to bottom)
+  y=84                                    y=83                                    y=82
+
+clear all (forward) tall_mangrove grid gap 2 | trees 9, felled 3, taken by earlier cuts 6, not felled 0 | orphaned leaves 4 (N 0, O 0, R 4) | picture: the layout before clearing, marked with what happened
+  x -7..11 (left to right), z -9..9 (top to bottom)
+  y=85                  y=84                  y=83                  y=82                  y=81
+
+clear all (forward) tall_mangrove grid gap 5 | trees 9, felled 7, taken by earlier cuts 2, not felled 0 | orphaned leaves 9 (N 0, O 0, R 9) | picture: the layout before clearing, marked with what happened
+  x -12..11 (left to right), z -14..13 (top to bottom)
+  y=85                       y=84                       y=83                       y=82
+                                                            _ _                        _ _
+        +                        +++_+                      +++++_                     + +++_
+      R   R                      _+++                       ++++                       +++++
+      _+++                       +++++_                     ++T++_                     +++++_
+       +++                       ++++                       +++++                     _++T++
+        +                          +++                       ++++                      ++++_
+                                                             _++_                      +++++
+                                                                                      _+_++_
+                                                                                       +++_
+                                                                                         ++_
+                                                                                         +++
+
+clear all (forward) tall_mangrove line gap 0 | trees 5, felled 1, taken by earlier cuts 4, not felled 0 | orphaned leaves 4 (N 0, O 0, R 4) | picture: the layout before clearing, marked with what happened
+  x -9..8 (left to right), z -7..7 (top to bottom)
+  y=84                 y=83                 y=82                 y=81                 y=80
+
+clear all (forward) warped_fungus grid gap 5 | trees 9, felled 9, taken by earlier cuts 0, not felled 0 | orphaned leaves 20 (N 0, O 20, R 0) | picture: the layout before clearing, marked with what happened
+  x -9..11 (left to right), z -9..9 (top to bottom)
+  y=77                    y=76                    y=75                    y=74                    y=73
+
+clear all (forward) warped_fungus line gap 0 | trees 5, felled 2, taken by earlier cuts 2, not felled 1 | orphaned leaves 1 (N 1, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -6..4 (left to right), z -4..4 (top to bottom)
+  y=77          y=76          y=75          y=74          y=73          y=72          y=71          y=70
+
+clear all (forward) warped_fungus line gap 2 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 5 (N 0, O 5, R 0) | picture: the layout before clearing, marked with what happened
+  x -9..9 (left to right), z -5..5 (top to bottom)
+  y=77                  y=76                  y=75                  y=74                  y=73
+
+clear all (forward) warped_fungus line gap 5 | trees 5, felled 5, taken by earlier cuts 0, not felled 0 | orphaned leaves 2 (N 2, O 0, R 0) | picture: the layout before clearing, marked with what happened
+  x -15..15 (left to right), z -4..4 (top to bottom)
+  y=76                              y=75                              y=74

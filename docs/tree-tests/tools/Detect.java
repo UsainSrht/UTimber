@@ -64,6 +64,18 @@ public class Detect {
         String get(long k) { return get(kx(k), ky(k), kz(k)); }
         void set(int x, int y, int z, String id) { blocks.put(key(x, y, z), id); }
         boolean isPersistent(int x, int y, int z) { return persistent.contains(key(x, y, z)); }
+        /** set a block to air (also below ground level) */
+        void clear(long k) { blocks.put(k, "air"); }
+        /** a copy whose blocks can be changed; owner, persistent and origins are shared */
+        W copy() {
+            W c = new W();
+            c.blocks.putAll(blocks);
+            c.owner.putAll(owner);
+            c.persistent.addAll(persistent);
+            c.ground = ground;
+            c.origins.addAll(origins);
+            return c;
+        }
 
         Block block(int x, int y, int z) {
             return (Block) Proxy.newProxyInstance(Detect.class.getClassLoader(), new Class[]{Block.class}, new BH(this, x, y, z));
@@ -158,9 +170,16 @@ public class Detect {
         String config = "NONE";
         int treeLogs, treeCanopy, capturedLogs, capturedCanopy, leftoverLogs, leftoverRoots, stuckLeaves, foreignLogs, foreignCanopy, floatingDecor;
         long nanos;
+        Left.Tally left = new Left.Tally(); // own canopy left by this cut (felled cuts only)
     }
 
-    static Outcome evaluate(W w, int tree, long breakKey) {
+    // pictures of failing cuts: label -> pictures
+    static final Map<String, List<String>> EXAMPLES = new TreeMap<>();
+    static int EXAMPLES_PER_LABEL = 3;
+
+    static Outcome evaluate(W w, int tree, long breakKey) { return evaluate(w, tree, breakKey, null); }
+
+    static Outcome evaluate(W w, int tree, long breakKey, String label) {
         Outcome o = new Outcome();
         Set<Long> tLogs = new HashSet<>(), tCanopy = new HashSet<>();
         for (Map.Entry<Long, String> e : w.blocks.entrySet()) {
@@ -173,14 +192,15 @@ public class Detect {
         o.treeCanopy = tCanopy.size();
 
         long t0 = System.nanoTime();
-        DetectedTree d = breakBlock(w.block(kx(breakKey), ky(breakKey), kz(breakKey)));
+        me.usainsrht.utimber.model.Probe.Res pr = me.usainsrht.utimber.model.Probe.breakBlock(w.block(kx(breakKey), ky(breakKey), kz(breakKey)));
+        DetectedTree d = pr.detected;
         o.nanos = System.nanoTime() - t0;
 
         Set<Long> removed = new HashSet<>();
         removed.add(breakKey); // the player breaks this one anyway
+        Set<Long> logs = new HashSet<>(), leaves = new HashSet<>();
         if (d != null) {
             o.config = d.tree.name;
-            Set<Long> logs = new HashSet<>(), leaves = new HashSet<>();
             for (Block b : d.logs) logs.add(keyOf(b));
             for (Block b : d.leaves) leaves.add(keyOf(b));
             if (SPLIT) split(w, breakKey, logs, leaves);
@@ -188,6 +208,37 @@ public class Detect {
             removed.addAll(leaves);
             for (long k : logs) { if (tLogs.contains(k)) o.capturedLogs++; else o.foreignLogs++; }
             for (long k : leaves) { if (tCanopy.contains(k)) o.capturedCanopy++; else o.foreignCanopy++; }
+
+            // every own canopy block left behind, with state and reason
+            Set<Long> pre = Left.keys(pr.preDrop);
+            @SuppressWarnings("unchecked") Set<Long>[] ideal = new Set[1];
+            Map<Long, Character> marks = new HashMap<>();
+            Left.Tally t = o.left;
+            long orphanHere = 0, leftHere = 0;
+            for (long k : tCanopy) {
+                t.own++;
+                if (removed.contains(k)) continue;
+                int r = Left.reason(k, pre, pr, ideal);
+                boolean orphan = Left.orphan(w, removed, k);
+                t.left++; leftHere++;
+                if (orphan) { t.orphan++; t.orphanBy[r]++; orphanHere++; } else { t.attached++; t.attachedBy[r]++; }
+                marks.put(k, orphan ? Left.LETTER[r] : Character.toLowerCase(Left.LETTER[r]));
+            }
+            t.unit(orphanHere, leftHere);
+            if (label != null && orphanHere > 0) {
+                List<String> ex = EXAMPLES.computeIfAbsent(label, x -> new ArrayList<>());
+                if (ex.size() < EXAMPLES_PER_LABEL) {
+                    for (long k : tLogs) marks.put(k, removed.contains(k) ? 'T' : 't');
+                    for (long k : tCanopy) marks.putIfAbsent(k, '+');
+                    for (long k : logs) marks.putIfAbsent(k, 'X');
+                    for (long k : leaves) marks.putIfAbsent(k, '%');
+                    marks.put(breakKey, '*');
+                    Set<Long> box = new HashSet<>(tLogs); box.addAll(tCanopy);
+                    ex.add(label + " | felled as " + d.tree.name + " | cut at " + kx(breakKey) + " " + ky(breakKey) + " " + kz(breakKey)
+                            + " | own canopy " + t.own + ", left " + leftHere + ", orphaned " + orphanHere
+                            + " (N " + countOf(marks, 'N') + ", O " + countOf(marks, 'O') + ", R " + countOf(marks, 'R') + ")\n" + Left.picture(w, box, marks, 1));
+                }
+            }
         }
         // own wood left floating: not connected (through any remaining wood) to wood resting on the ground
         Set<Long> grounded = new HashSet<>();
@@ -241,6 +292,8 @@ public class Detect {
         }
         return o;
     }
+
+    static long countOf(Map<Long, Character> m, char c) { return m.values().stream().filter(v -> v == c).count(); }
 
     static boolean SPLIT = Boolean.getBoolean("split");
     static boolean PERSIST = Boolean.getBoolean("ignorePersistentLeaves");
@@ -329,10 +382,11 @@ public class Detect {
         long leftoverLogs, stuck, foreignLogs, foreignCanopy, maxNanos, treeLogs, treeCanopy, capturedCanopy, minCanopyPct = 100;
         int maxLeftover, maxForeign, minTreeLogs = Integer.MAX_VALUE, maxTreeLogs;
         Map<String, Integer> configs = new TreeMap<>();
+        Left.Tally left = new Left.Tally();
 
         void add(Outcome o) {
             breaks++;
-            if (!o.config.equals("NONE")) detected++;
+            if (!o.config.equals("NONE")) { detected++; left.add(o.left); }
             configs.merge(o.config, 1, Integer::sum);
             if (o.leftoverLogs > 0) anyLeftoverLogs++;
             if (o.stuckLeaves > 0) anyStuck++;
@@ -388,38 +442,69 @@ public class Detect {
                 if (sp[0].equals("single")) {
                     Agg a = singles.computeIfAbsent(sp[1], k -> new Agg());
                     a.samples++;
-                    for (long bp : bps) a.add(evaluate(w, 0, bp));
+                    for (long bp : bps) a.add(evaluate(w, 0, bp, "isolated " + sp[1]));
                     // break the trunk higher up (player cut the bottom log manually / stump left)
                     long up = key(kx(bps.get(0)), ky(bps.get(0)) + 2, kz(bps.get(0)));
                     if (isWood(w.get(up)) && Integer.valueOf(0).equals(w.owner.get(up))) {
                         Agg m = mids.computeIfAbsent(sp[1], k -> new Agg());
                         m.samples++;
-                        m.add(evaluate(w, 0, up));
+                        m.add(evaluate(w, 0, up, "2 above bottom " + sp[1]));
                     }
                 } else {
-                    Agg a = forests.computeIfAbsent(sp[1] + " @" + sp[0].substring(6), k -> new Agg());
+                    String key = sp[1] + " @" + sp[0].substring(6);
+                    Agg a = forests.computeIfAbsent(key, k -> new Agg());
                     a.samples++;
-                    a.add(evaluate(w, 0, bps.get(0)));
+                    a.add(evaluate(w, 0, bps.get(0), "forest centre " + key));
                 }
             }
         }
 
         System.out.println("\n=== ISOLATED TREES (break bottom trunk log; every bottom log of 2x2 trunks) ===");
-        System.out.printf("%-32s %5s %9s %-34s %10s %9s %9s %9s %8s %7s %6s%n", "feature", "n", "detected", "config used", "logs", "leftLogs%", "avgLeft", "stuckLv%", "canopy%", "decor%", "maxMs");
-        singles.forEach((k, a) -> System.out.printf("%-32s %5d %9s %-34s %4d-%-5d %9s %9.1f %9s %7.1f%% %7s %6.1f%n", k, a.samples, pct(a.detected, a.breaks),
-                fmt(a.configs), a.minTreeLogs, a.maxTreeLogs, pct(a.anyLeftoverLogs, a.breaks), (double) a.leftoverLogs / a.breaks,
-                pct(a.anyStuck, a.breaks), 100.0 * a.capturedCanopy / Math.max(1, a.treeCanopy), pct(a.decorSamples, a.breaks), a.maxNanos / 1e6));
+        System.out.println("leafCuts% = felled cuts that left at least one own leaf behind (FAIL if > 0); avgLeft / maxLeft = own leaves left per felled cut;");
+        System.out.println("leftShare = share of all own canopy left; why = reasons of left leaves (N neighbour rule, O search order, R out of reach)");
+        isoHeader();
+        singles.forEach(Detect::isoRow);
 
-        System.out.println("\n=== BREAK 2 BLOCKS ABOVE THE BOTTOM ===");
-        mids.forEach((k, a) -> System.out.printf("%-32s %5d %9s %-34s leftLogs %s%n", k, a.samples, pct(a.detected, a.breaks), fmt(a.configs), pct(a.anyLeftoverLogs, a.breaks)));
+        System.out.println("\n=== BREAK 2 BLOCKS ABOVE THE BOTTOM (stump stays; leaves still held by the stump are not counted as orphaned) ===");
+        System.out.println("orphanCuts% = felled cuts that left at least one own leaf with nothing holding it (FAIL if > 0)");
+        System.out.printf("%-32s %5s %9s %-34s %9s %11s %8s %8s %-16s%n", "feature", "n", "detected", "config used", "leftLogs%", "orphanCuts%", "avgOrph", "maxOrph", "why");
+        mids.forEach((k, a) -> System.out.printf("%-32s %5d %9s %-34s %9s %11s %8s %8d %-16s%n", k, a.samples, pct(a.detected, a.breaks), fmt(a.configs), pct(a.anyLeftoverLogs, a.breaks),
+                Left.pct(a.left.unitsWithOrphan, a.left.units), Left.avg(a.left.orphan, a.left.units), a.left.maxOrphan, a.left.reasons(a.left.orphanBy)));
 
         System.out.println("\n=== FORESTS (3x3 grid of the same feature, centre tree cut) ===");
-        System.out.printf("%-38s %5s %9s %10s %9s %10s %11s%n", "feature @spacing", "n", "detected", "foreign%", "maxForgn", "avgFgnLv", "leftLogs%");
-        forests.forEach((k, a) -> System.out.printf("%-38s %5d %9s %10s %9d %10.1f %11s%n", k, a.samples, pct(a.detected, a.breaks), pct(a.anyForeign, a.breaks), a.maxForeign,
-                (double) a.foreignCanopy / a.breaks, pct(a.anyLeftoverLogs, a.breaks)));
+        System.out.println("orphanCuts% = cuts leaving own leaves with nothing holding them (FAIL if > 0); heldCuts% = cuts leaving own leaves that a neighbour still holds");
+        System.out.printf("%-38s %5s %9s %9s %9s %11s %8s %8s %-16s %9s %8s %-16s %9s%n", "feature @spacing", "n", "detected", "nbrLog%", "avgNbrLv",
+                "orphanCuts%", "avgOrph", "maxOrph", "why", "heldCuts%", "avgHeld", "why held", "leftLogs%");
+        forests.forEach((k, a) -> System.out.printf("%-38s %5d %9s %9s %9.1f %11s %8s %8d %-16s %9s %8s %-16s %9s%n", k, a.samples, pct(a.detected, a.breaks), pct(a.anyForeign, a.breaks),
+                (double) a.foreignCanopy / a.breaks, Left.pct(a.left.unitsWithOrphan, a.left.units), Left.avg(a.left.orphan, a.left.units), a.left.maxOrphan, a.left.reasons(a.left.orphanBy),
+                Left.pct(a.left.unitsWithLeft - a.left.unitsWithOrphan, a.left.units), Left.avg(a.left.attached, a.left.units), a.left.reasons(a.left.attachedBy), pct(a.anyLeftoverLogs, a.breaks)));
 
         if (args.length > 3) biomes(args[3]);
         synthetic();
+        writeExamples();
+    }
+
+    static void isoHeader() {
+        System.out.printf("%-32s %5s %9s %-34s %10s %9s %9s %8s %8s %10s %-16s %7s %6s%n", "feature", "n", "detected", "config used", "logs", "leftLogs%",
+                "leafCuts%", "avgLeft", "maxLeft", "leftShare", "why", "decor%", "maxMs");
+    }
+    static void isoRow(String k, Agg a) {
+        Left.Tally t = a.left;
+        System.out.printf("%-32s %5d %9s %-34s %4d-%-5d %9s %9s %8s %8d %10s %-16s %7s %6.1f%n", k, a.samples, pct(a.detected, a.breaks),
+                fmt(a.configs), a.minTreeLogs, a.maxTreeLogs, pct(a.anyLeftoverLogs, a.breaks),
+                Left.pct(t.unitsWithLeft, t.units), Left.avg(t.left, t.units), t.maxLeft, Left.pct1(t.left, t.own), t.reasons(sum(t.orphanBy, t.attachedBy)),
+                pct(a.decorSamples, a.breaks), a.maxNanos / 1e6);
+    }
+    static long[] sum(long[] a, long[] b) { long[] r = new long[a.length]; for (int i = 0; i < a.length; i++) r[i] = a[i] + b[i]; return r; }
+
+    static void writeExamples() throws IOException {
+        String f = System.getProperty("examples");
+        if (f == null) return;
+        try (PrintWriter p = new PrintWriter(new FileWriter(f))) {
+            p.println(Left.LEGEND);
+            p.println();
+            EXAMPLES.forEach((k, list) -> list.forEach(s -> { p.println(s); p.println(); }));
+        }
     }
 
     static String fmt(Map<String, Integer> m) {

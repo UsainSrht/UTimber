@@ -1,0 +1,5 @@
+name: XProbe
+version: '1'
+main: xprobe.XProbe
+api-version: '1.13'
+depend: [UTimber]
