@@ -209,6 +209,7 @@ public class Layouts {
                 box.add(k);
                 res.left.own++;
                 if (!Detect.isCanopy(w.get(k))) { marks.put(k, '+'); continue; }
+                if (Left.orphan(orig, null, k)) { res.left.looseBefore++; continue; } // loose already before any cut
                 int r = reason.getOrDefault(k, Left.REACH);
                 boolean orphan = Left.orphan(w, null, k);
                 res.left.left++; leftHere++;

@@ -4,11 +4,139 @@ This folder records how UTimber's tree detection was tested against every tree t
 
 Read it before you change `TreeDetector`, `TimberUtil.detectTree` or the `tree:` section of `config.yml`. If you change any of them, rerun the tests.
 
-There were two rounds:
-- **Round 1** (commit `455dde9`) changed the detector and config, and reported leftover leaves as fine. That was wrong (see the next section).
-- **Round 2** (this version) fixed the tests, checked the simulator against the real plugin on a Paper server, and measured every leftover leaf. No plugin code was changed in round 2.
+There were three rounds:
+- **Round 1** (commit `455dde9`) changed the detector and config, and reported leftover leaves as fine. That was wrong (see "Why round 1 got leaves wrong").
+- **Round 2** (commit `f83a170`) fixed the tests, checked the simulator against the real plugin on a Paper server, and measured every leftover leaf. No plugin code was changed.
+- **Round 3** (this version) fixed the two causes round 2 found, the leaf search order and the neighbour rule, and reran everything.
 
-"Old" below means commit `4fe8861` (before round 1). "New" means the detection code of `455dde9` (round 1), which is still the current code.
+Version names in the tables and file names:
+- **old:** commit `4fe8861`, before round 1
+- **round 1:** the detection code of `455dde9`. Rounds 1 and 2 tested this code.
+- **round 3:** the current code
+
+Every results file was produced by the same round 3 tools, so the three versions compare directly. Leaves already loose in the untouched world are not counted (see `looseBefore` under Metrics).
+
+## Round 3: what changed (`TreeDetector`)
+
+1. **One leaf flood.** The log search now only records where leaf searches start (`checkLeaves`). After it, `searchLeaves` floods once through leaves from all of those starts. A leaf is allowed if it is inside the `leaf_distance` box of any log that started a search.
+   - Before, each start searched on its own but shared one visited set. A search from a nearby log stopped at its box edge, and a later search with a box that reached further could not get past the leaves already visited.
+   - The flood collects exactly the leaves that the old rules reach when each start runs alone (`Probe.idealReach()`), whatever the order.
+2. **Neighbour rule checked against the neighbour's real detection.** `dropNeighbourLeaves` still finds the collected leaves that another log of the same kind holds as close or closer. Now it leaves such a leaf only if that neighbour would really collect it.
+   - For each nearest other log it walks down to the trunk base. Then it runs the same detection `BreakListener` would run there: `TimberUtil.detectTree(base)`, first candidate that meets its minimums. The felled tree's logs and its sure leaves count as air.
+   - A contested leaf that no neighbour collects is taken. This includes leaves next to a log that is not a tree (for example a player's log wall).
+   - Neighbours are visited lowest log first, so the result never depends on set order. Paper and the simulator give identical output.
+   - A neighbour's leaf search stops once it has found every contested leaf. Its own distance search is capped at the leaf support distance (6). Neither changes the result.
+3. **No config change.** Round 2 put the leftover leaves of azalea and mangrove down to `leaf_distance`. They were leaves already loose in the untouched generated tree (vanilla decays them). Counted correctly, azalea's leftovers were search order (fixed by 1), and mangrove had none.
+
+## Round 3 results
+
+### Single trees standing alone (`single_trees_round3.txt`)
+
+| | Old | Round 1 | Round 3 |
+|---|---|---|---|
+| acacia, cuts leaving leaves | 24% | 24% | **0%** |
+| poplar (all six variants) | 10–19% | 10–19% | **0%** |
+| cherry | 24–30% | 24–30% | **0%** |
+| pale oak | 8–9% | 8–9% | **0%** |
+| azalea | 21% | 21% | **0%** |
+| fungi | 4–6% | 0% | 0% |
+| every other variant | 0% | 0% | 0% |
+
+- Every variant is felled 100% with 0 floating logs. Fallen trees and the jungle bush never trigger.
+- Cuts 2 blocks above the bottom leave 0 orphaned leaves on every variant except mega jungle: 1 cut in 200 (5 leaves, R). That one is felled as the single-trunk `jungle` config and was the same in round 1.
+- Forests (3x3 of one variant, centre cut) leave 0 orphaned leaves.
+
+### Even spacing, clear all (`layouts_round3.txt`)
+
+| | Old | Round 1 | Round 3 |
+|---|---|---|---|
+| trees left with orphaned leaves, all layouts | 2–8% | 4–14% | **0–1%** (only at gap 0) |
+| orphaned leaves in total (11,200 layouts x 3 orders) | | 116,700 | **435** |
+| layouts with any orphaned leaf | 11–29% | 15–45% | **0–5%** (5% at gap 0, 1% at gaps 1–2, 0% beyond) |
+| centre cut: cuts that leave orphans | 0–4% | 0–4% | **0%** at every gap |
+
+- **What is left (435 leaves):** jungle tree 159 (half R), birch 92, super birch 51, poplar 48, fancy oak 42, mega spruce 16, the rest under 10.
+  - Almost all are at gap 0, where crowns grow into each other.
+  - They are N: a neighbour collected the leaf when the first tree was cut, but by the time that neighbour was cut, other cuts had changed the area. Why exactly has not been looked at.
+- **Unchanged against round 1:** neighbour logs taken, own logs left floating, felled rate. The clearing order makes no difference.
+- **Neighbour leaves taken per centre cut:** slightly higher at gaps 0–2, the same beyond.
+
+  | Layout | gap 0 | gap 1 | gap 2 |
+  |---|---|---|---|
+  | grid, round 1 | 183 | 133 | 93 |
+  | grid, round 3 | 214 | 151 | 99 |
+  | line, round 1 | 137 | 80 | 58 |
+  | line, round 3 | 152 | 86 | 60 |
+
+  These are leaves that round 1 left hanging; now the cut takes them. Old took 222–421 at those gaps.
+
+### Real worlds (`real_world_round3.txt`)
+
+**Clearing whole areas (section C), share of trees left with orphaned leaves:**
+
+| Area | Old | Round 1 | Round 3 |
+|---|---|---|---|
+| overworld, 9,362 trees | 3% (750–1,030 leaves), 7–8% not felled | 7–8% (2,140–2,480 leaves) | **0%** (71–145 leaves) |
+| nether, 1,060 trees | 9–10% (420–470 leaves), 33% not felled | 11–14% (340–360 leaves) | **1%** (32–44 leaves) |
+| forest, birch forest, taiga, dappled forest, cherry grove, savanna | 0–18% | 9–20% | 0% (0–3 leaves each) |
+| dark forest, pale garden, mangrove swamp (row by row) | 2–13%, 10–17% not felled | 4–9% | 0% (0–2 leaves each) |
+
+- **Where the remaining orphans are:** jungle and bamboo jungle (16–73 leaves), old growth birch forest (about 20) and the nether (32–44). Most are R: leaves outside every tree's leaf box. A large share are single tall jungle or birch trees whose crowns touch.
+- **Unchanged against round 1:** floating logs (~5–13), not-felled rates, false triggers (0 of 1,878).
+- Held leaves at the end dropped (overworld ~5,700–5,970 → 4,570–4,920). Those are leaves that a standing log, such as a tree outside the area, still holds.
+
+**Single cuts (section A), cuts leaving orphaned leaves:**
+
+| Trunk | Round 1 | Round 3 |
+|---|---|---|
+| acacia | 25% | **0%** |
+| cherry | 13% | **0%** |
+| poplar | 12% | **0%** |
+| pale oak | 7% | **0%** |
+| fungi | 2–7% | 1–2% (R) |
+| oak | 1% | 1% (R) |
+| everything else | 0% | 0% |
+
+**Neighbour leaves taken per cut, round 1 → round 3:**
+- Unchanged for most types: dark oak 4.7 → 4.9, mangrove ~40 → ~41, pale oak 2.9 → 2.9.
+- Up for some, because those leaves used to be left hanging:
+  - cherry 15.6 → 16.2
+  - poplar 2.5 → 2.9
+  - birch 0 → 0.9
+  - jungle 0 → 0.5
+  - crimson fungus 2.7 → 4.1 (2x2: 10.5 → 14.6)
+  - warped fungus 2.6 → 4.2 (2x2: 5.5 → 8.1)
+- Still far below old (cherry 183, mangrove ~1,450, fungi 37–57).
+
+### Detection time (`results/paper_cross_check.txt`)
+
+Measured on the Paper server, average per cut over 4,162 cuts:
+
+| | Round 1 | Round 3 |
+|---|---|---|
+| all cuts | 0.44 ms | 0.96 ms |
+| mangrove | 1.7 ms (max 4) | 6.6 ms (max 25) |
+| dark oak | 0.9 ms | 2.4 ms |
+| large spruce | 1.7 ms | 2.3 ms |
+| pale oak | 0.8 ms | 2.0 ms |
+| cherry | 0.6 ms | 1.0 ms |
+| poplar | 0.7 ms | 1.2 ms |
+| spruce | 0.15 ms | 0.23 ms |
+| birch | 0.35 ms | 0.40 ms |
+
+- The extra time is the neighbours' detection, which only runs when a collected leaf is contested. That is why dense mangrove, dark oak and pale oak forests pay the most.
+- A profile on Paper shows the rest is ordinary hash-set work in the leaf flood and the neighbour check. Making it faster would mean replacing `Block` keys with packed coordinates.
+
+### The three in-game reports
+
+All three are gone in round 3: acacia edge line, spruce leaves between trees, poplar edge chunks. Round 1 pictures with real coordinates are in `results/pictures_real_world_round1.txt`. What round 3 still leaves is in `results/pictures_*_round3.txt`.
+
+### Still not done
+
+- **Leftovers that remain:** tall jungle and birch trees whose crowns touch (R), and fungi in the nether (R, about 1% of trees).
+- **N orphans in dense layouts:** gap 0 only, about 1% of trees. Not investigated.
+- **Detection time:** about 2x on average, about 4x for mangrove (see above).
+- **Round 1 items still open:** see "Still not done" in the round 1 record below.
 
 ## Why round 1 got leaves wrong
 
@@ -71,13 +199,20 @@ All trees come from the real game. No tree shapes were written by hand.
 | why N | neighbour rule: the detector collected it, then `dropNeighbourLeaves` gave it to another log |
 | why O | search order: not collected, but the same search rules reach it when each search start runs on its own |
 | why R | out of reach: outside the `leaf_distance` box, or not connected through leaves |
+| looseBefore | an own leaf that is already orphaned in the untouched world, before any cut (generation leftovers that vanilla decays anyway). Not counted as left; shown in its own column. Added in round 3; round 2 counted these as R. |
 | orphanCuts% / leafCuts% | share of felled cuts that left at least one orphaned (alone: any) own block |
 | orphanTrees% | in clearing: share of felled trees with at least one orphaned own block at the end |
 | floating logs, nbrLog%, avgNbrLeaf, false triggers | as in round 1: logs left in the air, cuts taking another tree's logs, other trees' leaves taken per cut, non-tree logs that trigger |
 
-## Round 2 results
+## Round 2 record (code of round 1, commit f83a170)
 
-### Single trees standing alone (`single_trees_new.txt`)
+These are the numbers round 2 reported. In this section, "new" means the round 1 code. The round 1 files in `results/` have since been rerun with the round 3 tools, so a few rows differ:
+- **azalea:** 21% (search order), not 68% R
+- **mangrove:** 0%, not 55–77% R
+
+Both were leaves already loose before any cut.
+
+### Single trees standing alone (round 1 code)
 
 Old and new give the same numbers, except fungi.
 
@@ -94,7 +229,7 @@ Old and new give the same numbers, except fungi.
 
 Logs: every variant is 100% felled with 0 floating logs. Fallen trees and the jungle bush never trigger.
 
-### Even spacing, clear all (`layouts_*.txt`, share of felled trees that left orphaned leaves)
+### Even spacing, clear all (share of felled trees that left orphaned leaves)
 
 | Family | Old | New | Why (new) |
 |---|---|---|---|
@@ -115,7 +250,7 @@ Logs: every variant is 100% felled with 0 floating logs. Fallen trees and the ju
 
 The rate does not depend on the clearing order.
 
-### Real worlds, clearing whole areas (`real_world_*.txt`, section C)
+### Real worlds, clearing whole areas (section C)
 
 | Area | Old | New | Why (new) |
 |---|---|---|---|
@@ -133,14 +268,14 @@ The rate does not depend on the clearing order.
   - Many more cuts leave leaves that a neighbour still holds. Examples: dark oak 73%, mangrove 79–83%, spruce 33%, birch 36%, almost all of them N. Those become orphans when the neighbour's cut cannot reach them, which is what the clearing numbers show.
 - **Logs:** floating logs after clearing ~70–120 old → ~10 new. False triggers 0 of 1,878, old and new.
 
-### The three in-game reports
+### The three in-game reports (round 2)
 
-All three are reproduced, with real coordinates in `results/pictures_real_world.txt`:
+All three are reproduced, with real coordinates in `results/pictures_real_world_round1.txt`:
 - **acacia edge line:** O, about a quarter of acacias.
 - **spruce between trees:** N, once both trees are felled.
 - **poplar edge chunks:** mostly O, up to about 60 leaves from one cut.
 
-## Causes found
+### Causes found (fixed in round 3)
 
 1. **Neighbour rule gives leaves to trees that cannot take them (N).** This is the largest cause now, and round 1 added it.
    - `dropNeighbourLeaves` leaves a leaf behind when another log of the same kind is as close or closer, counted in leaf steps (up to 6).
@@ -151,18 +286,15 @@ All three are reproduced, with real coordinates in `results/pictures_real_world.
    - A start near the lower or bent trunk reaches part of the canopy and stops at its limit. When a later start near the branch top reaches those leaves, they count as visited, so the search never goes past them.
    - The result is a missing edge line or top layer, or a whole chunk when it blocks a narrow neck. It hits acacia, poplar, cherry, pale oak, swamp oak and fancy oak.
 3. **Out of reach (R).** This was already there before round 1.
-   - Mangrove leaves hang beyond the leaf box.
-   - Azalea leaves go past `leaf_distance` 2/3.
+   - Round 2 blamed mangrove and azalea here. That was wrong: those leaves were loose before any cut (see `looseBefore`).
    - In the old version, spruce and mega spruce grown 2–3 apart were also affected; round 1's config and rule fixed those.
 
-## Possible fixes (not done, to be decided and then retested)
+Round 2 proposed three fixes:
+1. an order-independent search
+2. leave a leaf only for a neighbour that really takes it
+3. a larger `leaf_distance` for mangrove and azalea
 
-1. **Search order:** make the leaf search independent of order. Either each start uses its own visited set, or a leaf can be visited again when a start reaches it with more range left.
-   - `Probe.idealReach()` is that version. Every O leaf in the tables is one it collects.
-   - Expect all O failures to go away (acacia, poplar, cherry, pale oak) without taking anything new, because it uses the same boxes.
-2. **Neighbour rule:** only leave a leaf for a neighbour that will really take it. For example, the neighbour's log must have the leaf within its tree's `leaf_distance` box (or within the neighbour detector's real reach). Otherwise take the leaf.
-   - Also check what happens when the neighbour is not a tree at all, or is never cut (it then holds the leaf, which is fine).
-3. **Out of reach:** a larger `leaf_distance` for mangrove and azalea. Check that it does not start taking neighbour leaves, using nbrLeaf and the clearing tests.
+Round 3 did 1 and 2. Fix 3 was not needed.
 
 After any change, the bar is:
 - 0 orphan cuts on single trees
@@ -179,7 +311,7 @@ Leaf numbers below are from the round 1 metric (only leaves that never decay) an
 1. **Neighbour leaves are protected.** `TreeDetector.dropNeighbourLeaves`, per-tree option `protect_neighbour_leaves`, default `true`.
    - After a tree passes `min_logs`/`min_leaves`, any collected leaf at least as close to another log as to the felled logs is left in place.
    - Distance is counted in leaf steps (up to 6). Only the tree's own `logs`/`leaves` types count. Ties go to the neighbour.
-   - Round 2 found this causes most leftover leaves; see "Causes found".
+   - Round 2 found this causes most leftover leaves; round 3 changed it to check the neighbour's real detection.
 2. **2x2 trunks on slopes.** `TimberUtil.largeLogLevel`: the `large_log` shape check also looks up to `LARGE_LOG_RISE = 2` blocks above the cut, because one corner often starts higher on a slope.
 3. **Fungi config:**
    - `crimson_fungus`/`warped_fungus`: `log_distance_x 0 → 1`, `min_logs 4 → 3`, `min_leaves 12 → 8`.
@@ -223,7 +355,7 @@ Earlier, in `4fe8861` and `4353fe5`: poplar tree, `large_warped_fungus`, `ignore
 - **Mid-trunk oak cuts:** cutting 2 blocks above the bottom fells an oak only 42% of the time (fewer than `min_logs` above).
 - **Player builds touching a tree:** a natural tree touching a player log wall still fells the wall.
 - **Mangrove replanting** was not reworked.
-- **Live server:** detection is now cross-checked on Paper (identical). Falling-block drops, sounds, replanting and Folia were not exercised.
+- **Live server:** detection is cross-checked on Paper (identical in rounds 2 and 3). Falling-block drops, sounds, replanting and Folia were not exercised.
 
 ## Rerunning
 
@@ -251,5 +383,5 @@ Windows, Java 25, node. Large inputs are not in the repo:
 4. **Paper cross-check:**
    1. `java CrossSim plan config.yml world2 areas2.json cuts.txt <biomes,...> <clear biomes,...>`
    2. Build `tools/xprobe` against the plugin classes into a jar with its `plugin.yml`.
-   3. Put UTimber, XProbe, `plugins/XProbe/cuts.txt` and a copy of the world in a Paper 26.4 folder, then start it. It runs the cuts, writes `plugins/XProbe/actual.txt` and stops.
-   4. `java CrossSim sim config.yml world2 areas2.json cuts.txt sim.txt`, then compare the two files.
+   3. Put UTimber, XProbe, `plugins/XProbe/cuts.txt` and a fresh copy of the world (without `session.lock`) in a Paper 26.4 folder, then start it. It runs the cuts, writes `plugins/XProbe/actual.txt` and `timing.txt`, and stops.
+   4. `java CrossSim sim config.yml world2 areas2.json cuts.txt sim.txt`, then compare the two files. Both are written with CRLF line endings; strip them on both sides before comparing.

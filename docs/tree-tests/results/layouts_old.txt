@@ -1,24 +1,24 @@
 
 === CLEAR ALL: orphanTrees% (felled trees that left at least one own leaf with nothing holding it; FAIL if > 0) | columns: empty blocks between trunks ===
 tree layout                            0     1     2     3     4     5     6     7     8     9    10
-ALL grid                              9%    4%    7%    6%    6%    7%    7%    6%    7%    7%    8%
-ALL line                              8%    6%    7%    8%    9%    7%    7%    7%    7%    8%    7%
-ALL grid forward                      8%    4%    6%    6%    7%    7%    7%    6%    7%    7%    8%
-ALL grid random                       9%    4%    7%    6%    5%    6%    7%    6%    7%    7%    8%
-ALL grid reverse                      9%    3%    7%    6%    6%    6%    6%    6%    7%    7%    8%
-ALL line forward                      8%    6%    7%    8%   10%    7%    8%    7%    7%    8%    7%
-ALL line random                       9%    5%    6%    7%    7%    7%    7%    7%    7%    8%    7%
-ALL line reverse                      7%    6%    7%    8%    9%    7%    7%    7%    7%    8%    7%
+ALL grid                              8%    3%    5%    5%    4%    4%    4%    3%    3%    4%    4%
+ALL line                              6%    4%    5%    5%    6%    4%    4%    4%    4%    4%    4%
+ALL grid forward                      7%    3%    5%    5%    5%    4%    4%    3%    3%    4%    4%
+ALL grid random                       8%    3%    5%    4%    4%    4%    4%    3%    3%    4%    4%
+ALL grid reverse                      8%    2%    6%    5%    4%    4%    4%    3%    3%    4%    4%
+ALL line forward                      6%    4%    6%    6%    7%    4%    4%    4%    4%    4%    4%
+ALL line random                       7%    3%    5%    5%    5%    4%    4%    4%    4%    4%    4%
+ALL line reverse                      5%    4%    5%    6%    7%    4%    4%    4%    4%    4%    4%
 acacia grid                          21%   16%   20%    8%    9%    9%    9%   14%   19%   18%   27%
 acacia line                          23%   14%   18%   18%   14%   11%   13%   13%   24%   18%   26%
-azalea_tree grid                     25%   30%   29%   32%   39%   57%   56%   56%   59%   67%   56%
-azalea_tree line                     39%   33%   41%   40%   52%   47%   62%   57%   71%   72%   56%
+azalea_tree grid                     14%   13%   10%   15%   19%   13%   16%   16%   12%   19%   16%
+azalea_tree line                     18%   12%   17%   12%   17%   14%   14%   17%   24%   16%    8%
 birch grid                            2%    1%    2%    0%    0%    0%    0%    0%    0%    0%    0%
 birch line                            3%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 cherry grid                          33%    9%    8%   11%   10%   14%   14%   13%   12%   13%    9%
 cherry line                          16%   21%   17%   17%   16%   19%   17%   15%   16%   15%   14%
-crimson_fungus grid                   1%    0%    5%    4%    9%    3%    6%    4%    9%    2%    7%
-crimson_fungus line                   2%    7%    5%    5%    6%    2%    3%    7%    5%    6%    6%
+crimson_fungus grid                   1%    0%    4%    1%    6%    0%    1%    0%    1%    1%    0%
+crimson_fungus line                   1%    0%    4%    1%    1%    1%    0%    0%    0%    2%    0%
 dark_oak grid                         3%    0%    0%    1%    1%    0%    0%    0%    0%    0%    0%
 dark_oak line                         2%    1%    0%    1%    1%    0%    0%    0%    0%    0%    0%
 fancy_oak grid                        4%    2%    6%    6%    6%    4%    3%    1%    0%    0%    0%
@@ -31,8 +31,8 @@ jungle_bush grid                      0%    0%     -     -     -     -     -    
 jungle_bush line                      0%    0%     -     -     -     -     -     -     -     -     -
 jungle_tree grid                      3%    3%    1%    0%    0%    0%    0%    0%    0%    0%    0%
 jungle_tree line                      4%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
-mangrove grid                        11%    9%   17%   24%   24%   37%   58%   50%   57%   47%   64%
-mangrove line                        18%   24%   25%   36%   43%   41%   62%   58%   52%   67%   58%
+mangrove grid                         0%    1%    1%    3%    1%    4%    8%    0%    0%    0%    0%
+mangrove line                         0%    0%    0%    1%    2%    1%    4%    0%    0%    0%    0%
 mega_jungle_tree grid                 0%    0%    1%    1%    8%    7%    3%    1%    0%    0%    0%
 mega_jungle_tree line                 0%    0%    3%    1%    0%    5%    2%    1%    0%    0%    0%
 mega_pine grid                       10%    8%   10%   14%    0%    0%    0%    0%    0%    0%    0%
@@ -53,25 +53,25 @@ super_birch grid                      3%    3%    1%    0%    0%    0%    0%    
 super_birch line                      7%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 swamp_oak grid                       29%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 swamp_oak line                       13%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
-tall_mangrove grid                   26%   27%   27%   34%   35%   50%   59%   63%   63%   67%   74%
-tall_mangrove line                   28%   37%   31%   45%   62%   58%   67%   65%   57%   65%   63%
-warped_fungus grid                    2%    3%    3%    3%   10%    9%    6%    4%    5%   10%    5%
-warped_fungus line                    2%    4%    5%    5%    2%    4%    3%   11%    8%    3%    2%
+tall_mangrove grid                    1%    8%    4%    2%    5%    7%   14%    4%    3%    1%    1%
+tall_mangrove line                    1%    2%    2%    3%    7%    2%   11%    1%    0%    0%    0%
+warped_fungus grid                    2%    1%    2%    2%    4%    1%    1%    0%    1%    1%    0%
+warped_fungus line                    2%    1%    5%    1%    1%    1%    0%    0%    1%    0%    1%
 
 === CLEAR ALL: orphan leaves per felled tree (avg) | columns: empty blocks between trunks ===
 tree layout                            0     1     2     3     4     5     6     7     8     9    10
-ALL grid                             0.8   0.2   0.4   0.3   0.2   0.3   0.3   0.3   0.3   0.4   0.5
-ALL line                             0.6   0.4   0.4   0.4   0.5   0.4   0.5   0.5   0.5   0.6   0.6
+ALL grid                             0.7   0.2   0.3   0.3   0.2   0.3   0.3   0.3   0.3   0.3   0.4
+ALL line                             0.6   0.3   0.4   0.4   0.5   0.4   0.5   0.4   0.4   0.5   0.5
 acacia grid                          0.8   0.7   0.8   0.4   0.4   0.4   0.4   0.7   0.9   0.9   1.3
 acacia line                          1.1   0.5   0.8   0.7   0.7   0.5   0.7   0.6   1.2   0.9   1.3
-azalea_tree grid                     0.5   0.5   0.5   0.5   0.7   0.8   1.0   1.0   0.9   1.2   1.0
-azalea_tree line                     0.8   0.5   0.8   0.5   0.8   0.8   1.1   1.0   1.1   1.0   0.9
+azalea_tree grid                     0.4   0.2   0.2   0.2   0.2   0.1   0.2   0.2   0.2   0.3   0.2
+azalea_tree line                     0.4   0.2   0.3   0.1   0.2   0.2   0.2   0.2   0.2   0.2   0.2
 birch grid                           0.1   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
 birch line                           0.2   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
 cherry grid                          4.1   0.7   0.6   0.8   0.7   1.0   0.8   1.0   0.9   1.0   0.8
 cherry line                          1.9   1.5   1.4   1.2   1.3   1.5   1.3   1.3   1.4   1.6   1.1
-crimson_fungus grid                  0.2   0.0   0.1   0.2   0.2   0.1   0.2   0.2   0.4   0.1   0.2
-crimson_fungus line                  0.1   0.1   0.1   0.1   0.1   0.2   0.1   0.3   0.2   0.2   0.1
+crimson_fungus grid                  0.2   0.0   0.1   0.1   0.1   0.0   0.0   0.0   0.0   0.0   0.0
+crimson_fungus line                  0.0   0.0   0.0   0.0   0.0   0.1   0.0   0.0   0.0   0.1   0.0
 dark_oak grid                        0.1   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
 dark_oak line                        0.1   0.0   0.0   0.0   0.1   0.0   0.0   0.0   0.0   0.0   0.0
 fancy_oak grid                       0.3   0.1   0.4   0.2   0.3   0.3   0.2   0.0   0.0   0.0   0.0
@@ -84,8 +84,8 @@ jungle_bush grid                     0.0   0.0     0     0     0     0     0    
 jungle_bush line                     0.0   0.0     0     0     0     0     0     0     0     0     0
 jungle_tree grid                     0.1   0.1   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
 jungle_tree line                     0.4   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
-mangrove grid                        0.1   0.1   0.3   0.3   0.4   0.6   1.1   0.8   0.7   0.7   0.9
-mangrove line                        0.2   0.3   0.3   0.5   0.7   0.5   1.0   0.8   0.7   0.9   0.9
+mangrove grid                        0.0   0.0   0.0   0.1   0.0   0.1   0.2   0.0   0.0   0.0   0.0
+mangrove line                        0.0   0.0   0.0   0.0   0.0   0.0   0.1   0.0   0.0   0.0   0.0
 mega_jungle_tree grid                0.0   0.0   0.0   0.0   0.4   0.8   0.7   0.2   0.0   0.0   0.0
 mega_jungle_tree line                0.0   0.0   0.9   0.0   0.0   0.4   0.4   0.0   0.0   0.0   0.0
 mega_pine grid                       0.2   0.2   0.3   0.7   0.0   0.0   0.0   0.0   0.0   0.0   0.0
@@ -106,10 +106,10 @@ super_birch grid                     0.1   0.1   0.0   0.0   0.0   0.0   0.0   0
 super_birch line                     0.7   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
 swamp_oak grid                       2.9   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
 swamp_oak line                       1.5   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
-tall_mangrove grid                   0.4   0.4   0.5   0.5   0.7   1.0   1.2   1.3   1.2   1.3   1.4
-tall_mangrove line                   0.4   0.8   0.5   1.2   1.2   1.5   1.4   1.3   1.2   1.2   1.3
-warped_fungus grid                   0.3   0.1   0.0   0.1   0.3   0.5   0.3   0.2   0.2   0.3   0.1
-warped_fungus line                   0.1   0.2   0.2   0.1   0.0   0.2   0.1   0.5   0.5   0.2   0.2
+tall_mangrove grid                   0.0   0.1   0.0   0.0   0.1   0.1   0.2   0.1   0.0   0.0   0.0
+tall_mangrove line                   0.0   0.0   0.0   0.3   0.1   0.2   0.3   0.0   0.0   0.0   0.0
+warped_fungus grid                   0.3   0.0   0.0   0.1   0.1   0.2   0.0   0.0   0.1   0.1   0.0
+warped_fungus line                   0.1   0.1   0.2   0.0   0.0   0.1   0.0   0.0   0.2   0.0   0.2
 
 === CLEAR ALL: max orphan leaves of one tree | columns: empty blocks between trunks ===
 tree layout                            0     1     2     3     4     5     6     7     8     9    10
@@ -117,14 +117,14 @@ ALL grid                              89    58    35    34    31    51    31    
 ALL line                              71    46    45    41    49    46    44    44    44    48    56
 acacia grid                           10     9     7     7     5     5     5     5     5     5     5
 acacia line                           13     5     5     5     5     5    10     5     5     5     5
-azalea_tree grid                       9     3     4     5     5     3     5     6     4     5     7
-azalea_tree line                       6     5     5     2     3     4     4     3     4     3     5
+azalea_tree grid                       8     3     4     2     4     2     4     2     3     4     2
+azalea_tree line                       6     3     4     1     2     3     2     2     2     3     4
 birch grid                             7     7     2     0     0     0     0     0     0     0     0
 birch line                             9     0     0     0     0     0     0     0     0     0     0
 cherry grid                           36    17    11    11    15    14    15    14    17    15    18
 cherry line                           38    14    17    14    16    22    11    16    16    19    18
-crimson_fungus grid                   26     0     5    15     7     3    10     9    14     6    11
-crimson_fungus line                    4     4     9     4     5    14     4     7    10     6     7
+crimson_fungus grid                   26     0     4    15     4     0     1     0     1     2     0
+crimson_fungus line                    1     0     3     2     1    14     0     0     0     6     0
 dark_oak grid                          5     5     5     5     5     1     0     0     0     0     0
 dark_oak line                          5     5     4     5    10     0     0     0     0     0     0
 fancy_oak grid                        29    26    31    12    26    26    30     5     3     6     1
@@ -137,8 +137,8 @@ jungle_bush grid                       0     0     0     0     0     0     0    
 jungle_bush line                       0     0     0     0     0     0     0     0     0     0     0
 jungle_tree grid                      10     9     5     0     0     0     0     0     0     0     0
 jungle_tree line                      17     0     0     0     0     0     0     0     0     0     0
-mangrove grid                          2     4     5     4     6    18    16     4     4     3     4
-mangrove line                          2     2     2     3     4     3     3     3     3     5     3
+mangrove grid                          0     3     1     4     1    16    15     0     0     1     0
+mangrove line                          0     0     0     1     2     1     2     0     0     0     0
 mega_jungle_tree grid                  0     0     1     4    10    51    26    26     0     0     0
 mega_jungle_tree line                  0     0    26     2     0    10    26     1     0     0     0
 mega_pine grid                         4     4    12    24     0     0     0     0     0     0     0
@@ -159,25 +159,25 @@ super_birch grid                       5     6     5     0     0     0     0    
 super_birch line                      21     0     0     0     0     0     0     0     0     0     0
 swamp_oak grid                        37     0     0     0     0     0     0     0     0     0     0
 swamp_oak line                        13     0     0     0     0     0     0     0     0     0     0
-tall_mangrove grid                     5     3     5     7    16     5     6     5     5     5     6
-tall_mangrove line                     4     4     5    29     5    14    13     5     4     3     7
-warped_fungus grid                    23     6     3     7    11    20    17    10    10    11     4
-warped_fungus line                     8     7    23     5     2    10     8    10    16    10    15
+tall_mangrove grid                     2     3     1     1    13     2     4     4     1     3     1
+tall_mangrove line                     2     1     2    28     3    14    10     2     0     0     0
+warped_fungus grid                    23     1     3     7     2    20     8     0    10     5     0
+warped_fungus line                     8     7    23     3     1    10     0     0    16     0    15
 
 === CLEAR ALL: layouts with any orphan leaf | columns: empty blocks between trunks ===
 tree layout                            0     1     2     3     4     5     6     7     8     9    10
-ALL grid                             32%   18%   28%   26%   28%   28%   27%   24%   25%   24%   27%
-ALL line                             23%   16%   20%   23%   22%   20%   20%   21%   21%   21%   21%
+ALL grid                             29%   14%   24%   22%   23%   22%   22%   18%   18%   17%   19%
+ALL line                             19%   11%   17%   18%   18%   15%   15%   14%   14%   15%   15%
 acacia grid                         100%   40%   63%   40%   43%   60%   70%  100%  100%   90%  100%
 acacia line                          70%   33%   47%   63%   53%   37%   47%   50%   80%   60%   80%
-azalea_tree grid                     90%   67%   77%   83%  100%  100%  100%  100%  100%  100%  100%
-azalea_tree line                     90%   67%   80%   80%  100%   90%  100%  100%  100%  100%   90%
+azalea_tree grid                     83%   30%   40%   50%   80%   77%   70%   80%   60%   90%   70%
+azalea_tree line                     53%   33%   53%   50%   60%   43%   60%   70%   77%   60%   30%
 birch grid                            7%    5%   12%    0%    0%    0%    0%    0%    0%    0%    0%
 birch line                            6%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 cherry grid                         100%   23%   25%   37%   38%   55%   60%   57%   62%   62%   58%
 cherry line                          57%   43%   38%   47%   48%   50%   50%   57%   53%   57%   50%
-crimson_fungus grid                  10%    0%   30%   27%   48%   20%   35%   30%   60%   20%   45%
-crimson_fungus line                   7%   20%   17%   17%   23%   10%   15%   30%   25%   30%   25%
+crimson_fungus grid                  10%    0%   22%   12%   45%    0%    5%    0%    5%    5%    0%
+crimson_fungus line                   2%    0%   13%    5%    3%    5%    0%    0%    0%   10%    0%
 dark_oak grid                        20%    2%    2%    7%    5%    2%    0%    0%    0%    0%    0%
 dark_oak line                         7%    2%    2%    3%    3%    0%    0%    0%    0%    0%    0%
 fancy_oak grid                       26%    9%   23%   32%   38%   31%   24%    9%    3%    2%    2%
@@ -190,8 +190,8 @@ jungle_bush grid                      0%    0%    0%    0%    0%    0%    0%    
 jungle_bush line                      0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 jungle_tree grid                     22%   17%    7%    0%    0%    0%    0%    0%    0%    0%    0%
 jungle_tree line                     13%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
-mangrove grid                        50%   80%   77%   90%   87%  100%  100%  100%  100%  100%  100%
-mangrove line                        80%   77%   70%   97%   87%   90%  100%  100%  100%  100%  100%
+mangrove grid                         0%   10%    7%   27%    7%   27%   43%    0%    0%    3%    0%
+mangrove line                         0%    0%    0%    3%    7%    7%   17%    0%    0%    0%    0%
 mega_jungle_tree grid                 0%    0%    7%    7%   53%   57%   27%    7%    0%    0%    0%
 mega_jungle_tree line                 0%    0%   17%    7%    0%   20%    7%    3%    0%    0%    0%
 mega_pine grid                       27%   30%   40%   50%    0%    0%    0%    0%    0%    0%    0%
@@ -212,10 +212,10 @@ super_birch grid                     17%   17%    8%    0%    0%    0%    0%    
 super_birch line                     22%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 swamp_oak grid                       93%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 swamp_oak line                       60%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
-tall_mangrove grid                  100%  100%   93%  100%  100%  100%  100%  100%  100%  100%  100%
-tall_mangrove line                   90%  100%   93%   96%  100%  100%  100%  100%   96%  100%  100%
-warped_fungus grid                   15%   10%   17%   25%   58%   70%   50%   40%   40%   70%   40%
-warped_fungus line                    5%   10%   17%   22%   12%   20%   15%   40%   40%   15%   10%
+tall_mangrove grid                   11%   63%   33%   13%   30%   48%   70%   29%   19%    4%    5%
+tall_mangrove line                    7%    7%   11%   11%   26%   11%   48%    4%    0%    0%    0%
+warped_fungus grid                   15%    2%   10%   17%   35%   10%    5%    0%   10%    5%    0%
+warped_fungus line                    5%    3%   15%    7%    7%    5%    0%    0%    5%    0%    5%
 
 === CLEAR ALL: notFelled% (trees timber did not trigger on) | columns: empty blocks between trunks ===
 tree layout                            0     1     2     3     4     5     6     7     8     9    10
@@ -325,18 +325,18 @@ warped_fungus line                  100%  100%  100%  100%  100%  100%  100%  10
 
 === CENTRE CUT: orphanCuts% (cuts that left own leaves with nothing holding them; FAIL if > 0) | columns: empty blocks between trunks ===
 tree layout                            0     1     2     3     4     5     6     7     8     9    10
-ALL grid                              3%    3%    2%    1%    2%    2%    2%    3%    4%    7%    6%
-ALL line                              5%    4%    5%    3%    5%    4%    5%    6%    6%    7%    6%
+ALL grid                              2%    2%    1%    0%    1%    0%    1%    1%    2%    4%    3%
+ALL line                              4%    3%    4%    2%    3%    2%    3%    2%    3%    4%    3%
 acacia grid                          10%   10%    0%    0%    0%    0%    0%   40%   20%   20%   40%
 acacia line                          10%   20%   20%   10%   10%   20%   20%   20%   40%   10%    0%
-azalea_tree grid                     30%   20%   20%   20%   30%   50%   20%   40%   50%   90%   80%
-azalea_tree line                     20%   50%   40%   30%   60%   40%   50%   50%   60%   80%   60%
+azalea_tree grid                     10%    0%   20%    0%    0%   10%   10%   10%   10%   30%   20%
+azalea_tree line                      0%   20%   20%    0%   20%   10%   10%    0%   10%   30%   10%
 birch grid                            0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 birch line                            0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 cherry grid                          25%   30%   15%    5%   20%   10%    5%    0%    5%    5%   10%
 cherry line                          20%   15%   35%   10%   25%    5%   15%   10%   25%   15%   25%
-crimson_fungus grid                   0%    0%    0%    5%    0%    0%   15%    5%    0%    0%   12%
-crimson_fungus line                   0%    5%    0%    0%    4%    5%    7%   12%    3%   17%    7%
+crimson_fungus grid                   0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
+crimson_fungus line                   0%    0%    0%    0%    0%    0%    7%    0%    0%   14%    0%
 dark_oak grid                         0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 dark_oak line                         0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 fancy_oak grid                        0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
@@ -349,8 +349,8 @@ jungle_bush grid                       -     -     -     -     -     -     -    
 jungle_bush line                       -     -     -     -     -     -     -     -     -     -     -
 jungle_tree grid                      0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 jungle_tree line                      0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
-mangrove grid                        20%   20%    0%    0%   10%   20%   50%   60%   40%   60%   70%
-mangrove line                        50%   40%   10%   30%   50%   50%   50%   50%   70%   56%   60%
+mangrove grid                         0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
+mangrove line                         0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 mega_jungle_tree grid                 0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 mega_jungle_tree line                 0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 mega_pine grid                        0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
@@ -371,10 +371,10 @@ super_birch grid                      0%    0%    0%    0%    0%    0%    0%    
 super_birch line                      0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 swamp_oak grid                        0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 swamp_oak line                        0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
-tall_mangrove grid                   11%   33%   20%   50%   50%   33%   22%   63%   89%   63%  100%
-tall_mangrove line                   40%   33%   44%   44%   56%   67%   78%   89%   67%   80%   89%
-warped_fungus grid                    0%    0%    0%    4%    0%    0%    0%   10%   18%    0%    8%
-warped_fungus line                   17%    0%    0%    0%    0%    0%    0%   10%    0%    0%    4%
+tall_mangrove grid                    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
+tall_mangrove line                    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
+warped_fungus grid                    0%    0%    0%    0%    0%    0%    0%    0%   15%    0%    0%
+warped_fungus line                   17%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 
 === CENTRE CUT: heldCuts% (cuts that left own leaves a neighbour still holds; they must be taken by that neighbour's cut later) | columns: empty blocks between trunks ===
 tree layout                            0     1     2     3     4     5     6     7     8     9    10
@@ -389,7 +389,7 @@ birch line                            0%    0%    0%    0%    0%    0%    0%    
 cherry grid                           0%    0%    5%    5%    0%    0%   15%   10%   10%    5%    0%
 cherry line                           0%    0%    0%    0%    0%    0%    0%    0%    0%    5%    5%
 crimson_fungus grid                   0%    0%    0%    0%   20%    0%    0%    0%    0%    0%    0%
-crimson_fungus line                   0%    0%    0%    0%    0%    0%    7%    0%    0%    0%    0%
+crimson_fungus line                   0%    5%    0%    0%    4%    0%    7%    0%    0%    0%    0%
 dark_oak grid                         0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 dark_oak line                         0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
 fancy_oak grid                        0%    0%    0%    0%    0%    0%    0%    0%    0%    0%    0%
@@ -591,17 +591,17 @@ warped_fungus line                   156   128    72    46    29    14     0    
 === CLEAR ALL: why the orphaned leaves were left, per family (all gaps, all orders) ===
 family                      orphans  of canopy why (N neighbour rule, O search order, R out of reach)
 acacia                         3109       1.1% N0% O96% R4%        
-azalea_tree                    3405       1.1% N0% O24% R76%       
+azalea_tree                     902       0.3% N0% O91% R9%        
 birch                           220       0.0% N0% O0% R100%       
 cherry                         9183       0.7% N0% O92% R8%        
-crimson_fungus                 1379       0.3% N0% O14% R86%       
+crimson_fungus                  348       0.1% N0% O56% R44%       
 dark_oak                        151       0.0% N0% O46% R54%       
 fancy_oak                      3365       0.1% N0% O71% R29%       
 huge_brown_mushroom               0       0.0% -                   
 huge_red_mushroom                 3       0.0% N0% O0% R100%       
 jungle_bush                       0          - -                   
 jungle_tree                     212       0.0% N0% O0% R100%       
-mangrove                       2380       0.6% N0% O2% R98%        
+mangrove                        107       0.0% N0% O47% R53%       
 mega_jungle_tree                813       0.1% N0% O3% R97%        
 mega_pine                       232       0.1% N0% O3% R97%        
 mega_spruce                    1432       0.1% N0% O3% R97%        
@@ -612,5 +612,5 @@ poplar                        51441       1.1% N0% O94% R6%
 spruce                          125       0.0% N0% O0% R100%       
 super_birch                     239       0.1% N0% O0% R100%       
 swamp_oak                      1006       0.2% N0% O100% R0%       
-tall_mangrove                  3455       0.4% N0% O6% R94%        
-warped_fungus                  1914       0.4% N0% O17% R83%       
+tall_mangrove                   285       0.0% N0% O74% R26%       
+warped_fungus                   604       0.1% N0% O52% R48%       

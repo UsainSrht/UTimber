@@ -75,6 +75,7 @@ public class RealTest {
         List<RealWorld.TreeBase> trees = new ArrayList<>();
         Map<Long, RealWorld.TreeBase> owner = new HashMap<>();
         Set<Long> treeWood = new HashSet<>();
+        Set<Long> looseBefore = new HashSet<>(); // own canopy already loose in the untouched world (vanilla decays it anyway)
         int ix0, iz0, ix1, iz1, minY, maxY, cx0, cz0, cx1, cz1;
         boolean inner(long[] b) { return b[0] >= ix0 && b[0] <= ix1 && b[2] >= iz0 && b[2] <= iz1; }
     }
@@ -219,6 +220,7 @@ public class RealTest {
             }
         }
         ar.owner.forEach((k, o) -> { if (!ar.wood.contains(k)) o.canopy.add(k); });
+        for (RealWorld.TreeBase g : ar.trees) for (long k : g.canopy) if (Left.orphan(w, null, k)) ar.looseBefore.add(k);
     }
 
     static String curWorld, curArea, curOrder;
@@ -260,6 +262,7 @@ public class RealTest {
             for (long k : g.canopy) {
                 lt.own++;
                 if (removed.contains(k)) continue;
+                if (ar.looseBefore.contains(k)) { lt.looseBefore++; continue; }
                 int r = Left.reason(k, pre, pr, ideal);
                 boolean orphan = Left.orphan(w, removed, k);
                 lt.left++; leftHere++;
@@ -365,6 +368,7 @@ public class RealTest {
                 c.left.own++;
                 long[] pt = perTree.computeIfAbsent(g, x -> new long[2]);
                 if (!now.equals(orig)) continue;
+                if (ar.looseBefore.contains(k)) { c.left.looseBefore++; continue; }
                 if (!Detect.isDecayingLeaf(orig)) c.capsLeft++;
                 int r = reason.getOrDefault(k, Left.REACH);
                 boolean orphan = Left.orphan(w, null, k);
@@ -478,15 +482,15 @@ public class RealTest {
                 pct(a.capCuts, a.felled), a.nanos / 1e6 / Math.max(1, a.cuts), a.maxNanos / 1e6, Detect.fmtAll(a.configs));
     }
     static void clearHeader() {
-        System.out.printf("%-44s %6s %7s %8s %9s %12s %9s %8s %-16s %10s %-16s %12s %11s%n", "", "trees", "felled", "takenBy", "notFelled",
-                "orphanTrees%", "orphans", "maxOrph", "why", "heldLeft", "why held", "logsFloating", "stumpsLeft");
+        System.out.printf("%-44s %6s %7s %8s %9s %12s %9s %8s %-16s %10s %-16s %12s %11s %11s%n", "", "trees", "felled", "takenBy", "notFelled",
+                "orphanTrees%", "orphans", "maxOrph", "why", "heldLeft", "why held", "logsFloating", "stumpsLeft", "looseBefore");
     }
     static void clearRow(String k, Clear c) {
         Left.Tally t = c.left;
-        System.out.printf("%-44s %6d %7s %8s %9s %12s %9s %8d %-16s %10s %-16s %12s %11s%n", k, c.trees, pct(c.felled, c.trees), pct(c.takenEarlier, c.trees), pct(c.notFelled, c.trees),
+        System.out.printf("%-44s %6d %7s %8s %9s %12s %9s %8d %-16s %10s %-16s %12s %11s %11d%n", k, c.trees, pct(c.felled, c.trees), pct(c.takenEarlier, c.trees), pct(c.notFelled, c.trees),
                 Left.pct(t.unitsWithOrphan, t.units), t.orphan + " (" + Left.pct1(t.orphan, t.own) + ")", t.maxOrphan, t.reasons(t.orphanBy),
                 t.attached + " (" + Left.pct1(t.attached, t.own) + ")", t.reasons(t.attachedBy),
-                c.logsFloating + " (" + pct(c.logsFloating, c.ownLogs) + ")", c.logsStanding + " (" + pct(c.logsStanding, c.ownLogs) + ")");
+                c.logsFloating + " (" + pct(c.logsFloating, c.ownLogs) + ")", c.logsStanding + " (" + pct(c.logsStanding, c.ownLogs) + ")", t.looseBefore);
     }
 
     static void print() {
@@ -508,7 +512,8 @@ public class RealTest {
         System.out.println("\n=== C. CLEAR EVERY TREE IN THE AREA ONE AFTER ANOTHER (cuts add up); what is left of the felled trees ===");
         System.out.println("felled = felled by its own cut; takenBy = its trunk was already taken by a neighbour's cut; notFelled = timber did not trigger (tree stays, not counted below)");
         System.out.println("orphanTrees% = felled/taken trees with at least one orphaned own leaf at the end; orphans = orphaned own leaves (share of their canopy);");
-        System.out.println("heldLeft = own leaves left that a standing log (an unfelled tree, a tree outside the area) still holds");
+        System.out.println("heldLeft = own leaves left that a standing log (an unfelled tree, a tree outside the area) still holds;");
+        System.out.println("looseBefore = own leaves that were already loose before any cut (world generation leftovers, vanilla decays them anyway; not counted above)");
         clearHeader();
         C_TOTAL.forEach(RealTest::clearRow);
         System.out.println();

@@ -1,0 +1,36 @@
+legend: * cut block | T own log taken, t own log left | + own leaf taken | N/O/R own leaf LEFT and orphaned (N neighbour rule, O search order, R out of reach), n/o/r own leaf left but still held by a standing log | X other tree's log taken, x other log | % other tree's leaf taken, , other leaf | _ ground, ~ water
+
+2 above bottom mega_jungle_tree | felled as jungle | cut at 0 66 0 | own canopy 203, left 178, orphaned 5 (N 0, O 0, R 5)
+  x -6..7 (left to right), z -6..7 (top to bottom)
+  y=74             y=73             y=72             y=71             y=70             y=69             y=68
+
+                                        _ rr             _                _                _                _
+                         rr            _Rrrrrr_         _      _         _      _         _      _         _      _
+        rr            _Rrrrrr          Rrrrrrrr_                _                _                _                _
+      +++nnr          R+++nnrr        Rr+++nnrrr
+      +++nnr_        _r+++nnrr_       rr+++nnrrr_          __    _          __    _          __    _          __    _
+    _r+++nnrr        rr++Tnnrrr      rrr++Ttnrrrr         _Tt_             _Tt_              Tt              _Tt
+     rnnnnnrr        rrnnnnnrrr_     rrrnnttnrrrr         _tt_              tt               tt_             _tt
+     _nnnnnr          rnnnnnrr_       rrnnnnnrrr           __               _                __               _
+      rrrrrr_         rrrrrrrr        rrrrrrrrrr
+        rr             rrrrrr          rrrrrrrr
+         _             _ rr            _rrrrrr          _                _                _                _
+                         _                rr
+
+  y=67             y=66             y=65             y=64
+
+
+
+
+
+        __                _
+       _Tt_             _*t_             _tt_             _tt
+       _tt               tt_             _tt_             _tt_
+         _               __               __               _
+
+
+
+
+
+
+

@@ -79,11 +79,11 @@ public class Left {
 
     /** leftover tally of one cut or of one cleared area */
     static class Tally {
-        long own, left, orphan, attached;
+        long own, left, orphan, attached, looseBefore;
         long[] orphanBy = new long[3], attachedBy = new long[3];
         int units, unitsWithOrphan, unitsWithLeft, maxOrphan, maxLeft;
         void add(Tally t) {
-            own += t.own; left += t.left; orphan += t.orphan; attached += t.attached;
+            own += t.own; left += t.left; looseBefore += t.looseBefore; orphan += t.orphan; attached += t.attached;
             for (int i = 0; i < 3; i++) { orphanBy[i] += t.orphanBy[i]; attachedBy[i] += t.attachedBy[i]; }
             units += t.units; unitsWithOrphan += t.unitsWithOrphan; unitsWithLeft += t.unitsWithLeft; maxOrphan = Math.max(maxOrphan, t.maxOrphan); maxLeft = Math.max(maxLeft, t.maxLeft);
         }

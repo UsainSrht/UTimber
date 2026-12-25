@@ -218,6 +218,7 @@ public class Detect {
             for (long k : tCanopy) {
                 t.own++;
                 if (removed.contains(k)) continue;
+                if (Left.orphan(w, null, k)) { t.looseBefore++; continue; } // loose already before the cut: vanilla decays it anyway
                 int r = Left.reason(k, pre, pr, ideal);
                 boolean orphan = Left.orphan(w, removed, k);
                 t.left++; leftHere++;
@@ -379,7 +380,7 @@ public class Detect {
     // ---------- aggregation ----------
     static class Agg {
         int samples, breaks, detected, anyLeftoverLogs, anyStuck, anyForeign, decorSamples;
-        long leftoverLogs, stuck, foreignLogs, foreignCanopy, maxNanos, treeLogs, treeCanopy, capturedCanopy, minCanopyPct = 100;
+        long leftoverLogs, stuck, foreignLogs, foreignCanopy, maxNanos, nanos, treeLogs, treeCanopy, capturedCanopy, minCanopyPct = 100;
         int maxLeftover, maxForeign, minTreeLogs = Integer.MAX_VALUE, maxTreeLogs;
         Map<String, Integer> configs = new TreeMap<>();
         Left.Tally left = new Left.Tally();
@@ -394,7 +395,7 @@ public class Detect {
             if (o.floatingDecor > 0) decorSamples++;
             leftoverLogs += o.leftoverLogs; stuck += o.stuckLeaves; foreignLogs += o.foreignLogs; foreignCanopy += o.foreignCanopy;
             maxLeftover = Math.max(maxLeftover, o.leftoverLogs); maxForeign = Math.max(maxForeign, o.foreignLogs);
-            maxNanos = Math.max(maxNanos, o.nanos);
+            maxNanos = Math.max(maxNanos, o.nanos); nanos += o.nanos;
             treeLogs += o.treeLogs; treeCanopy += o.treeCanopy; capturedCanopy += o.capturedCanopy;
             if (o.treeCanopy > 0) minCanopyPct = Math.min(minCanopyPct, 100L * o.capturedCanopy / o.treeCanopy);
             minTreeLogs = Math.min(minTreeLogs, o.treeLogs); maxTreeLogs = Math.max(maxTreeLogs, o.treeLogs);
@@ -485,15 +486,15 @@ public class Detect {
     }
 
     static void isoHeader() {
-        System.out.printf("%-32s %5s %9s %-34s %10s %9s %9s %8s %8s %10s %-16s %7s %6s%n", "feature", "n", "detected", "config used", "logs", "leftLogs%",
-                "leafCuts%", "avgLeft", "maxLeft", "leftShare", "why", "decor%", "maxMs");
+        System.out.printf("%-32s %5s %9s %-34s %10s %9s %9s %8s %8s %10s %-16s %7s %6s %6s %8s%n", "feature", "n", "detected", "config used", "logs", "leftLogs%",
+                "leafCuts%", "avgLeft", "maxLeft", "leftShare", "why", "decor%", "maxMs", "avgMs", "looseBf");
     }
     static void isoRow(String k, Agg a) {
         Left.Tally t = a.left;
-        System.out.printf("%-32s %5d %9s %-34s %4d-%-5d %9s %9s %8s %8d %10s %-16s %7s %6.1f%n", k, a.samples, pct(a.detected, a.breaks),
+        System.out.printf("%-32s %5d %9s %-34s %4d-%-5d %9s %9s %8s %8d %10s %-16s %7s %6.1f %6.2f %8d%n", k, a.samples, pct(a.detected, a.breaks),
                 fmt(a.configs), a.minTreeLogs, a.maxTreeLogs, pct(a.anyLeftoverLogs, a.breaks),
                 Left.pct(t.unitsWithLeft, t.units), Left.avg(t.left, t.units), t.maxLeft, Left.pct1(t.left, t.own), t.reasons(sum(t.orphanBy, t.attachedBy)),
-                pct(a.decorSamples, a.breaks), a.maxNanos / 1e6);
+                pct(a.decorSamples, a.breaks), a.maxNanos / 1e6, a.nanos / 1e6 / Math.max(1, a.breaks), t.looseBefore);
     }
     static long[] sum(long[] a, long[] b) { long[] r = new long[a.length]; for (int i = 0; i < a.length; i++) r[i] = a[i] + b[i]; return r; }
 

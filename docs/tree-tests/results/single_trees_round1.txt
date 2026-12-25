@@ -2,70 +2,70 @@
 === ISOLATED TREES (break bottom trunk log; every bottom log of 2x2 trunks) ===
 leafCuts% = felled cuts that left at least one own leaf behind (FAIL if > 0); avgLeft / maxLeft = own leaves left per felled cut;
 leftShare = share of all own canopy left; why = reasons of left leaves (N neighbour rule, O search order, R out of reach)
-feature                              n  detected config used                              logs leftLogs% leafCuts%  avgLeft  maxLeft  leftShare why               decor%  maxMs
-acacia                             200      100% acacia=200                            5-12           0%       24%      1.2        5       1.6% N0% O100% R0%         0%   45,0
-azalea_tree                        200      100% azalea=200                            6-9            0%       68%      1.3        6       1.4% N0% O28% R72%         0%    2,7
-birch                              200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     0%    4,0
-birch_bees_0002                    200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     1%    2,8
-birch_bees_0002_leaf_litter        200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     0%    1,0
-birch_bees_002                     200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     2%    1,9
-birch_bees_005                     200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     4%    3,0
-birch_leaf_litter                  200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     0%    9,4
-cherry                             200      100% cherry=200                            8-24           0%       30%      2.5       22       1.0% N0% O100% R0%         0%    5,7
-cherry_bees_005                    200      100% cherry=200                            8-24           0%       24%      2.1       17       0.8% N0% O100% R0%         7%    1,9
-crimson_fungus                     200      100% crimson_fungus=184,large_crimson_fungus=52    4-73           0%        0%      0.0        0       0.0% -                     0%   10,1
-crimson_fungus_planted             200      100% crimson_fungus=189,large_crimson_fungus=11    4-26           0%        0%      0.0        0       0.0% -                     0%    3,5
-dark_oak                           200      100% dark_oak=800                         24-57           0%        0%      0.0        0       0.0% -                     0%    6,9
-dark_oak_leaf_litter               200      100% dark_oak=800                         27-56           0%        0%      0.0        0       0.0% -                     0%    2,3
-fallen_birch_tree                  200        0% NONE=200                              4-7            0%         -        0        0          - -                     0%    0,0
-fallen_jungle_tree                 200        0% NONE=200                              3-10           0%         -        0        0          - -                     0%    0,1
-fallen_oak_tree                    200        0% NONE=200                              3-6            0%         -        0        0          - -                     0%    0,2
-fallen_poplar_tree                 200        0% NONE=200                              3-6            0%         -        0        0          - -                     0%    0,1
-fallen_spruce_tree                 200        0% NONE=200                              5-9            0%         -        0        0          - -                     0%    0,0
-fallen_super_birch_tree            200        0% NONE=200                              4-14           0%         -        0        0          - -                     0%    0,0
-fancy_oak                          200      100% fancy_oak=111,oak=89                  4-32           0%        0%      0.0        0       0.0% -                     0%    2,7
-fancy_oak_bees                     200      100% fancy_oak=142,oak=58                  4-31           0%        0%      0.0        0       0.0% -                    92%    5,0
-fancy_oak_bees_0002_leaf_litter    200      100% fancy_oak=127,oak=73                  4-31           0%        0%      0.0        0       0.0% -                     1%    1,9
-fancy_oak_bees_002                 200      100% fancy_oak=151,oak=49                  4-34           0%        0%      0.0        0       0.0% -                     3%    3,1
-fancy_oak_bees_005                 200      100% fancy_oak=113,oak=87                  4-32           0%        0%      0.0        0       0.0% -                     7%    1,9
-fancy_oak_leaf_litter              200      100% fancy_oak=120,oak=80                  4-31           0%        0%      0.0        0       0.0% -                     0%    2,7
-huge_brown_mushroom                200      100% brown_mushroom=200                    4-12           0%        0%      0.0        0       0.0% -                     0%    0,6
-huge_red_mushroom                  200      100% red_mushroom=200                      4-12           0%        0%      0.0        0       0.0% -                     0%    1,4
-jungle_bush                        200        0% NONE=200                              1-1            0%         -        0        0          - -                     0%    0,0
-jungle_tree                        200      100% jungle=200                            4-12           0%        0%      0.0        0       0.0% -                    20%    0,4
-jungle_tree_no_vine                200      100% jungle=200                            4-12           0%        0%      0.0        0       0.0% -                     0%    2,0
-mangrove                           200      100% mangrove=200                         13-42           0%       55%      0.8        4       0.7% N0% O0% R100%         1%    1,8
-mega_jungle_tree                   200      100% large_jungle=800                     37-134          0%        0%      0.0        0       0.0% -                     0%   37,3
-mega_pine                          200      100% large_spruce=800                     53-113          0%        0%      0.0        0       0.0% -                     0%    6,2
-mega_spruce                        200      100% large_spruce=800                     49-113          0%        0%      0.0        0       0.0% -                     0%   23,2
-oak                                200      100% oak=136,fancy_oak=64                  4-6            0%        0%      0.0        0       0.0% -                     0%    1,8
-oak_bees_0002_leaf_litter          200      100% oak=127,fancy_oak=73                  4-6            0%        0%      0.0        0       0.0% -                     0%    1,5
-oak_bees_002                       200      100% oak=129,fancy_oak=71                  4-6            0%        0%      0.0        0       0.0% -                     0%    1,4
-oak_bees_005                       200      100% oak=123,fancy_oak=77                  4-6            0%        0%      0.0        0       0.0% -                     1%    0,5
-oak_leaf_litter                    200      100% oak=125,fancy_oak=75                  4-6            0%        0%      0.0        0       0.0% -                     0%    0,7
-orange_poplar                      200      100% poplar=200                            8-26           0%       11%      3.0       60       1.3% N0% O100% R0%         0%    1,3
-orange_poplar_leaf_litter          200      100% poplar=200                            8-26           0%       15%      6.2       62       2.4% N0% O100% R0%         0%    1,7
-pale_oak                           200      100% pale_oak=800                         26-60           0%        9%      0.5        5       0.4% N0% O100% R0%         0%   10,9
-pale_oak_bonemeal                  200      100% pale_oak=800                         26-60           0%        8%      0.4        5       0.3% N0% O100% R0%         0%    1,6
-pale_oak_creaking                  200      100% pale_oak=800                         24-56           0%        9%      0.4        5       0.4% N0% O100% R0%        29%    3,1
-pine                               200      100% spruce=200                            6-10           0%        0%      0.0        0       0.0% -                     0%    0,3
-red_poplar                         200      100% poplar=200                            8-27           0%       15%      4.9       59       2.1% N0% O100% R0%         0%    1,5
-red_poplar_leaf_litter             200      100% poplar=200                            8-27           0%       19%      7.4       61       2.9% N0% O100% R0%         0%    1,8
-spruce                             200      100% spruce=200                            5-8            0%        0%      0.0        0       0.0% -                     0%    1,0
-super_birch_bees                   200      100% birch=200                             5-13           0%        0%      0.0        0       0.0% -                   100%    0,4
-super_birch_bees_0002              200      100% birch=200                             5-13           0%        0%      0.0        0       0.0% -                     0%    1,1
-swamp_oak                          200      100% fancy_oak=158,oak=42                  5-8            0%        0%      0.0        0       0.0% -                     0%    1,6
-tall_mangrove                      187      100% mangrove=187                         33-85           0%       77%      1.8        7       0.5% N0% O0% R100%         0%    4,3
-warped_fungus                      200      100% warped_fungus=183,large_warped_fungus=56    4-129          0%        0%      0.0        0       0.0% -                     0%    6,8
-warped_fungus_planted              200      100% warped_fungus=189,large_warped_fungus=11    4-26           0%        0%      0.0        0       0.0% -                     0%    3,1
-yellow_poplar                      200      100% poplar=200                            8-27           0%       18%      5.2       60       2.2% N0% O100% R0%         0%    4,6
-yellow_poplar_leaf_litter          200      100% poplar=200                            8-26           0%       10%      2.0       59       0.9% N0% O100% R0%         0%    5,0
+feature                              n  detected config used                              logs leftLogs% leafCuts%  avgLeft  maxLeft  leftShare why               decor%  maxMs  avgMs  looseBf
+acacia                             200      100% acacia=200                            5-12           0%       24%      1.2        5       1.6% N0% O100% R0%         0%  246,2   2,29        0
+azalea_tree                        200      100% azalea=200                            6-9            0%       21%      0.4        4       0.4% N0% O100% R0%         0%   10,9   0,69      184
+birch                              200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     0%    4,6   0,16        0
+birch_bees_0002                    200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     1%    6,2   0,18        0
+birch_bees_0002_leaf_litter        200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     0%    1,8   0,13        0
+birch_bees_002                     200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     2%    6,7   0,25        0
+birch_bees_005                     200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     4%    0,9   0,13        0
+birch_leaf_litter                  200      100% birch=200                             5-7            0%        0%      0.0        0       0.0% -                     0%   59,1   0,82        0
+cherry                             200      100% cherry=200                            8-24           0%       30%      2.5       22       1.0% N0% O100% R0%         0%   11,3   1,29        0
+cherry_bees_005                    200      100% cherry=200                            8-24           0%       24%      2.1       17       0.8% N0% O100% R0%         7%    3,3   0,89        0
+crimson_fungus                     200      100% crimson_fungus=184,large_crimson_fungus=52    4-73           0%        0%      0.0        0       0.0% -                     0%   13,2   1,99        0
+crimson_fungus_planted             200      100% crimson_fungus=189,large_crimson_fungus=11    4-26           0%        0%      0.0        0       0.0% -                     0%    4,0   1,26        0
+dark_oak                           200      100% dark_oak=800                         24-57           0%        0%      0.0        0       0.0% -                     0%   54,1   1,49        0
+dark_oak_leaf_litter               200      100% dark_oak=800                         27-56           0%        0%      0.0        0       0.0% -                     0%    2,8   1,01        0
+fallen_birch_tree                  200        0% NONE=200                              4-7            0%         -        0        0          - -                     0%    0,3   0,00        0
+fallen_jungle_tree                 200        0% NONE=200                              3-10           0%         -        0        0          - -                     0%    0,0   0,00        0
+fallen_oak_tree                    200        0% NONE=200                              3-6            0%         -        0        0          - -                     0%    0,2   0,05        0
+fallen_poplar_tree                 200        0% NONE=200                              3-6            0%         -        0        0          - -                     0%    0,1   0,02        0
+fallen_spruce_tree                 200        0% NONE=200                              5-9            0%         -        0        0          - -                     0%    0,1   0,00        0
+fallen_super_birch_tree            200        0% NONE=200                              4-14           0%         -        0        0          - -                     0%    0,0   0,00        0
+fancy_oak                          200      100% fancy_oak=111,oak=89                  4-32           0%        0%      0.0        0       0.0% -                     0%    2,1   0,59        0
+fancy_oak_bees                     200      100% fancy_oak=142,oak=58                  4-31           0%        0%      0.0        0       0.0% -                    92%    2,9   0,61        0
+fancy_oak_bees_0002_leaf_litter    200      100% fancy_oak=127,oak=73                  4-31           0%        0%      0.0        0       0.0% -                     1%    4,4   0,73        0
+fancy_oak_bees_002                 200      100% fancy_oak=151,oak=49                  4-34           0%        0%      0.0        0       0.0% -                     3%    3,0   0,85        0
+fancy_oak_bees_005                 200      100% fancy_oak=113,oak=87                  4-32           0%        0%      0.0        0       0.0% -                     7%    2,0   0,56        0
+fancy_oak_leaf_litter              200      100% fancy_oak=120,oak=80                  4-31           0%        0%      0.0        0       0.0% -                     0%    1,8   0,63        0
+huge_brown_mushroom                200      100% brown_mushroom=200                    4-12           0%        0%      0.0        0       0.0% -                     0%    0,3   0,09        0
+huge_red_mushroom                  200      100% red_mushroom=200                      4-12           0%        0%      0.0        0       0.0% -                     0%    1,9   0,20        0
+jungle_bush                        200        0% NONE=200                              1-1            0%         -        0        0          - -                     0%    0,0   0,01        0
+jungle_tree                        200      100% jungle=200                            4-12           0%        0%      0.0        0       0.0% -                    20%    4,6   0,17        0
+jungle_tree_no_vine                200      100% jungle=200                            4-12           0%        0%      0.0        0       0.0% -                     0%    3,4   0,16        0
+mangrove                           200      100% mangrove=200                         13-42           0%        0%      0.0        0       0.0% -                     1%    5,9   0,67      168
+mega_jungle_tree                   200      100% large_jungle=800                     37-134          0%        0%      0.0        0       0.0% -                     0%   18,6   4,66        0
+mega_pine                          200      100% large_spruce=800                     53-113          0%        0%      0.0        0       0.0% -                     0%    9,1   3,37        0
+mega_spruce                        200      100% large_spruce=800                     49-113          0%        0%      0.0        0       0.0% -                     0%   41,1   4,46        0
+oak                                200      100% oak=136,fancy_oak=64                  4-6            0%        0%      0.0        0       0.0% -                     0%    0,6   0,25        0
+oak_bees_0002_leaf_litter          200      100% oak=127,fancy_oak=73                  4-6            0%        0%      0.0        0       0.0% -                     0%    0,7   0,24        0
+oak_bees_002                       200      100% oak=129,fancy_oak=71                  4-6            0%        0%      0.0        0       0.0% -                     0%    0,4   0,23        0
+oak_bees_005                       200      100% oak=123,fancy_oak=77                  4-6            0%        0%      0.0        0       0.0% -                     1%    1,0   0,22        0
+oak_leaf_litter                    200      100% oak=125,fancy_oak=75                  4-6            0%        0%      0.0        0       0.0% -                     0%    0,9   0,23        0
+orange_poplar                      200      100% poplar=200                            8-26           0%       11%      3.0       60       1.3% N0% O100% R0%         0%    1,5   0,70        0
+orange_poplar_leaf_litter          200      100% poplar=200                            8-26           0%       15%      6.2       62       2.4% N0% O100% R0%         0%    1,9   0,73        0
+pale_oak                           200      100% pale_oak=800                         26-60           0%        9%      0.5        5       0.4% N0% O100% R0%         0%    2,5   0,88        0
+pale_oak_bonemeal                  200      100% pale_oak=800                         26-60           0%        8%      0.4        5       0.3% N0% O100% R0%         0%    1,9   0,94        0
+pale_oak_creaking                  200      100% pale_oak=800                         24-56           0%        9%      0.4        5       0.4% N0% O100% R0%        29%    2,8   1,01        0
+pine                               200      100% spruce=200                            6-10           0%        0%      0.0        0       0.0% -                     0%    0,3   0,09        0
+red_poplar                         200      100% poplar=200                            8-27           0%       15%      4.9       59       2.1% N0% O100% R0%         0%   10,4   0,67        0
+red_poplar_leaf_litter             200      100% poplar=200                            8-27           0%       19%      7.4       61       2.9% N0% O100% R0%         0%    2,0   0,68        0
+spruce                             200      100% spruce=200                            5-8            0%        0%      0.0        0       0.0% -                     0%    0,4   0,14        0
+super_birch_bees                   200      100% birch=200                             5-13           0%        0%      0.0        0       0.0% -                   100%    0,2   0,07        0
+super_birch_bees_0002              200      100% birch=200                             5-13           0%        0%      0.0        0       0.0% -                     0%    0,2   0,08        0
+swamp_oak                          200      100% fancy_oak=158,oak=42                  5-8            0%        0%      0.0        0       0.0% -                     0%    0,8   0,40        0
+tall_mangrove                      187      100% mangrove=187                         33-85           0%        0%      0.0        0       0.0% -                     0%    2,9   1,16      334
+warped_fungus                      200      100% warped_fungus=183,large_warped_fungus=56    4-129          0%        0%      0.0        0       0.0% -                     0%    7,4   1,38        0
+warped_fungus_planted              200      100% warped_fungus=189,large_warped_fungus=11    4-26           0%        0%      0.0        0       0.0% -                     0%   11,9   1,06        0
+yellow_poplar                      200      100% poplar=200                            8-27           0%       18%      5.2       60       2.2% N0% O100% R0%         0%    1,9   0,72        0
+yellow_poplar_leaf_litter          200      100% poplar=200                            8-26           0%       10%      2.0       59       0.9% N0% O100% R0%         0%    2,7   0,71        0
 
 === BREAK 2 BLOCKS ABOVE THE BOTTOM (stump stays; leaves still held by the stump are not counted as orphaned) ===
 orphanCuts% = felled cuts that left at least one own leaf with nothing holding it (FAIL if > 0)
 feature                              n  detected config used                        leftLogs% orphanCuts%  avgOrph  maxOrph why             
 acacia                             178       97% acacia=173,NONE=5                         3%         26%      1.3        5 N0% O100% R0%   
-azalea_tree                        157      100% azalea=157                                0%         69%      1.4        6 N0% O29% R71%   
+azalea_tree                        157      100% azalea=157                                0%         23%      0.4        4 N0% O100% R0%   
 birch                              200       64% birch=128,NONE=72                        36%          0%      0.0        0 -               
 birch_bees_0002                    200       65% birch=130,NONE=70                        35%          0%      0.0        0 -               
 birch_bees_0002_leaf_litter        200       69% birch=137,NONE=63                        32%          0%      0.0        0 -               
@@ -88,7 +88,7 @@ huge_brown_mushroom                200       39% NONE=123,brown_mushroom=77     
 huge_red_mushroom                  200       32% NONE=136,red_mushroom=64                 68%          0%      0.0        0 -               
 jungle_tree                        200       76% jungle=151,NONE=49                       25%          0%      0.0        0 -               
 jungle_tree_no_vine                200       77% jungle=154,NONE=46                       23%          0%      0.0        0 -               
-mangrove                           175      100% mangrove=175                              0%         53%      0.8        4 N0% O0% R100%   
+mangrove                           175      100% mangrove=175                              0%          0%      0.0        0 -               
 mega_jungle_tree                   200      100% large_jungle=199,jungle=1                 0%          1%      0.0        5 N0% O0% R100%   
 mega_pine                          200      100% large_spruce=200                          0%          0%      0.0        0 -               
 mega_spruce                        200      100% large_spruce=200                          0%          0%      0.0        0 -               
@@ -109,7 +109,7 @@ spruce                             200       86% spruce=172,NONE=28             
 super_birch_bees                   200       98% birch=195,NONE=5                          3%          0%      0.0        0 -               
 super_birch_bees_0002              200       98% birch=195,NONE=5                          3%          0%      0.0        0 -               
 swamp_oak                          200       79% oak=106,fancy_oak=52                     21%          0%      0.0        0 -               
-tall_mangrove                      187      100% mangrove=187                              0%         77%      1.8        7 N0% O0% R100%   
+tall_mangrove                      187      100% mangrove=187                              0%          0%      0.0        0 -               
 warped_fungus                      199       92% warped_fungus=167,NONE=16                 8%          0%      0.0        0 -               
 warped_fungus_planted              200       90% warped_fungus=169,NONE=20                10%          0%      0.0        0 -               
 yellow_poplar                      200      100% poplar=200                                0%         18%      5.2       60 N0% O100% R0%   
@@ -122,10 +122,10 @@ acacia @3                                 40      100%       78%      73,1      
 acacia @4                                 40      100%       58%      42,0          3%      0.0        1 N0% O100% R0%          43%      1.5 N83% O17% R0%           0%
 acacia @5                                 40      100%       25%      19,9          3%      0.1        5 N0% O100% R0%          48%      1.3 N94% O6% R0%            0%
 acacia @6                                 40      100%        5%      10,4          5%      0.1        4 N0% O100% R0%          48%      1.8 N80% O20% R0%           0%
-azalea_tree @3                            40      100%       85%      61,4          5%      0.1        1 N0% O0% R100%          43%      1.1 N98% O2% R0%            0%
-azalea_tree @4                            40      100%       60%      43,0          8%      0.1        1 N0% O0% R100%          73%      2.1 N100% O0% R0%           0%
-azalea_tree @5                            40      100%       28%      20,5         15%      0.2        2 N0% O0% R100%          78%      3.6 N98% O2% R0%            0%
-azalea_tree @6                            40      100%       28%      16,4         28%      0.4        3 N0% O6% R94%           35%      1.2 N100% O0% R0%           0%
+azalea_tree @3                            40      100%       85%      61,4          0%      0.0        0 -                      48%      1.1 N98% O2% R0%            0%
+azalea_tree @4                            40      100%       60%      43,0          0%      0.0        0 -                      78%      2.1 N100% O0% R0%           0%
+azalea_tree @5                            40      100%       28%      20,5          0%      0.0        0 -                      90%      3.6 N98% O2% R0%            0%
+azalea_tree @6                            40      100%       28%      16,4          3%      0.0        1 N0% O100% R0%          50%      1.2 N100% O0% R0%           0%
 birch @3                                  40      100%        0%      15,1          0%      0.0        0 -                       0%      0.0 -                       0%
 birch @4                                  40      100%        0%       0,0          0%      0.0        0 -                       0%      0.0 -                       0%
 birch @5                                  40      100%        0%       0,0          0%      0.0        0 -                       0%      0.0 -                       0%
@@ -218,10 +218,10 @@ jungle_tree_no_vine @3                    40      100%        0%       8,3      
 jungle_tree_no_vine @4                    40      100%        0%       0,0          0%      0.0        0 -                       0%      0.0 -                       0%
 jungle_tree_no_vine @5                    40      100%        0%       0,0          0%      0.0        0 -                       0%      0.0 -                       0%
 jungle_tree_no_vine @6                    40      100%        0%       0,0          0%      0.0        0 -                       0%      0.0 -                       0%
-mangrove @3                               40      100%       58%     135,8         30%      0.4        2 N0% O0% R100%          30%      0.9 N100% O0% R0%           0%
-mangrove @4                               40      100%       35%      72,3         40%      0.6        3 N0% O0% R100%          23%      0.9 N100% O0% R0%           0%
-mangrove @5                               40      100%        3%      13,9         30%      0.4        2 N0% O0% R100%          30%      1.0 N100% O0% R0%           0%
-mangrove @6                               40      100%        3%      11,6         48%      0.7        3 N0% O0% R100%          23%      1.5 N100% O0% R0%           0%
+mangrove @3                               40      100%       58%     135,8          0%      0.0        0 -                      40%      0.9 N100% O0% R0%           0%
+mangrove @4                               40      100%       35%      72,3          0%      0.0        0 -                      35%      0.9 N100% O0% R0%           0%
+mangrove @5                               40      100%        3%      13,9          0%      0.0        0 -                      40%      1.0 N100% O0% R0%           0%
+mangrove @6                               40      100%        3%      11,6          0%      0.0        0 -                      40%      1.5 N100% O0% R0%           0%
 mega_jungle_tree @3                       40      100%        3%       8,6          0%      0.0        0 -                       0%      0.0 -                       0%
 mega_jungle_tree @4                       40      100%       18%      20,2          0%      0.0        0 -                       0%      0.0 -                       0%
 mega_jungle_tree @5                       40      100%        5%       8,7          0%      0.0        0 -                      13%      0.5 N100% O0% R0%           0%
@@ -302,10 +302,10 @@ swamp_oak @3                              40      100%        0%       4,4      
 swamp_oak @4                              40      100%        0%       6,3          0%      0.0        0 -                       0%      0.0 -                       0%
 swamp_oak @5                              40      100%        0%       6,1          0%      0.0        0 -                       3%      0.0 N100% O0% R0%           0%
 swamp_oak @6                              40      100%        0%       0,0          0%      0.0        0 -                       0%      0.0 -                       0%
-tall_mangrove @3                          39      100%       72%     682,6         33%      0.5        4 N0% O0% R100%           8%      0.2 N100% O0% R0%           0%
-tall_mangrove @4                          35      100%       74%     586,9         37%      0.7        4 N0% O0% R100%          14%      0.2 N100% O0% R0%           0%
-tall_mangrove @5                          31      100%       68%     471,4         45%      0.8        5 N0% O0% R100%          16%      0.9 N100% O0% R0%           0%
-tall_mangrove @6                          38      100%       68%     376,6         45%      0.6        3 N0% O0% R100%          16%      1.1 N100% O0% R0%           0%
+tall_mangrove @3                          39      100%       72%     682,6          0%      0.0        0 -                      18%      0.2 N100% O0% R0%           0%
+tall_mangrove @4                          35      100%       74%     586,9          0%      0.0        0 -                      20%      0.2 N100% O0% R0%           0%
+tall_mangrove @5                          31      100%       68%     471,4          0%      0.0        0 -                      39%      0.9 N100% O0% R0%           0%
+tall_mangrove @6                          38      100%       68%     376,6          0%      0.0        0 -                      29%      1.1 N100% O0% R0%           0%
 warped_fungus @3                          40      100%        5%      28,4          0%      0.0        0 -                     100%     43.4 N100% O0% R0%           0%
 warped_fungus @4                          40      100%        0%      20,8          0%      0.0        0 -                      95%     26.6 N100% O0% R0%           0%
 warped_fungus @5                          40      100%        0%      13,2          0%      0.0        0 -                      68%      8.1 N100% O0% R0%           0%

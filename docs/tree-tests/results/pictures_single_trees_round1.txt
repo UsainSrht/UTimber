@@ -52,45 +52,43 @@ legend: * cut block | T own log taken, t own log left | + own leaf taken | N/O/R
 
 
 
-2 above bottom azalea_tree | felled as azalea | cut at 0 66 0 | own canopy 81, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -6..2 (left to right), z -3..3 (top to bottom)
-  y=69        y=68        y=67        y=66        y=65        y=64
-
-     ++         ++++++      ++ + +         +
-    ++++++      ++++++       +++++        ++
-   ++++++      ++TTT++      +++T++        ++*+          t           t
-   +++++        ++++++       +++++         +
-    +++         +++++       ++ +++        R
-
-
-
-2 above bottom azalea_tree | felled as azalea | cut at 0 66 0 | own canopy 96, left 3, orphaned 3 (N 0, O 0, R 3)
-  x -3..3 (left to right), z -6..3 (top to bottom)
-  y=70      y=69      y=68      y=67      y=66      y=65      y=64
-
-     + R      +        R ++
-    + +      +++++       +
-   ++++       +T++     ++++        +
-    ++++     ++T++     +++ +      ++++       +
-    ++       ++T++     ++T++      ++++     + +
-    ++       + +++     +++++      +T +     ++*++       t         t
-       R        +      +++++     +++++      + +
-                         +        +++       ++
-
-
-
-2 above bottom azalea_tree | felled as azalea | cut at 0 66 0 | own canopy 103, left 4, orphaned 4 (N 0, O 1, R 3)
+2 above bottom azalea_tree | felled as azalea | cut at 0 66 0 | own canopy 103, left 1, orphaned 1 (N 0, O 1, R 0)
   x -3..3 (left to right), z -6..3 (top to bottom)
   y=71      y=70      y=69      y=68      y=67      y=66      y=65      y=64
 
-    +  R     R ++         +
+    +  +     + ++         +
    ++++       +++      O ++       ++
    ++++      ++T++     +++++      ++++
-   +++ +      +T++     ++T++      ++++     + ++          R
+   +++ +      +T++     ++T++      ++++     + ++          +
     +++       ++       +++++      +T++     +++++       +
              +         +++++     +++++     ++T++      +*+        t         t
                        + ++      + +++      +++       +
                                              ++
+
+
+
+2 above bottom azalea_tree | felled as azalea | cut at 0 66 0 | own canopy 67, left 2, orphaned 2 (N 0, O 2, R 0)
+  x -3..3 (left to right), z -5..2 (top to bottom)
+  y=69      y=68      y=67      y=66      y=65      y=64
+
+     +       +++ O      + O
+    ++++      ++++     +++++      ++
+   ++++       +T++     ++++        + +
+   + + +     ++T++     ++T++      ++
+      ++     +++++     ++ +       +*+        t         t
+       +     + +        +++        +
+
+
+
+2 above bottom azalea_tree | felled as azalea | cut at 0 66 0 | own canopy 78, left 4, orphaned 4 (N 0, O 4, R 0)
+  x -3..5 (left to right), z -3..3 (top to bottom)
+  y=70        y=69        y=68        y=67        y=66        y=65        y=64
+
+     ++         ++++ +      ++++          ++
+     +++        ++++        +++++O       ++         ++
+     +++ +      ++TT+       ++T++O     ++T++        +*           t           t
+      ++        ++++       ++++++O     ++++           +
+                  +++       +++++O     ++          + +
 
 
 
@@ -268,57 +266,6 @@ legend: * cut block | T own log taken, t own log left | + own leaf taken | N/O/R
     +++++   +  ++++               +
 
 
-
-
-2 above bottom mangrove | felled as mangrove | cut at 0 67 0 | own canopy 92, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -3..3 (left to right), z -4..3 (top to bottom)
-  y=70      y=69      y=68      y=67      y=66      y=65      y=64
-                        _         __        ___       ___       ___
-   _+++      _++++     _++       _++++_    _  ++_    _    _    _    _
-   ++        +++++     +++++     +++++      ++_
-   +++++     +++++     ++T++     ++++      ++_+_      _t__       t _
-   +++++      ++++     ++T++     ++*+       +T_      _tTt      tttt
-    +++      ++++     _+ ++     _+ +++    _  +      _  t      _  t
-     +_       ++_        +_R        _         _
-
-
-
-2 above bottom mangrove | felled as mangrove | cut at 0 69 0 | own canopy 163, left 3, orphaned 3 (N 0, O 0, R 3)
-  x -5..4 (left to right), z -4..5 (top to bottom)
-  y=73         y=72         y=71         y=70         y=69         y=68         y=67         y=66         y=65
-
-                    _            _            _ _          ___         _____        _ ___        _____        _t_ _
-                    + +          ++ +        +++++       _+++++       _+++ +       __++ _       __ _ _       __t  _
-     R_+ +        _++ +        _  ++        _+_+++       _+++++       ++_+++_       +t+++_        t   _        t   _
-      ++         _++++_       _++T+++      _ +T+++      _++*T++      _+_T+++      _ tTt       _ttttt       tt   t
-     +++           ++++        + ++++       ++++++       ++++++       ++T+++_       +t+++_            _            _
-         R_        +++__      _+++_+_      _+++++_      _++T++_      _++_++_      _++t++_      _  t  _      _  t  _
-                               _+++         +++++        +++++       _++++        __++ +       __           __
-                               R__           ++_+       _+++++       _+ +++       __+ +        _            _
-                                              _ _          _ _          _ _          ___          ___           _
-  y=64
-
-      _t  _
-      _   _
-           _
-   t    t
-           _
-       t  _
-    __
-    _
-        _
-
-
-2 above bottom mangrove | felled as mangrove | cut at 0 68 0 | own canopy 100, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -3..4 (left to right), z -3..3 (top to bottom)
-  y=70       y=69       y=68       y=67       y=66       y=65       y=64
-                   _     _ _  _     _ _  _     _ _  _     _ _  _     _ _
-    ++        + _+ +    _++++++    __++ +     __++++     __++++     __
-   +++ +       ++++      _+++++     _ ++++     _+t++      _ t +      _ t
-    ++_       + ++++_     +*+++_     _TT+ _     tTt++_     tttt _     t  t
-    ++++_     +++++_      +++++      +_+++     _+t++      _ t++      _ t
-    +++        + ++      R ++++      ++++        +         ++++
-                                        _          _         __         __
 
 
 2 above bottom mega_jungle_tree | felled as jungle | cut at 0 66 0 | own canopy 203, left 178, orphaned 5 (N 0, O 0, R 5)
@@ -1077,137 +1024,6 @@ legend: * cut block | T own log taken, t own log left | + own leaf taken | N/O/R
 
 
 
-2 above bottom tall_mangrove | felled as mangrove | cut at 0 71 0 | own canopy 458, left 4, orphaned 4 (N 0, O 0, R 4)
-  x -6..8 (left to right), z -6..5 (top to bottom)
-  y=84              y=83              y=82              y=81              y=80              y=79
-
-
-
-                                                               _                 _                 _
-                            _+++++            _ ++++         ++++++++         ++++_++_ R      +  ++++++_ _
-            ++                ++++            ++++++        _+++++++          +++++++++      +  ++++++_
-           +++_R              +++             +++T++       _++++++T+++       _+++++T++++     _++++T+T++  _
-             +              _+++++            _+++++        +_+ ++++++        _+ +++++        +++ +++++
-               R             ++++              + +++_        +++++++  _       R_++++++  _      + _++++_   _
-                                                  _                 _               _ _               _ _
-
-
-  y=78              y=77              y=76              y=75              y=74              y=73
-
-
-
-      _ __              _ __           _  _ _            _  _ _    _       _  _ _    _       _         _
-   ++++ ++ + _        + +++    _       +++++     _         ++++++ ++_        +++  ++++_          ++++++++
-  _++++ +++++       _++++++__+        _+++++++          _  ++++ +++_      _   +++++++++_         ++++++++_
-   _++++TT+++        ++T++T++          +++T+T             +++TT ++++_         ++T++++++         _+T++TT++
-   +++++++++         +++++++           +++++++            ++_+   +++_         _++++++++         _ +++++++_
-   ++++++++__   _     ++++++  _        ++++_    _       _+++++++  +       _   + + _++++_    _    ++++++++_
-            _ _         _     _           _     _           __                __                ____
-
-
-  y=72              y=71              y=70              y=69              y=68              y=67
-
-                                                                                                  _
-                                                                                _                 t
-   _         _            _    _           __                __                __                _t
-        ++++++_           ++++++_          + +++  _          _t+    _           t     _           t     _
-       ++++++++_         ++++++++_         +++++ _ _          t_ _               _                 _
-       +TTTT+++          +*TT+++_          _TT++  _          tTt    _        _ tttt   _        ttt  t   _
-      _++++++++_        _+++++++__        _++++    _         +t++    _          t
-  _     ++++++ _    _     ++++++ _         _++++   _         _+ _              _t _              _t _
-      ____              ____              _ __                __                                  _
-
-
-  y=66              y=65              y=64
-
-        t                 t                 t
-        t                 t                 t
-       _
-
-         _                 _
-     t    t            t    t            t    tt
-
-       _t _              _  _
-        t                 t                 t
-                                            t
-
-
-
-2 above bottom tall_mangrove | felled as mangrove | cut at 0 73 0 | own canopy 256, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -6..4 (left to right), z -3..8 (top to bottom)
-  y=83          y=82          y=81          y=80          y=79          y=78          y=77          y=76
-                                                                _             _             _             _
-                                                              + +           +_+           +_++           _
-                                                              _+++          +++++         ++++           +_+
-                                                               +++_         +++++         ++T +         ++T++
-                                      _         _+ +_         +++++         +++++         ++T++        _+++++
-                     _            +_+ +_        +++++_        +++++_        ++T++_         ++++_        ++T++
-          +          ++_+_        +++++_        +++++_        ++T++_        +++++_        ++T++_       _+++++_
-        _+          ++++_         +++++         ++T++        _+++++        _++T++        __++++        _  + +_
-       ++++         +++++         ++T++         +++++         ++T++         +++++         +++++           ++_
-       +  _         +++++        _+++++        _+++++        _+++++_       _++++__       _+ ++__            __
-       +++           ++            ++++         +++ +         _+++          _++ R         __+_          __ _
-                                                                             _             __            __
-  y=75          y=74          y=73          y=72          y=71          y=70          y=69          y=68
-        _             _
-       _             _
-       ++++_         _+  _         _   _         _   _         _t  _         _t             t             t
-     _++T++        _ +T_+        _  *          ___T_         tttTt        _t  tt        tt   t_       t    tt
-     _+ T++        _ +++_        _    _        _  _ _           t _           t _           t
-      ++++         _+_+ +_       _ _   _       _ _   _       _ _   _       _ _   _          t             t
-     _+++++_       _+ _+ _       _  _  _       _  _  _          _             _
-     _ __ __         __  _         __  _         __  _         __
-        _
-          __            _             _
-      __ _           _ _           _ _
-       __            __             _
-  y=67          y=66          y=65          y=64
-
-
-        t             t             t             t
-   tt     t      tt     t      tt     tt     tt     tt
-
-        t             t             t             t
-                                    _             t
-
-
-
-
-
-
-
-2 above bottom tall_mangrove | felled as mangrove | cut at 0 71 0 | own canopy 194, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -4..6 (left to right), z -7..5 (top to bottom)
-  y=78          y=77          y=76          y=75          y=74          y=73          y=72          y=71
-
-
-
-
-                                    _             _           _ _           _ _           _ _           _
-        +_        _ ++++++_     _ ++++++_     _  +++++_    +_++++   _    +_+++ _  _     +++  _        _+   _
-        ++++      +++ +_++      ++++ +++      ++_+++++      ++++++       +++++_+_      ++++   _       +++   _
-       _++_       _ ++++++      +++++T++_     ++T+T+++_    +++TT+++__    ++TT++_  _    +++T+ _  _      +*  _
-       +++ R       ++++++        +++++++      +++++++_     +++++++__     +++++++__     ++++   __     ++ _   __
-       _+          +++++++      ++ +++++       +++++++_    +++++++  _    +++++    _    + +++    _    _+_+     _
-                         _           _ _           _ _      _    _ _      _    _ _      _    _ _      _      _
-
-
-  y=70          y=69          y=68          y=67          y=66          y=65          y=64
-
-                                                _             t             t             t
-                    _             t             t             t             t             t
-                    _             t
-      _                           t
-    _    _        _ _  _        _ t           _
-          _         t   _         t
-     _T_ _         tTt _        _ttt_         tt tt_       tt   tt       t     t_      t     tt
-          _         t             t             t
-     _             _             _             _t
-    _                                           t             t             t             t
-                                                                            t             t
-
-
-
 2 above bottom yellow_poplar | felled as poplar | cut at 0 66 0 | own canopy 434, left 38, orphaned 38 (N 0, O 38, R 0)
   x -8..8 (left to right), z -8..8 (top to bottom)
   y=73                y=72                y=71                y=70                y=69                y=68
@@ -1526,150 +1342,18 @@ forest centre acacia @6 | felled as acacia | cut at 0 64 0 | own canopy 81, left
 
 
 
-forest centre azalea_tree @3 | felled as azalea | cut at 0 64 0 | own canopy 41, left 6, orphaned 1 (N 0, O 0, R 1)
-  x -3..3 (left to right), z -2..7 (top to bottom)
-  y=71      y=70      y=69      y=68      y=67      y=66      y=65      y=64
-  ,,        ,,        ,,,,  ,   ,,,,,,,   ,,,,,,,   ,,, ,,x
-  ,,        ,,,       ,,,,, ,   ,,,%,,x   ,,%+,,x   ,,++ ,,
-  ,,,       x,,+ n    ,,,+,,,   x,,+,,x   x,%T+,,   x, T% ,   x  T  x   x  *  x
-  ,,,+      x,,+%,    ,,%+%,,   ,,%T%,,   ,,%%,,,   ,,, %,,
-  ,,%+      x,%T%,,   x,%T%,,   ,,%+,,,   ,,,,,,,   ,,,  ,
-  ,,+++     ,,+T%,,   ,,%+,xx   x,,,,x,   x,,,x,,   x  x, x   x  x  x   x  x  x
-  , +++n    ,++T+,,   ,,%+,,,   ,,,%,,,    ,,,,,,   ,    ,,
-     ++n     ++++,,     +%,,    ,,  ,,,   ,,,,, ,   ,    ,,
-     + n      +++      R  n
-
-
-
-forest centre azalea_tree @3 | felled as azalea | cut at 0 64 0 | own canopy 34, left 2, orphaned 1 (N 0, O 0, R 1)
-  x -2..6 (left to right), z -3..3 (top to bottom)
-  y=71        y=70        y=69        y=68        y=67        y=66        y=65        y=64
-  ,,, ,,      ,,,xx,,     ,,,x,,      ,xxx,,      ,,xx,       ,,x,x,        x  x        x  x
-  ,,,,, ,     ,,,,,,,n    ,,,,,,,     ,,,,,,,     ,,,,,,,     , ,,,
-  ,,++++      ,,%%%%%+    ,,%%%++     ,,%%%%%     ,%%,, ,     ,  +,,
-  , +++++     ,++TTT+     ,+%T%+%+    ,%TXX%%     ,%T,x,,     , T% x        T  x        *  x
-    ++++,,,   ,+++%%, ,   ,,%+%%,,,   ,,%%%,      ,,%,,,,      %% ,,
-   R + ,,,      +++,,,,   ,,,+ ,,,,   ,,,%,,,,,   ,,,,,,,,    ,,,, ,
-      ,,,,,        ,xx,   ,,,,,,x,,   xx,,,x,,,   ,x,,,x,,    ,,x  x,       x  x        x  x
-
-
-forest centre azalea_tree @4 | felled as azalea | cut at 0 64 0 | own canopy 32, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -7..2 (left to right), z -3..3 (top to bottom)
-  y=71         y=70         y=69         y=68         y=67         y=66         y=65         y=64
-     , %         ,, %%%%      ,,,%%%%%    ,,,,,,,,,    ,,,,,,x,,      , ,,,,,
-   R +++% %      ++%%%%%%     ,,%%%X%%    ,,,,,,x,,     ,,,,,,,,      , , ,,
-    + ++% %%     %%+%%%%%     %%%%%X%,     ,,,,%,,,     ,,,,%%%,    ,    +
-    ++++ %%%    ++TTT%%XX    %%%XT%X%,    ,,,x,T%%,      x,,+T+,     ,x,, T+       x   T        x   *
-    +++++ %%      %%+%%%%     %%%%%%%,     ,,,,%%%,     ,,,,+ +     ,,, ,   ,
-      + + %%      ++%%%%%     %%%%,%,,    , ,,,,,,,     ,,,,,,,,      ,,,,, ,
-       ,            ,  ,%       ,,,,,,       ,,,,,,       ,,,,,,         ,
-
-
-forest centre azalea_tree @4 | felled as azalea | cut at 0 64 0 | own canopy 39, left 4, orphaned 1 (N 0, O 0, R 1)
-  x -2..5 (left to right), z -3..3 (top to bottom)
-  y=70       y=69       y=68       y=67       y=66       y=65       y=64
-  ,     ,,   ,   %,,,   , ,,,,,,   , ,, , ,   ,   ,,,
-  , R  %,,   ,  ++%%,   , n+% ,,   ,nn+%,,,   ,   ,,,,
-  ,  +++,,   ,  +++%,   , ++%,,,   ,+ +%,,        ,,,,
-    + +%,x   ,  +TTTx    +++T,x,   ,++T%,x,    +T+,,x,     T   x      *   x
-      +%,,      +%+%,   ,++++,,,   , ++%,,,    +   ,,,
-     ,,,,,     ,,,%%,   ,, ,+,,,    ,,%%,,,     ,, ,,
-    ,,, ,,      ,,,,    ,,,, ,,     ,,,,,,,     ,,,  ,
-
-
-forest centre azalea_tree @4 | felled as azalea | cut at 0 64 0 | own canopy 43, left 3, orphaned 1 (N 0, O 0, R 1)
+forest centre azalea_tree @6 | felled as azalea | cut at 0 64 0 | own canopy 100, left 1, orphaned 1 (N 0, O 1, R 0)
   x -3..3 (left to right), z -3..5 (top to bottom)
   y=71      y=70      y=69      y=68      y=67      y=66      y=65      y=64
-    ,,,,     ,,x,,     ,,x,,,    , ,,,,   ,,,,,,,   , , , ,
-    ,, ,     ,,x,,     ,,,,,,    ,,,,,,     ,,,,,    R , ,,
-   ,,,      ,,,,,,    ,, ,,,    ,,%+,,,   ,,  + ,   ,   + ,
-    , ,     , ,,,     ,,+%+ ,   ,,+++,,   ,,+T+%,   ,,+T+        T         *
-     +++     ,++++    ,,+++n    ,++T+%,    ,+++%     , ++,,
-    %%%%,   ,%%T+%,   ,,+T%,,   ,,+%%,,   ,,++,,,   ,,  ,
-    ++%%,   ,%+T%%,   ,,+%,,,   ,,n%,,,   , ,,,,,   ,, ,  ,
-    %%%%,    +%%XX,   ,,,,,xx   ,  ,,xx   ,,,,x,,   ,, x,,,      x         x
-    %% %,     %% %,    ,,,,,,   ,,,,,,,   ,,,,,,,   ,   ,,,
 
-
-forest centre azalea_tree @5 | felled as azalea | cut at 0 64 0 | own canopy 73, left 8, orphaned 1 (N 0, O 0, R 1)
-  x -3..3 (left to right), z -7..3 (top to bottom)
-  y=71      y=70      y=69      y=68      y=67      y=66      y=65      y=64
-        ,      ,          ,,,       ,,,     ,,          ,
-   +         + %,,,      ,,,,      ,,,,      ,,,,      ,,,,
-      nn     +++,,,   ,  ,,xx   , ,,,x,   , ,,x,,      x,,,      x         x
-   ++++n      +T%,     +++,,,   ,  %,,,   ,  ,,,,      ,,,
-    ++++     ++T++    , +%+,,   ,n % ,,     R   ,
-   ++++      %%T++    ,,+T+     ,,+++n,   ,, ++n,         ,
-     +      ,,%+++    ,, ++ ,   ,,+T++     ,++ +,     +
-   ,, ,     ,,,,,,    xx,,,n    ,,,+  ,   ,,+T++      +T++%      T         *
-    ,,,      ,,,,     ,,,,,,    ,,,%+     ,,++++    ,  +
-    ,,,,    , ,x,,    ,,,,,,    ,,,,       ,+%%+     ,   +
-   ,,, ,     ,,x,,    ,,,x,,    ,,,,,,    ,,,,,        ,
-
-
-forest centre azalea_tree @5 | felled as azalea | cut at 0 64 0 | own canopy 77, left 6, orphaned 2 (N 0, O 0, R 2)
-  x -5..3 (left to right), z -3..3 (top to bottom)
-  y=70        y=69        y=68        y=67        y=66        y=65        y=64
-              ,,, ,,,     x,,, ,, ,   ,,,,,,,     , ,,   ,,
-    n         ,,, +++     x,,n+   ,   ,,,n++ +     ,,     ,
-    +++++     ,,%++ + ,   x,,++++ ,   x,,n++++    ,,  ++  ,
-   ++++++     ,++TT+  ,   ,,%+T + ,   ,, ++T+ ,   x   +T++    x    T      x    *
-   + +++         +++      ,,++++++        ++  ,       +++
-    + + R       ++++  ,     + ++  ,       + + ,      R
-                      ,   ,       ,           ,           ,
-
-
-forest centre azalea_tree @5 | felled as azalea | cut at 0 64 0 | own canopy 65, left 5, orphaned 2 (N 0, O 0, R 2)
-  x -3..3 (left to right), z -3..4 (top to bottom)
-  y=70      y=69      y=68      y=67      y=66      y=65      y=64
-                      ,            ,         ,
-  ,         ,     ,   ,    R
-  ,n + R    ,   +     , +++ ,   , +++ ,   , +++
-  , +++ ,   ,+++++,   , +++n,   ,++T n     + T         T         *
-   +++++      +T++,   ,++T++,   ,++++ ,     +++
-   ++++     ,++T+ ,   ,+++++,                ++
-  ,,%%% ,   ,,+T+,,   ,,,%%,,   , ,,,,,   , ,
-  , ,%,,,   ,,,%,,,   ,,,,,,,   ,,,,,,,   ,  ,,,
-
-
-forest centre azalea_tree @6 | felled as azalea | cut at 0 64 0 | own canopy 38, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -2..3 (left to right), z -3..3 (top to bottom)
-  y=69     y=68     y=67     y=66     y=65     y=64
-
-    +%+     ++++%    ++ %,    ++
-     %%%     +%%%     ++%,     +++
-   ++%%%     +TTX    ++T%,     T++,     T        *
-    +%%%    +++%%    +++%,      +%
-   R +%%       %%    ++++,       +
-
-
-
-forest centre azalea_tree @6 | felled as azalea | cut at 0 64 0 | own canopy 100, left 5, orphaned 2 (N 0, O 0, R 2)
-  x -3..3 (left to right), z -3..6 (top to bottom)
-  y=71      y=70      y=69      y=68      y=67      y=66      y=65      y=64
-
-                                  + +      R +++      ++ +
-      +       + ++      ++++     +++++      ++++        +
-   + ++      +++++     +++++     ++T++     + T++     ++T+        T         *
-   +++++     ++T++     +%T++     +++++       +       + +
-   +++++     ++T+      +%%%%     ,,,,,      ,,,        + R
-   +++++     ++T++     ,,,,,     ,,x,,      ,,,,      ,,
-   ++ +      ++++       ,,,,,    ,,x,,,    ,,,,,       , ,
-              nnn,     ,,,,,,    ,,x,,,    ,,x,,      ,,
-       ,,         ,    ,,   ,     ,, ,,    ,,,,      , x,        x         x
-
-
-forest centre azalea_tree @6 | felled as azalea | cut at 0 64 0 | own canopy 70, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -3..3 (left to right), z -5..2 (top to bottom)
-  y=70      y=69      y=68      y=67      y=66      y=65      y=64
-    ,,,,      ,,,,      ,,,,     ,,,,          ,
-    ++        %+%%     ,,,,,     ,,,,,       ,
-    ++++     ++T++      ++++      ++++     R ++
-    ++++     ++T++     ++T++     +++        +++
-   ++++      ++++       ++++     ++T++     + ++
-      +      +%+++     ,,,,      %+%%+     ++T+        T         *
-             ,,,,      , ,,         ,        +
-             , ,,,     ,,x,      ,,, ,
+                                  +++      +++         +
+     +        +++      +++++     ++++      +++++       + +
+   + ++      + +++      + ++     ++T++      +T++       T+        T         *
+   +++++     ++T++      +T++      ++++     + +++      +++
+     ++      ++T+      +++++      ++         +        ++
+    +++       ++++     +++++
+   +  +      +  +          O                  ,,       ,
+                                  , ,,     ,,,,      ,,,,
 
 
 forest centre cherry @3 | felled as cherry | cut at 0 64 0 | own canopy 41, left 6, orphaned 6 (N 0, O 6, R 0)
@@ -2212,234 +1896,6 @@ forest centre cherry_bees_005 @6 | felled as cherry | cut at 0 64 0 | own canopy
 
 
 
-
-
-forest centre mangrove @3 | felled as mangrove | cut at 0 67 0 | own canopy 88, left 6, orphaned 2 (N 0, O 0, R 2)
-  x -3..5 (left to right), z -5..3 (top to bottom)
-  y=73        y=72        y=71        y=70        y=69        y=68        y=67        y=66        y=65        y=64
-              ,           ,,%_  ,,,      _  , ,      _ _ ,,      _ _, ,   x  _ __ ,   x    _           _x           x
-   n_         ,,%+%_,,    ,,%++,,,,   ,,,+  ,,,     _+ ,,,,   ,_,   ,,,   x,    , ,         _           x
-    +++       ,,%++,,,    ,,%+%,,,,   x,,+,,x,,   x_,+  x,x   x,,_ ,xx,   xx _  x,,   xx____x__    xx_xxxxx     xxx x
-   +++        ,++++%,_,   ,%+T+%,,,   ,,%+%,,,,   ,,,+,,,,,   x_,++,,,,   x,,++ ,,,   ,,,,        ,,,_  x     x_ t  x
-   n+++_      ,,%+++_,    ,,%+%+,,,   ,,%T+%,,,   x,,+++,,,   ,,%+++,,,   x,,t+,,,,   x,,t    _   x,,t        x,,t  x
-   _++++_     ,,++++_     ,,+T++_n    x,%T+++     ,_%T+T++    x,_TT++n    x_t*t+,     xxtttt      xx,, t_     xx,, tx
-  _R_++       , %+_%      ,,%+++,     ,,%++%,,,   ,,%+++,,    ,,%%++,     x,,t+,,     x,,t _x_    x,,,_ x_    x,,__ x_
-               R_+%,,     , %+%,,__   ,,% ,,,,_   ,,,_,,,__   ,,,++,___   x,,_,,,,_   ,,_t ,x,,   x,,t _      ,,_,
-                 _ ,,,    ,  _,,,,,   ,, _,,x,,   x  __ x     x_ _ _x     xx  ,_x,    xx _ xxx    xx_xxxxx_    xxx   xx
-
-
-forest centre mangrove @3 | felled as mangrove | cut at 0 65 0 | own canopy 62, left 2, orphaned 1 (N 0, O 0, R 1)
-  x -4..5 (left to right), z -3..3 (top to bottom)
-  y=73         y=72         y=71         y=70         y=69         y=68         y=67         y=66         y=65
-               ,,,, _%%     ,,,, _%%%%   _x, __%X%_    x ___ X%    _x ___%X%    xxx__%%X%_   xxxxxxxXxx    _ _xx x x
-  ,,n+++ _     ,,,%%%%_%    ,,,%%%+%%%   ,,,,%+%%%      _+%%%%%_     ,+%+%%%%    x,++%%X%%    x,_+%%x_     _,+_
-  ,,+++_ +     ,,%%%%+%+    ,,%+%%%%+    ,,,%%%%%%    ,_,%%%%%%%     ,%%%%X%%    ,,++%%%%%    x,++%_x%%    x,+t_ x_
-  ,, ++++++    ,,%%%+%++_   ,,%TT%T++_   xx,%XT%++_   _x,%T%T%%_   _x,%TT%%%%   _x,TT%%%%_   xxx_T++_%%   _xxx*t+_
-  , %%%+% +_   ,,%%%+%+ _   ,,%%%%%++_   ,,,%%%%+%%   _,,%X%%%%%   ,,,%%%%%%%   ,,,%%%% %_   _x%%T+ , _   _+++t + _
-   ,%_%%%      ,,%%%%% R    ,,_%%%%+     _,,%%%%%%    ,,%%%%%+_    ,,%%X%%%_    ,,%%T%+ +     x%%x%+_      x%%+ +_
-     %%%%       _%%%%       __ %X %      ,, _X%%      %%%%X%%      %%X%X%%      _%%XX%%       _xxXxx       xx%x xx_
-  y=64
-   x  xx
-   x  t_
-   x  t  x_
-  _ txxt x
-  _   t   _
-      t  _
-  xx     xx
-
-
-forest centre mangrove @3 | felled as mangrove | cut at 0 65 0 | own canopy 74, left 5, orphaned 1 (N 0, O 0, R 1)
-  x -3..5 (left to right), z -3..5 (top to bottom)
-  y=74        y=73        y=72        y=71        y=70        y=69        y=68        y=67        y=66        y=65
-              ,, ,,       ,,,,, ,,,   ,,x,,,,,,   xx,,,,x,    x,,x,,x     x,xx,,x     xxxxxxx     xxxxxxxx    xxxxx_xx
-              ,,,,,       ,,,,,%, _   ,,,,,%,,,   ,,,,%, ,,   x,,,,,,     ,,,,,,,     _,,x%,,     x,,x+,x     x  x ,x
-               %,+%+ +    %%,+%%+     %%,%%%%%    %,%%%%,,_   ,,%%%,, _   %%%%%,, _   %%%%%%, _   _%%+++, _   x  t++,
-    + +        %%+++++    %%%++%%_    X%%T%T%+%   X%%TT%,,    X%%X%%,,,   X%XT%%,,,   XX%TT%%%    X%_TT_,,,   Xxx*tt,_
-   +_+ +      %%%+++n     %%++%%,,,   %%%T%%,,,   _%%%%,,,    _%%%%,,,,   %%%%%,,_,   %%%%%%,,,     +%%%,_    x_+t++,_
-   ++++        %++++_     _%+T%%,,,   %%+%%,,,,    %%%,,x,,   %%%%,,,,,    %%%,,x,,   %%%%%,,,,   _%%++,,,    x _++ x_
-    + +        ++++_        ++%,,,,   _%++,,,,,   _ nn,,x,,   _ _  ,x,,   _  _,,x,_   _  _,,x,_   __ __,x__   x_ _xxxx_
-                ++_R        ++__,,,    +++,,,,,     n_,,,,,      _,,,,,      _ ,,,,      _,_,,,      _ ,_ ,         x
-                            _   ,_,     _ , ,_      _  ,_,      _ _ __      _ ____        _____       _____       _____
-  y=64
-    xx _ xx
-  x  x  x
-     t +,_
-  xtxt+t_
-  x_ t++x_
-   _ t+_x_
-  x_ tx xx_
-        x
-       _x _
-
-
-forest centre mangrove @4 | felled as mangrove | cut at 0 67 0 | own canopy 107, left 4, orphaned 1 (N 0, O 0, R 1)
-  x -5..3 (left to right), z -5..3 (top to bottom)
-  y=75        y=74        y=73        y=72        y=71        y=70        y=69        y=68        y=67        y=66
-                                             ,,        _,,,        ,,,,   ,,   ,,,,   ,,,,   _,   ,_,         ,,,
-                                             ,,        ,,,,     ,  ,,x,   ,,,, ,,,x   ,,,,_, ,,   ,x,,__  _   xx___t _x
-                  _          __        ____%  ,    ____,,,,    ,,__,,,,   ,,,,_ ,,,   ,,,,__,,_   ,,,,_t __   ,,,,_t  _
-   _+++_ R_    _+++++__    ++++++ _    ++++%_,_    _n++_,,,   ,,,, ,,,,   ,,,,   ,,   ,x,, _ ,,   ,,,, t      ,x,,
-    +++++      ++++++      ++++++      +++++_      n +++_     ,_,%_ _     ,,,,_ _     ,,,,_ __    ,x,,_t _    ,x, _  _
-    ++++_+     +++++++     ++T+T++     _++TT+_     n+++T       ,,  T      ,,,, T      ,x,,_T_     _x,_t*t     xxx,ttt
-     ++++      ++++++_     _+++++_     ,+++++_    _,,+++ _    _,,    _    ,, _        ,,,_ _      _,,, t       x,, t
-    +++        ++++++     _% +++      ,_,%%%% ,   _,, ,%%,_   ,,,,,,, _    ,,,,,_ _   ,,,,,__ _   ,_,_, _ _    x _ t_
-               _ _        ,_,%_  ,,   ,,_,,,,,     ,,,,,,,,   ,,,,,,,     ,,,,,,,     ,,,,,,,_    __,_ _ _     x_  x _
-  y=65        y=64
-  ,x
-  xxxx_t xx   xx x_t x
-   x  _   _    x  _   _
-  ,x,          x _
-  __     _    __     _
-  xxxtt t_    x xt  tt
-               x
-     _  _      x _
-   x   x _     x   x _
-
-
-forest centre mangrove @4 | felled as mangrove | cut at 0 67 0 | own canopy 99, left 2, orphaned 2 (N 0, O 0, R 2)
-  x -3..3 (left to right), z -4..4 (top to bottom)
-  y=75      y=74      y=73      y=72      y=71      y=70      y=69      y=68      y=67      y=66      y=65      y=64
-                                  _        __       ,_,,,_    ,,,, ,     ,,x,,     _ x_     _xxxxxx   xx x  x   x     x
-             _         _+ +__    ++ ++_   _++++ _   _,,,,,_   ,,_,,,_    , _,        _         x       _ x         t
-     +       +++ +       ++%,     ++++,   %++++ ,   ,%+%+,,   ,,%%%,     _ %,        _         t         x         x
-   ++++      __++_,    ++++%,    +++++,   %++T++,   ,%+++,,    ,++_,,   _  __     _  t_     __ t_     __  _     _
-   __+++     +++++,    ++T++,    ++TT%,   ,%+T+,,   ,%+T%,,   ,,%T%__   _%%T%%_   x%t*t x   x_ttt_x   x_t ttx   xtt  tx
-   R  +       +++_     +++++,   ,%+++%,   ,%+++,,   ,,+%+,,   ,,%%%,,    ,,__,,    ,,t,,    _,,,,     _         _  x
-   R  +       ++_%     ++++%,   ,_ +++,   ,,++%,,   ,,,,,,,   ,,,,,,,   ,,,x,,,    ,,t,,     ,,t,,      _x         x
-                          _         _ ,   , ,,,,,   ,,,,,,,   ,,,,,,,   ,,,,,,,    ,,x,,     _,x,_     _ x _     _ t _
-                                ,    ,    _,,, ,,   ,,,,,,,   __ x,,,   _,,x,,_   _,,x_,_   _ xxx,x   _xxxxxx    x xxx
-
-
-forest centre mangrove @4 | felled as mangrove | cut at 0 66 0 | own canopy 129, left 4, orphaned 3 (N 0, O 0, R 3)
-  x -6..4 (left to right), z -7..5 (top to bottom)
-  y=75          y=74          y=73          y=72          y=71          y=70          y=69          y=68
-                                                            _ __  _       _ _, ,,_      _ ,,,,,_      _ ,,,,,_
-                                             %    , ,,,   % % ,,,,, ,    %   ,,,,,,   %   ,,,,, ,   % % ,,x,,,,
-                                             %%%,,,,,,    %%%%,,,,,,,   %%%%,,,,,,,   %%%%,,,,,,,   %%% ,,,,,,,
-                                            %%%%_,,,,,,     %%,,,,,,,   %%X%,,x,x,x   %%X% _x,,xx   X%X%,,x,,,x
-                  %%           %%_          %%%%%%, ,,,    %%%%,,,,,,   %%X%%,,,,,,   %%%%__,_,,,   %%%%,_,,,,,
-     + R         %_%+  +      %%%%%+++      %%%%%++%,,,   %%X%%+,,,,,   %%%%%,,,,,,   %%%%%+n,,,,   %_%%++,,,,x
-     ++ +       %%%%%++ R_    %%%%%+++ _,   %%X%%+++ ,,   %%%%%+_+,,,   %%%%%++ ,,,    %%+++++,,x    _%+++++_,,
-     ++++        %%%+++_R     %%%%T+++      %%%%%TT+%,,   _%%T%+T_,,,   %+%%T+T+%,,   _+++TTT+%,,   _ +++TT+ ,,
-    ++_            +++++       %%%++++ _,   %%%%++++,,,    %+%%++ _,x   ,,,%++++,,,   ,,,%%+++%,,    , ,++ +%,,
-                  +_+ +        +++++++ _    %%%%++++,,,    _,+++  ,,,    _,,%++,,,x   ,,,,%++ ,,,    __,,+++ __
-                               _    _  ,     _,,  _ , ,   ,,,,  _ ,,,   ,,,,, _  ,,   ,,,,, _ ,,x   ,,x,,_  ,,,
-                              _             ,,,,,    ,,   _,,,,   ,,,   ,,x,,   ,,x   ,,x,_   _,x   __x,_   ,,x
-                _, ,,         ,,,,          ,,,,     ,,   ,,,,,    ,,   ,,x,,_    ,    ,,,,_  ,_,   ,,,,,_   ,_
-  y=67          y=66          y=65          y=64
-    _ ,_,,,_        ___, _      _ __x  _      x __x  _x
-  %%_ ,,,,,,,   %%x ,,x,,,,     x   x_ ,_     x   t_  x
-  %%_,,,x,,,,   %%x,,,x,,,,   _     t,,,x       _ t   x
-  %XX_ _x,x,x   %xXx,xxx xx   xxxx xxx_xx      x xxxxxx
-  %%%%_%_,,,x   %%x _ x,,,,     _   x,,,x     x   x
-  %%x%%+,,,,,   %%x _ , ,,,     x   t,,_x     x   x
-   _x ++_+, ,   __    t  __   __x   t  _x   _ x      _x
-  _ x+++T_ ,,   _    t*t      _ _tttttt__     xt    ttx
-  ,,x,++++_     ,_,,% t        _        _             x
-  ,,x,,+_+___   ,,_,, t____     _   t _ _     _     _ _
-  ,,x,,_    x     ,, _    x        _t   x        _    x
-  xxxx,    xx     xx,   _xx      xx t_xx        x txx
-    x,,_    x   _,x  _        _    _        _    _
-
-
-forest centre mangrove @5 | felled as mangrove | cut at 0 67 0 | own canopy 100, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -4..4 (left to right), z -4..4 (top to bottom)
-  y=72        y=71        y=70        y=69        y=68        y=67        y=66        y=65        y=64
-                                        ,,,       ,  ,,,, ,   ,,,___,,_   ,,__x_ ,,   ,___x_ _,     __x_
-                             ++          %++_     ,%%+%%_,     _%%+%%,_    _+_+   _    _ __ _ _    _ _x__ _
-    R  _         + _         + ++_    , +++++_    _ +++++_      _++++_      + _  _        t  _        x
-    _ ++_       +++_+     ,,+++++%,   ,_++++ ,,    _++T++_,    _+ t++      _++t+       __ t_          x
-    +++++     ,,_++++     ,,+ T++ ,   ,,++T++,,   ,__+T++ ,   xxxt*t+__    tx tt_xx    tx  txx     tx  xxt
-  __++  +_    ,,+_+++_    ,,++++_,    ,,++++_ _   ,_++_+_,_   _, +t++ _   __++t   _   _   t   _           _
-  , _         ,,,+++      ,,   +  %   ,,     %%   ,,      %    ,              _        _  t           t
-  ,,      ,   ,, _    _   ,, _        ,  _   __   ,, _   __   ,, _   __   ,_     __    _     __    _  t   _
-  ,,_         ,,_     ,   ,,_    _,   ,,_    _,   ,,_    _,   ,,_   _,    ,,_   _       _   _           _
-
-
-forest centre mangrove @5 | felled as mangrove | cut at 0 67 0 | own canopy 95, left 3, orphaned 2 (N 0, O 0, R 2)
-  x -7..5 (left to right), z -5..4 (top to bottom)
-  y=72            y=71            y=70            y=69            y=68            y=67            y=66
-       _,,,x,,,       _,,,,,x,x   ,,_,_ ,xx,,xx    ,,,_ ,xx,,,x   ,_x _ ,x,,,_x    xxx_ ,x _,xx   _xxxx _x __xx
-      _,,,,,,,,       _,,,,,,,,    ,,,_ ,,,,,,,    ,,_,_,,,,,,,   ,, ,,_,,,,, _    _x  _ _,,, x     x  _ t
-       _,,,,,,,        ,,,,,,,,       %_,,,,,,,    ,,  _,,,,,       ,_ _,_, , _     __ _ _ _  x     x_ _ t _
-       +__,  _         +_+   _        ++++,, __     _ ++++,_ __     _ ++++,   _     _         x     x    t
-       ++ +            +++++          ++++++          ++++_           +++_n            ++t    x          t
-        +__          _+++++          _+++T++         _++TT+          __++T_          _ttt*t   x    _ttt  tttt x
-        _+++           +++_+          +++++           +++++           +_+++           _++t_           _ _
-       R +            R +++             +++       _   +++_+       _    + _        __  +++t        __   __t
-       _          _,   __         ,,_,___         ,,,,___   ,,    ,,, ___ , ,,,   ,,,,_,_    ,    ,,  _,,_
-                   ,              ,,,,            ,,,,,     _,,   ,,,,  ,,,,,,,   ,,,, _,,,   ,   ,,_  _,,  ,,_
-  y=65            y=64
-  xx  x_xxx_xx    x   xxxxxxx
-       _ x               x
-     _ _   _         _ _   _
-    x               x
-
-   tt       ttx    tt        tx
-      _  x            _  x
-  __   __x         _   __t    x
-  _ x  _ x          x    t    x
-    x  _ x    x        _      x
-
-
-forest centre mangrove @5 | felled as mangrove | cut at 0 65 0 | own canopy 99, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -3..3 (left to right), z -4..3 (top to bottom)
-  y=72      y=71      y=70      y=69      y=68      y=67      y=66      y=65      y=64
-             ,, ,_    _,,,,,,   _,,,,,,   _,,,,,_   ,,,,,,_      ,,,_      x __
-              % %       %%%%     +%++%     ++T++    _+++++    __,,,,    __,x      __ x
-      +       + +       ++++      +++_     +++++_    ++T+__    +++++_     _t++_      t  _
-   +_+++    _+++++    _+ ++     _+++++%   _ ++++,   _++++_,    ++T++_      t++%
-    ++ +     +++ +       T++       T  ,      T+_,   _++T++,   _++T+ _   _ t*t     _ ttttx
-   _+++      _+++_     _ +++     _ _  ,    _    ,    _         _++  ,    _ t+      _ t
-   R _        _+ ,      __  _     __  _     __  ,     __  ,      _
-   _,,,,,    __,,,,    __,_,,    __   ,    __   ,     __ _,      x  _      x         x
-
-
-forest centre mangrove @6 | felled as mangrove | cut at 0 65 0 | own canopy 183, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -6..5 (left to right), z -3..4 (top to bottom)
-  y=73           y=72           y=71           y=70           y=69           y=68           y=67           y=66
-                      _           _  _           _  _         , _ __    _    ,,, __ _  _    ,,, _  _  _    _ , _  _  _
-                  ,_+++  R      , %+++++        ,,+++  _      __ ++++ +++,   ,     +++__,   ,,    +++++    ,,    _++
-     +++         ,,%++ +_       ,,%++++++      ,,,+++++++     ,, +++++++_,   ,_  +++++++,   ,,, +_++_++    ,    ++++
-   _+++_          ,%+++++       ,,%T+++++      x,,+T+T+++     x,,++TT+++%    x,, ++T+T++,   x,, ++TT+++    x,_ __T_+++_
-   +++,,,,_      , +++,,,_      ,,+++%+__      ,,,++++++      ,,,+++++++%,   ,,, ++T+++%,   x,, +++++++_   _,,_  x++_
-     ,,,,,, ,,   _, +,,,,_  ,   ,,%+%,,,_  ,   ,,,++++++      ,,_++++++++_   x,, _+++++%,   ,,   +++++_    _,    x++__
-       ,x,,_,,    _  ,,,, _,,   ,,, ,,,, _     ,,, _, ,__     x,,  ++++ _    ,,, +++++__    ,,   ++  __    ,,    x  __
-     _,,,,, ,,      _,,x,, ,,   ,, _ ,,,, ,,   ,,,_  , ,_     ,,,     __     ,_,     __     ,,,   x __           x __
-  y=65           y=64
-  x   _ x_  _    x     x_
-  _       _      x     t
-  x     t        x     t
-  xxtttt*t   x   xxxxx tt   x
-  x  _  x           _  x
-  x     t  ___         t  __
-  x        __    x        _
-  _       _      x
-
-
-forest centre mangrove @6 | felled as mangrove | cut at 0 66 0 | own canopy 37, left 3, orphaned 3 (N 0, O 0, R 3)
-  x -3..3 (left to right), z -4..3 (top to bottom)
-  y=71      y=70      y=69      y=68      y=67      y=66      y=65      y=64
-    _,,,,    ,_, ,,     _ ,,_     _ ,,,     _  ,,      _ ,_      x         x
-     _         _         _         _         _                   t         x
-  _+ +      _ _+ R    _ _ +     _ _ _     _ _         _          t
-   +++      _++++     _ _+      _         _         _  t         t
-    + ++_    +++++_   _++T+ _   _  T      ___T_     _tt*t     xt tt     xx  ttx
-    +  +     ++ +     _ ++ +    _         _         _  t      _  t      _  t
-   _+ R _    _++ R_    ___  _   ___   _   ___       _ __      _ _x      _  x
-                                   _         x  _      x  _      x  _         _
-
-
-forest centre mangrove @6 | felled as mangrove | cut at 0 65 0 | own canopy 86, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -3..6 (left to right), z -3..3 (top to bottom)
-  y=70         y=69         y=68         y=67         y=66         y=65         y=64
-         ,,,    __    ,,,   ___   _ _,   ___   _      ___   _      ___   _      _ _   _
-    _+   ,,,   ,,%   + ,,   ,_%+_++,_,   ,,%+++++__   , % +++ _x   _ +     _x           _x
-  ,_%++_ _,,   ,,%+++ _,_   ,,%++++,,,   ,,%++++% ,   ,,_++++_,x   , _t++_R       _t  _
-  ,,%+_  , ,   ,,%+++_,,,   x,%T+++,,x   ,,+T+T++_x   ,,_TT++xxx   ,tt*t++x_x   xt ttttxt
-  _,++%+_,_,   ,,%+++_,,,   ,,+++++,,,   ,_+++++,,x   ,%%+++ ,,x     +t+++  x      t     x
-  _  ,,, , ,   ,,  +_ ,,,   , %+++,,,x   ,,%++++,,,   ,__++++,,,     _ ++         _
-   ,,,,, , ,    ,,,_  ,,,       _  ,,,   _ ___  ,,,   _ ___  ,_,   _ ___        _ ___  _
 
 
 forest centre orange_poplar @4 | felled as poplar | cut at 0 64 0 | own canopy 141, left 10, orphaned 2 (N 0, O 2, R 0)
@@ -3248,537 +2704,6 @@ forest centre red_poplar_leaf_litter @4 | felled as poplar | cut at 0 64 0 | own
                                                                _        _   _ _
 
 
-forest centre tall_mangrove @3 | felled as mangrove | cut at 0 69 0 | own canopy 123, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -7..7 (left to right), z -5..6 (top to bottom)
-  y=81              y=80              y=79              y=78              y=77              y=76
-                           _                 _            ,_,  _             ,,,,_             ,,,,_
-       %%%%%             % %%_              _ %_          _,  _  _          ,,,,,  _          ,,,,,,,_
-      _%%%%_          _ _%%%%%          _ _,%%%_          %_,,%%_%          _,,,,%%           ,,x,,,,
-     +%%%X%_          ++%%%%%%_         +++%%%%%_        +%%%%%%%%_         ,,,%%%%%_         _,,,%%%%_
-     + %%%%%_        +++%%%X%%_        ++++%%%%%_        +++%%%X%%_          +%%%%%%          ,,,%%%%%
-   ++++%%%%%        _++++%%%%%        _++T+%%X%_  _     _+++T%%T%% __     _ +++T%X%% __     __,,,%TT+%___
-   ++ +%%%%%%_%%     ++++%%%%%%%_      ++++%%X%% %%%     ++++%%X%%%%%      +_+++%%%%%%        ,,,%%X%%
-   _++_%%%%%%%%%_    _+ %%%X%%%%%%_    _+++%%%%%%%%%_    + ++%%X%%%%%%_     R_%%%X%%%%%%_      _,%%%%%%
-    _  %%%%%%%%       _  %%X%%%%%       _  %%X%%%X%%      _  %%X%%X%%%      _  %%X%X%%%          %%XX%%%_
-        %%%%%%_%         %%%%%%%%%          %%%%%%%          %%%%%%%%%          % %%%%%%         % %%%%
-       __%  %%%         _%_ %_%%%%        _ _ %_%%%         _ _ _%%%%         _ %%%%_%%%        _ % % _ _
-         _                 _                 _   _             _   _             _   __                __
-  y=75              y=74              y=73              y=72              y=71              y=70
-    ,,,_,,,           ,,,,,,,,,          ,,,,,,,,,          _ ,,,,,,_            _,,  _            _,,  _
-    ,,x,,,_           ,,,,,,, ,,        ,,,,,,,,,,_       _  ,,,,, ,,         x  ,,,,,_         x _,_,  _
-    ,,x,,,_           _,x,x,, ,,,       ,,x,,x,,,,,         x,,,x,x ,        xxx_,,xx _        xxxxx ,x _
-    ,,,,,%%_,       _,,,,,,,,,,%+     _,,,,,,,,,,%+_    _,,,_,,,,,,,,_    _   x_%%,,,_,_    _   x _%%,,___
-    ,,,,%%%+         ,,,,,,%%%%%++     ,,,,,%%%%%%++      ,,, %%,%%++        ,,_ %%%,,,       , ,, _%%,,
-   ,,,,,%T%+++++     ,,,x,_T%%++++     ,,xx,%T_++T++     ,,,x,%T%%T+++      , x,%T%T++__       ,x,_TT%_ __
-  _,,,,_%%%%   +    _ ,,,,%%%%++++    _ ,,,,%%%%++++    _,,,,,%X%%++++    _ ,,,,%%%%++++      ,,,,%%%%+_
-   , ,,%%X%%%_      _% , , %%%%++     _ ,,,,%%%%++++    _,,,,,%%%%++++    _,,,,,%X%%%%%_    _ ,,x,_x%% %
-     _ _%X%%%          _ _ X %_          _ %_X%%_ _        ,,%%X%%_ _       ,,,%%X%%_ _       ,,,,xXx__ _
-       %%%_               % _                 __          _,,   __          ,,,%%%%_          ,,,,_x _
-        _%_ _             _ _ _             _ _ _             _ _             ___ _             ___
-             __                 _                 _
-  y=69              y=68              y=67              y=66              y=65              y=64
-      x  _    _            _  x _            _  x              _  x                 x                 x
-      x _t    _           _t  x _           _t    _           _t                 t                 t
-     x   x _x _        x   x xxxxx       x  _x_xx  xx      xx_xxxx    x     xxxxxx      x     xxxxxx      x
-     _x__t ,__ _       _x__   x_         _x__   x_         _x__              _x_                x
-     ,_,,t +,          ,x,_   _                 x                 x              _  x              x
-    _,xtt*ttt___    xxxxxx%x  ttt_    x  txxxx    t_    x  t  xx    t     x _t  xx  x t     x tt  xx  x t
-   _,,x,,t_+         _,,x, x           _  x              _  x              _  x              _
-    ,,,,,x %_          ,,, x  _              t  _           _     _           x     _
-    ,,,xxxxxx _       ,,,x%_  x         _  x_t  x           _x   _x_          xx    xx          xx    xx
-    ,,,,_x _          ,, __x               __t               _ t               _ t               _ t
-     ___               ___ x             ___               _                 _                     t
-                           x
-
-
-forest centre tall_mangrove @3 | felled as mangrove | cut at 0 71 0 | own canopy 241, left 3, orphaned 2 (N 0, O 0, R 2)
-  x -3..8 (left to right), z -5..7 (top to bottom)
-  y=85           y=84           y=83           y=82           y=81           y=80           y=79           y=78
-
-
-                                                         _              _              _              _       _      _
-   n_  R_        ,,_++ _        ,_, + _++_           _++++    _ _   ++++     _ _ + ++++      _ ++ +++++     _ +++ ++
-   _++           ,,%+++         ,,, + + + _    ,,_ _ +++++         _++++     ,,   ++++++    _, +++++++_    ,, + %++  _
-    ++           _,++++         ,,_T+__+ ++    x,%T  +++++    x,%T_+++T++    x,%T+++T+++    x,%T_+T++      x,%T%T%%+_
-    + +          ,,%+++         ,,%+++,+_++    ,,%  _,%%++    ,,%_ _,%+++    x,,__,,++++    ,,%_++++++_    ,,%_+%,,,
-    + _R_         ,_+___        ,,%+_,,,%      ,,___,,,%      x,  ,,,,+++_   ,,,  ,,,,, _   ,,__+_,,,  _   ,,%+%+_,_  _
-                                ,,  ,,,,       ,,,_,,,,       ,,,_,,x,,_     ,,,_  x_ _     ,  _  x_ _     ,, __ x_ _
-                                ,   ,,_,       ,,  , ,        ,,,  ,,        ,,,                            _
-                                     ,,             ,,,           , ,,
-                                     _              _              __             __             __             __
-
-  y=77           y=76           y=75           y=74           y=73           y=72           y=71           y=70
-                     ,,,,_         __ , _         __   _         __   _         __ _ _         __ x
-      +,,,         +_,,, ,       _++,,, ,       ,++,            +                                 x
-    +++,_ ,       ,++,,,,,      _+++,,x _      _,++,,x _      _, ,,,x _      __ _  x__      __   xxxxx     __ __xx  xx
-  ,,++++, _      ,,++%,,,,      ,+%T+,, _      ,,%++,         ,,,%,,         ,, %  _        ,_ _  x        x, t
-  ,,+++%,,, _    ,,++%,,,  _    ,,%+%,_,  _    ,,%T++%%       ,,,++__        ,,, +_         _,,t++x        x  t_
-  x,%TT%,, _     x,%T%,,_,_     x,%T%%,, _     x,%T%+,, _     xx,T++         x,_T%_ _,      x,t*ttxt,      xxxt,,xt,
-  x,,_%,,,,      ,,%_,,x,,      ,,+%%,,,,      ,,%++,,,,_     ,,,%+,_ __     ,,%T++,, _     ,,+t%,,,,_     x, t, ,,,_
-  ,,,++,,,,  _   ,,%+,,,,,      ,,++,,x,,      ,,%%%,,,       ,,%T+,_        ,,%%_,,        _,++,,,,,      x _t,,x,,
-  , ,,,,x, _       %+,,x,,       +%+,,x,,      _++T+ x,,      _,++,,x_       _ ++,,x ,      _ + ,,x,       x _t,_x,,
-   _++,,_         ++++,__,       ++T+,__,       ++++ ,,_        ++,             +_,,_           ,,,_           _,,,,_
-    +             ++++,          ++++,          _+++,          _ + ,          _              _              _
-        _         _+++,          +_++           +_++,           ++ _
-                     _              _              _              _              _
-  y=69           y=68           y=67           y=66           y=65           y=64
-
-                                _              x              x              x
-  x_ xxx    x    x_ x      x    x__x      x    x_xx      x    x xx      x    x xx      x
-  x_ t            _ t
-  ,,                             _
-  x,x   xt,        x  ,xt        tx   xt_       tx   xtt       tx   xtt       txx  xtt
-  ,,  ,,,,,          , ,,,      _                    _              x              x
-     _,,x,,         _  x,          _  x           _  x           _  x
-  x xxxxxx       x xt  xxx_     x xt    xx     x xt     x     x_xt     xx    xxxt     xx
-      ,,x_ _          ,, ,_              _              _
-       _x             _              _              _              _
-        x              x              x              x              x              x
-                                                                    _              x
-
-
-forest centre tall_mangrove @3 | felled as mangrove | cut at 0 67 0 | own canopy 27, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -3..4 (left to right), z -6..3 (top to bottom)
-  y=75       y=74       y=73       y=72       y=71       y=70       y=69       y=68       y=67       y=66
-     _          _       _  _       _ _        _ _        _ __       _ _x       _ _x       x  x       x  x
-  %%% %      %_%%%%     % %%%      % %%%%        %_         x       x  x       x          x             t
-  %%%%       %%%%%_     %%%%%%     _%%%%%     _%_%%_     x _x__     x _ __       _ __       _ __        t__
-  X%%X +     XX%X%_     X%XX%%_    X%%X%%_    X%%X%%_    XxxXxx_    xxxx xx    xxx   x      x   x      xt  x
-  %%%%%      %%%%%%     %%%%%%      %%T++_     %%%%%_    x% x%%_       x  _       x  _       t          t
-  %%%%_      %%%%%%     %%%%%%      %+%++     _++T++     x++++      x          x  x       x  x
-  _   _      _   __     _,++_+     _,++++     _+_T++     ,%%T+_     ,%%T _     _% T__     xtt*t_     x  tt_
-  ,,_  _     ,,,  _     ,,,, _     ,,,,,_     ,,,%%+     ,,%x%      ,,_x       _,,__      x, t_      x  t
-  _,,        ,,,        ,, ,,      ,,,, R     ,,,_%      ,,,x_      x,,        ,,         x,,_          _
-  ,,,x _     ,,,x _     x,,x__     xx,x,_     x,xx__     xxxxx_     x,,xxx_    x,   xx    xxx _ x_   x x   xx
-  y=65       y=64
-  x  x       x  x
-     t          t
-
-    x   x      x   x
-
-
-  x   t _    x   ttt
-  x  t          t
-     _          _
-    x   xx     x   xx
-
-
-forest centre tall_mangrove @4 | felled as mangrove | cut at 0 67 0 | own canopy 205, left 2, orphaned 2 (N 0, O 0, R 2)
-  x -8..2 (left to right), z -3..7 (top to bottom)
-  y=82          y=81          y=80          y=79          y=78          y=77          y=76          y=75
-         _,,          ,,,,,      _  ,,,,,      ,, ,,,,,      ,,,,,x,,      ,,,,,,,,   ,, ,,,,,__,   ,,,,,,,,,_
-     + , ,,,,     +++,,,,,,   _++++,,,,,,   _++++,,,x,,   _ _,,%,,,,,   _   ,,%+ ,,   _,,,_,+%+%,       _,,%,,_
-    ++ ,,,,,,     +++,,,,,,    ++++,,,x,,    _+++%,,,,,     ++++%%,,,      ,,++%%%,      _,++++%,      _ +++++_
-    +  ,,,,,     ++++,,x,,,    ++T++,,x,,     ++T%%,,x,     +++T+%%,x      +++TTT%,      _ ++TT+,        ++TT+_
-    + +,,,,,    _++++,,,,,,   _++++%,,,,,   _++++++,,,,   _++ +++%+,,   _  ++++++%,      _++++++,     ___+++++,
-    ++ ,_,,,_    ++ +,,,,,,     ++++,,,,,     ++++%,,,,      + ++%%,,      _++++%%,     ,,,%++++,     ,,,,%+%,,
-         ,            ,,,,,      _ _ ,,,,     __ _,,,,,     __ _  ,,,     __ _  _,,     ,,,_ __ ,     ,,,,__% ,
-          ,,,         ,,,,,         ,,x,,         ,,,x,         ,,,,x          _,,,      ,,,  _ ,      ,,,,   ,
-         ,,            ,,,,         ,,,,,         ,,,,,         ,,,,,             ,      _,     ,     ,,,,,_  ,
-        , ,           ,,,,          ,,,,          ,,,,,          _,,,          _  ,     _,_, _  ,     _,,,_,
-                                                   _             _ _           _ _           _ _           _ _
-  y=74          y=73          y=72          y=71          y=70          y=69          y=68          y=67
-  ,,,,,,,,,,    ,,,,,,,,,_,    ,,,,,,_,_     , ,,  _ _       ,x  _ _           ___            x             x
-  ,,,,_,,,,,_   ,,,,,_,,,,_    ,,,,,_,,,_      __,+++ _      _x++++ _      _R_++++_      _R_ ++        _ _
-  _  _ ,,+++_   _ __   +_+_   _____, ___,   ____,++++_,   ____x+++++,    ___x++++_     _ _x+++__       _x_  t_
-     , +++T ,     ,,,_++T ,     ,,,_+ T ,     ,,,%%+T ,       %+T+T _       +++TT+x       ++++T x          t*tx
-    ,,,,%+++,     _,,,,+  ,     ,,,,,   ,     ,,,,%+  ,      ,,%%++_,        ++++_       _+ ++__       _    t_
-   _,,,,_%% ,    _ ,,,,,%,,    _,,x,,, ,,    _,,,,,__,,    _,,x,+++%,       x_+++%_       x  ++%        x   t
-    , ,,,,% ,      ,,,,,,_,    _,,,,,,,_,    _,,x,,,,,,    _ ,x,,  ,,    _       ,,    _       _,    _      t
-    ,,x,,,,_,     ,,x,x,,_,     _,xx,,,_,    _,,x_,, ,,    __xxx   ,_    _xxxx   ,x    _x  xxx ,x    _x    xt_x
-     , ,,,, ,        ,,,,_,     ,,,,,,,_,      ,_,,, ,,       x,,_ ,,       x  _ _,       x  _ _,          _t
-    __,,,,, ,     __,,,,        __,, ,        __   _ ,,      _  _  ,,         _  %,       x _  _        x _
-      _  _ _        _  _          __ _          __ _          __ _           _    _        _    _             _
-  y=66          y=65          y=64
-          x             x             x
-     _ _           _ _  _        _    x
-     _x   t_       _x   t_       _x   t
-        ttttx       ttt  tx       x    tx
-     _     _       _x            _x
-      x             x             x
-
-   _x    x_ x    xx    xx x    xx    xx x
-         _t             t             t
-      x _           x   _         x   t
-            _             _
-
-
-forest centre tall_mangrove @4 | felled as mangrove | cut at 0 70 0 | own canopy 441, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -4..5 (left to right), z -7..7 (top to bottom)
-  y=84         y=83         y=82         y=81         y=80         y=79         y=78         y=77         y=76
-
-                                                                                                              +_
-                                                          +          ++++_        +++__         +++_        ++++_
-                                                        ++++_        +++++_       _++++_       +++++_       +++++_
-        _            _            _            _         +++_        +++++        ++T++        +++++        +++++
-    _  ++        __+__        __++_        __ __        _++ _         ++++        +++ +_       ++T++_       +++++_
-    +++++        +++++        ++++         ++++         _+            +++         +++++        +++++        ++T++
-   _+++++       _++++        _++T+_       _++T++       __+T+_       _++T +       __+T++       _ +T++        ++T+
-     + +         +++++        ++T++       _+++++_      _+++++_      _+++++_      _++T++_      _+++++_       + _+ _
-    + +_+        +++++_      _+++++_      _+++++,,,    _+++++,,     _++T++%      _+++++         _++_
-                 _++ +        +++++         +++%,,      ++T++_,,    _++++,_,,    _++++,_      _   +__      _   ___
-                                _          ++++,,,,     ++++,,,,     +++,,,x,      ++,,_x          __x           _x
-                              + +_         ++++_  _     + ++__,,      +_,_, ,       _,_          _ _          _ _
-                                                ,,_        _, __        _   _        _   _        _   _        _
-
-  y=75         y=74         y=73         y=72         y=71         y=70         y=69         y=68         y=67
-        _            _            _           __           __      _    _       x    _       x    _
-     ++_+      ,,% +_+      , _++_+        _+++         _          _ _          x
-   _+++++      ,,%++++      ,,,++++       _,+++        _ _         _            x
-  ,,%++++_     ,,%+T++_     x_%++++_     x__++++_     x_   _ _     x_     _     xx     _     xxx__  _       xxx
-  ,,+++++_     ,_+++++_     ,,++T++_     _ +++++_      _++_+__        +t+_      x   t _          t _          t _
-  ,,++++__     ,,++++ _     ,,+++++_       ++T++_       ++_++_       ++t_+_     x    _ _     x    _       x    _
-    ++++        +++++        ++++++       ++++++       _++T++        ++t++                                _
-    ++T++       +++T+        ++TT+_       +++T+_       ++_T++         t*t___       tttttt       t    t      tt    t
-    +_+_ _      +++++        +++++        _++++        _++_         _  t++       _            _            _
-  _R_          _ _+++       _++++        _  + +       _+++ + _,,   _  _t  _ ,   _      _ _          _ _          _x_
-   _    __           __           _  ,           _,      ____,,,      _t__,,,      _ _,,,,      _ _   ,      _ _,,x,
-         _x            x_           x,           x,       _  ,x,       t ,,xx        _,,x,        _ _x,        _ xxx
-      _                                          ,,       __,,,,       t_,,,,        __,x,        _,,,,        _ ,x
-                                                  ,       _  ,_,       t ,,,,       t ,,,,       t  ,,_       t  ,x,
-                                                              ,          ,,,          ,_,,         ,,,,           x
-  y=66         y=65         y=64
-
-
-
-      x_           xx           xx
-      t            t            t
-  x    _
-  x            x            x
-    t     t    x t     t    x t     t
-          x            x            x
-         _x_          _ _
-
-      xxxxxx       x    x      xx    x
-         _
-      t            t            t
-          x
-
-
-forest centre tall_mangrove @4 | felled as mangrove | cut at 0 71 0 | own canopy 228, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -6..4 (left to right), z -8..7 (top to bottom)
-  y=85          y=84          y=83          y=82          y=81          y=80          y=79          y=78
-       _             _             _ _           ___           ___           ___            __            _
-      _+  R         _++_          +++++_        _%+%%_       __  %__       __   __     _ __   __     _ __   _
-      +%%%          ++%%%%        %%%%%%      %%%%%%%%      %%%%%%%%     %%%%%%% %_    % %%%    _    _%%%% _  _
-      %%%%%%_       _%%%%%_      %%%T%%%_   _%% %%%%%%_   %%%%%%%%%%_   % %%%%%%%      %%%%%%%_     _%%%%%  _
-      __%%%%        %%%X%%        %%X%%%    %%%%%XTX%%_   %%%%X%X%%%_   %%XX%X%%%__    %X%X%%  __   %%XX%%%% __
-       %%%%%        %%%%%%        %%%%%%    %%%%%%%%%%    %%%%%%T%%%    %%%%%%%%%_    _%%%%%%+ _    %%%%%_++__
-        %%%_         %%%%_       %%%%%%%_   _% %_%%%% _   _ %%%%%%% _   _%%%%%T%+ _   _%%%%%%++ _   %%X%%%+++_
-                                  + ++_         +++++         %+ +      %% %+++++_     %%%++T++_    %%%%%_++__
-                    ++++          +++++           T++         _+T_       % %_+T++     %%%%%+T++     %%%%% T++
-                   _++++_        __++++        __ ++         __+ +         _++++          +++++      %% %+T++
-                    +_+++         +_+++         +_+++        _++++%        _+++++,,      _++T%%,,   ,  _ ++%,,,
-                                  + ++          +++++         +++++,,       ++T%%,,       ++++,,,       +++,,,,
-                                  + +++         ++++% ,      _++T+%,,      _++++,,x      _+++,,,x      _  _,,xx
-                                      +          +++%,,       ++++%,,        +++,,,        ++,,,,          ,,,,
-                                      _         ++++%         _++++ ,       _++%,,,       _++,,,,       __ ,,,,
-                                                    _             _          _ __          ____          _____,
-  y=77          y=76          y=75          y=74          y=73          y=72          y=71          y=70
-                                                           %_            %_%           %%%           %%%%
-   _ __   _      _  _          _  _             __          %% _        %%%%%_        %%%%%_        %%%%%_
-     % % _  _             _       %%%   _       %%%%  _    %%%%%%_  _   %_%%%%%, _,   %%X%%%   _    %%%%%_  ___
-  _%%%%%  _     _%%%%  __     _ %__%% _     _%%%%%%_,,,   _%%%%%%%,,,   %%%%%%%,,,,   _%%%%%_,,,    %%X%%_  ,,
-  %%X%_ + +_    %%X%%%++ _    %_X%%%%%      %%X%%%%%,,,   %%X%%X%%,,,   _%X%X%%%_,x   _%XX%%%_,,x   _%X%% t_  x
-  %%X%%%+++_    %%%%%++++_    %%X%%%%%+     %%%%%%%%,,,   %%%%%%%%_,,    _ %%%%,,,,   %%%%%%t_ ,x   % %%%%t _ _
-  %%%%%++++_    %%%%%+T++__   %%X%%+%%+_,   %%X%%%%+,,,   %%%%%% ,,,,   %%%%%%__ ,x   %%%%%%t_,,,   %%x%%  _ _,
-  %%%%%++++_    %%%%%++++_    %%%%%+T++,,   %%X%%+++,,,   %%X%%_ _,,x   %%%%%__ ,,,   %%%%%_t ,,,   % x%%_  _ ,
-  %%%%%_T++      %X%%+T++     %%X%%+T++%,   %%X%% T+%,,   %%X%% T ,,,   X%X%__T ,,,   %XX_tt*t_,,   %xXxt ttt,,
-   %% _+++        %_%          %%_ +_+%,_   %%_%%+__ ,,   %%%%% _ ,,,   %%%%% _ ,,x   %%_%%_t ,,,   %%X%%_t ,,,
-   %%%%  __,,    _%     _,_   %_      _ ,   %_   _  _,,   %%%%%_  _,,   %%%%%_  ,,,   %%X%%_  ,,x   %%x%%__ ,,,
-        _,,,,         _,_,_         _ _ ,         _ ,,,   %%%%% _ ,,,   %%%%%   ,,,   %%%%%   ,,,   %%X%%   ,,x
-     _  _,,,x      _  _,,,x      _  __,,x     _ _ __,,x   %%%%%  _,,x   %%%%%  _ ,x   %%X%%  _ ,x   %%X%%_  ,,x
-         _,,,          _,,,    _%_   _,,,    _%%%  _,,x   %%%%%  _, ,   %%%%%    ,,   % X%%    ,,   %%%%%   _,
-      _   ,,,           ,,,    %%     ,,x   %%%%%   ,,,   %%%%%_  _     %%X%%_  _,,   _%%%%_  _ ,   _ %  _  __,
-       ___,,,        ___,,x    %%%  __,,,   %%%%%  __,,   %%X%%  _      %%%%%  _      %%%_%  _        __%_    _
-  y=69          y=68          y=67          y=66          y=65          y=64
-    %%
-  _%%%%            _                          x             x             x
-  %%_%%_  __x     x  _  __x     x  _  __x     x  _  _ x        _    x             x
-  %%_ __   _x     x __            __            __            _
-  __X_% t_ xx   xxXx  t__xx   x xx  xxxx    x  x xx          xxxx           xxx
-    x  _  _ x     x     _ x     x
-  %_x%   _ _      _    _ _x     x      _      x      _
-  _%% %_             _    x     _ _     x     x _     x     x       x     x       x
-  xxxx%   t     xt%x    t      t x    t      t x    t _    t x    t_x    t xx   ttx
-  %%%%%_t       _%%%%_        _  % _        _    _        _    _        _    _
-  %%X%% t  _,   %%x%% t  _      x%%    __     x      _x     x      _x     x       x
-  %%%%% _   x   %%X%% t   x   % x%  t   x   _ x   t   x     x   t         x   t
-  %%X%%_  _xx    _X_ __ xxx   %xXx _t x     _xxxx_t x     xx  x t x     x   x t x
-   %% %   , x    %%%      x   % x       x             x
-  _    _  __    _ _      _    _ x      __     x      _x
-    ____    _     __ _    _     __ _    _     x  _    x     x       x     x       x
-
-
-forest centre tall_mangrove @5 | felled as mangrove | cut at 0 70 0 | own canopy 237, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -5..8 (left to right), z -6..6 (top to bottom)
-  y=82             y=81             y=80             y=79             y=78             y=77             y=76
-  ,,,,,,_,,, ,,_   ,,,,,,,,,,,  _   ,,,,,,,,,,,_ _   ,,,, _,,,, _      _,  _ ,,,,_,    ,,,, _,,,,,,,,   ,,,, _,,,,,,,,
-  ,,,x,,,,_,x _    x,x,,_,x,,x      xx,,,,,,x,x_     x,,, _,,,xx,,    x,,,,_ ,,,x_,    x,,,,_,,,,x_,    x,x, _,,x,x,,,
-  ,,,,,,,,,, ,     ,,,,,,,,,,,,     ,,,,, ,,,,,,,     , , ,,,,,,,,    ,,,   ,,,,x,     ,,,,  ,,,,, ,,   x,,,,_,,,,,,,,
-  ,,,,_,,,,,,__    ,,,,,  ,,,,,_    ,,,,_%,,,,,,,     ,, _%_,,,x,,    ,,, _ __,,,,,    x,,,_ _%,,,,,,   ,,,_,++,,,, ,,
-  ,,_ + ,  ,       ,,_  ++_ _,,,    ,,, %%_,,,,,,    ,,,  _%,,,,,,    x,, %%%%%,,,,    ,,,%%%%+%,,_,    x,,%%+++,,
-  _   + +++++      , ,_++++++%%+    ,,,, ++ +%%%%    x,,,%%%%%%,,,    ,,,%%%%%+%,      ,%%%%%%%%%,      ,%%%%%++++
-  , , _+++++++_    ,,,++++++++++    x,, %T%+++T++_   ,,,%%T%%+T+++_   ,%%%%X%%T++++_   %%%%XT%T++   _   XT%X%TT+++   _
-  ,  + + _ ++ R    ,, + +++ +_+     ,,,%%%+++++++    ,,,%%%%%+++++    ,%%%%%%%++++     %%%%%%%+++       %%%%%%%+
-  ,    ++_,,,,     ,, +_++_,,,,,    ,,, _ %%,,,,,    ,,, %%%%+%,,,_   ,+%_%%%%+%,,,_    %%%%%++ +   _   %%%%%++_     _
-  _       ,,,,     _       __,,,    _       ,,,,,    ,,    _ ,,,,,,   _,_   _ %,,,,     _% _ _    _ ,    __ _ _    _,,
-          ,,,,,            ,_,,,            ,,x,,    , ,     ,,,,_    ,,,     ,,,,,,   ,,     _, ,,,,          _, _,,,
-          ,,x ,            ,,x,,            ,,x,,    , ,     ,,x,,,   ,,,     ,,x,,,   x,      ,,x,,,   x        ,x,,,
-         _,,,,,           _ ,,,,_          ___,,__    ,     _,,, ,_   ,,_    _ ,,,,,   , _     ,,x,,,     _       ,,,,
-  y=75             y=74             y=73             y=72             y=71             y=70             y=69
-  ,,,,,_,,,,,,,,   ,,,, _,,,,,,,,   ,    _   ,,,,,        _   ,,,,_        _   ,x_,             _x      x
-  xx,,,_,,,xx,x,   x,, ,_  ,,xx,,   x _ __   ,xx,,   x    _  _ x_,,   x    _  xxxx ,   x    _  x xx     xx   t  x  x
-  ,,,,___,,,,,,,   x,,,,__,,,,,,,   ,   ___  ,,,,,       ___   _,,,       _ _   x      x   __           x    t
-  x,,_%++,,,,,,,   ,,,++ +% ,,,,,   ,   +_ __,,,         +++__  ,,,   x      ___x ,    x      ___x           t  __
-  ,,%%%+++ _  _    ,%%%%+++_, _     , _%+++++ __        +++++++__ _   x   +_+ ++__ _        +_+  x_ _        t       _
-  %%%%%+++_        %%%%+T++++          +++++++       _  ++++++_       x   _+++++_          _t++_+x          _t  _ x
-  X%X%%T+ +_       XX%T+T+++_       X %+TT++ +       X %++T+T++       Xx  +TT+_+       xx_ t*ttttt       xx tt    t
-  %%%%%+++_        %%%%+++++        %%%+++++++          +++++++       x   __++++           _t+++_           _   __
-  %%%%+ +_     _   %%%+++++   ,_     %%+++ ++,, ,          ++%,,,     x   ,++++,,,_         t+ %,,__        _     x _
-  ,____ _   ,, ,   ,____ _  ,,,,,   _____ _ ,,,,,,   _ ,_,,__,,,,,_   x,,,,,__,,,,,    x,,,,t____x      x, ,,  ___x
-  ,_     _  _,,,   ,_     _,,,,,,   ,,,,   _,,,,,,   ,,,,,_ _,,x,,    ,,,,,_ _,,,,_    ,,,,,t _,,x,,    ,,,,,t   _
-  x         x,,x   x       ,,x,x,   x,,,    ,,xx,,   x,,,,,   ,x,,    x,,x,,  ,,x,,    x,xx,,  _xxx__   xxx,,,  xxxxxx
-    _        ,,,   , _      , ,,,   ,, ,,,   ,,,,,    ,,,,,  ,,,,,_   ,,,,,,  ,,,,_    ,,,,,,    x _    ,,,,,,_   x _
-  y=68             y=67             y=66             y=65             y=64
-
-  xx   t  x  xx     x   t _x   x     xx  t xx   x_     x  t xx   xx     xx t xx   xx
-  x                x
-           _       x        _       x                x                x
-               _
-      _   _ x          _   _ x              _ x                x                x
-    x t     t        x t     t        xxt     t        xx      x        xx      x
-      _    _x          _    _x               _x                x                x
-      _     x _     _  _       _     _  _             _  _             _
-  x,,,   ___       x,     _ _       x                x                x
-  _,,,,t           x ,_ t                t           x    t           x    t
-  xx,,,, _x    x   xx_  t xx    x   xx_  t x     x    x_  t x     x    x_  t x     x
-  ,, ,,,_     _    x,    _     _    x     _                _
-
-
-forest centre tall_mangrove @5 | felled as mangrove | cut at 0 71 0 | own canopy 169, left 2, orphaned 2 (N 0, O 0, R 2)
-  x -3..5 (left to right), z -5..8 (top to bottom)
-  y=83        y=82        y=81        y=80        y=79        y=78        y=77        y=76        y=75        y=74
-              % %         %%%         X%% ,,,     %%%%,,,,    %%%%,x,,,   %%%X%,x,,   %%X%%,,xx   %X%X%%,,x   X%XX%%,,x
-              %_          %%%         %%%%,,      %%%%,,,,    _%%%,,,,,   _%%%%,,,,   %%%T%%,,,   %%%%%%,,,   %%%%%,,,x
-               %          %%          %%%    ,    %% %, ,_    %%%%,,,,,   _%%%%,,,,   _%%%%%,,,   %%%T%_,,x   %%%%%%,,,
-   ++ ++_       ++ +_       +   _     _     _ ,   __    __,   %_    ,,,    _  + ,,,    %%%%+,,,   %%%%%%,,,   %%+T%%%,,
-     +++       ++++_       _+ _        _  _   ,    _  _  ,,    _++++_,,    %%%%+_ ,   %%%%+%,,,    %%%%%_,,   %%%X%%,,,
-   +++++      _+++++      _+ T+_  _   _  T _, ,   _  T _,,,   _+ T++ ,x    %%T%%,,x    %%T%%,,x   %%%X%%,,x   ,%%T%%_,x
-   +++          _ +_        +++_          __  _        _,,,    +++ +,,,   %%%+%+,,,   %%%T%% ,x   %%%T%+,,,   ,+%%%% ,,
-   + _++       +++++       + +_               ,      +  ,,,    ++++,,,,    +%++,,,x   %+%T+%,,,   ,%%%%+ ,,   ,,%%%%  _
-   _           _ _   ,     + +++      _++++,,,,   __+++,,,,   ,++++,,,x   %++T++,,,   ,+++++_,,   ,,+++   ,   ,_+++_  _
-                    ,_,    + ++,,,,    + +_, ,,   ,++++,,,x    ++T++,,,   , ++++,,,   ,,++_       , + _       ,   _
-                     _,      + ,,,,   , +++,,,x   ,++T++,,,   ,,++++,,,   ,  +++  ,   ,  +_       ,   _       _   _
-                      ,     +_  ,,,   ,++++,,,,   ,+++++,,,   ,,++++_,,    , +++_     ,_ _  _     ,  _  _        _  _
-                      ,     _R R_ ,     _   _,,    +_++ , ,     ++_+ ,,   , +     _   ,           ,
-                                                   _  _ _      _  ___     ,_  ___     ,_  ___     ,_  ___          _
-  y=73        y=72        y=71        y=70        y=69        y=68        y=67        y=66        y=65        y=64
-  %X%X%%,,x   X%%X _,,x   %%%X%%,,x    %_X_,,,x   x xXx ,xx   x xxx  xx   x x x_ x    xxx xx_x    xx   xxx    xx   xx
-  %%%%%%,,,   %%%_%,,,x   %%%X%%,,,    %%__,,,x      x_ ,,x      x    x      _           t           t           t
-  %%%%%%,,,   %%%X%%,,,   % _%%,,,x   %   % ,,,      _ _,,,      x _ ,x      x _  x      x _  x      x _         x
-  %%%X%%,,,   %%%%%,,,x   ,_%%%,,,,   ,_%%,,,,x    _ _ ,,,     _ t   ,,    _   _       _      x           x           x
-  ,%%T%%,,,   ,%%%%,,,,   ,%_t,,,,,   , _t,,,_,     _t,,,,x     _t  ,,x     _     x           x           x           x
-  ,%%T%%,,x   , _T%__,x    tt*ttx,x   ,t t,,txx   _t  ,,ttx   xt     xx   xt    _xx   xt  xxxxx   xt  x  tx   xx  x  tx
-  ,,%%%%,__   ,,+_%,,,,   ,  t,,,,    _  t,,,,,   _  t_,,,,   _   _  ,x       _   x       _   x       _   x           x
-  ,       _   ,_  %,, _   __  _,,,_   ____,,,,_   ___t,       ___t    _   ___t    x    __t         _ t         _ t
-  ,_   _  ,    _   _  ,   _,_  __     ,,,  __     ,,,   _     _,    _ x   _,,   _ x   _           _  t        _  t
-  ,   _ ,_,       __,,,   ,,,  _ __   ,,,  _ _    ,,,  _ _    ,,,  _ _x   ,,_    _    _ _           _           _
-  _   _ , ,   _   _ ,,,   _,,    ,x   ,,,     x   x,,_   _x   ,,,_  xxx   _,,_  x x   x___ _x     xxx_ xx       x  x
-     _  ,_,   _  _  ,_,   ,__   ,,    ,,_   _     ,,,     _   ,,,     x   , _     x     _     x     _     x     _
-                     ,,   ,     _,,   ,,,_  _     ,, _  _     ,, _  _     ,, _  _      _ _    _           x
-                     _           _           _           _           _           _                        x           x
-
-
-forest centre tall_mangrove @5 | felled as mangrove | cut at 0 70 0 | own canopy 297, left 11, orphaned 3 (N 0, O 0, R 3)
-  x -6..6 (left to right), z -7..5 (top to bottom)
-  y=85            y=84            y=83            y=82            y=81            y=80            y=79
-                                                                  _,,             ,,,_            ,,,_
-       +               ++++            ++++           ++ ++         _ _+          ,,, __          ,,, _
-       +++_           ++++_           +++++           +++ _           ++ ++       ,,,             ,, ,
-     _+_+++          _++++           _++T++          __++++          _+++++       ,, ,__+_  %     ,,,,_     %%
-       ++++_          +++++_           ++++_           +T+ _        _ +++++_       ,,_+++++%%%%   _,,_ +++ %%%%
-      ++++            ++  +           +++++         R +++++         R_++T++_ %_      ++++++%%%%     _++++_%%%%%
-                       ++__          _+++++         R_+++++         _+++++_+++,     ++++T++%+%%      +++++ +%%%
-                      +_+ +           +_+++         _+++T++         ++++T++ _+,    _++T+T++%%%%    _+++TT+ %%T%
-                        +++            +++          _++_+++         +++++   +_,     ++++++++%%%     n++++++%+%%
-                      ++ _+            +++_           ++  _          _+ ++_  +      n+++++__%%%    _nn+++++_%%%
-                                                                    ,,++++        ,,,,+++++ _     ,,,,%+T%%__
-                                                                   ,, _++ +       ,,,,,+%++       ,,,,,%%%%
-                                                                   , ,, _ _       ,,,,,,,,_       ,,x,,,,,,
-  y=78            y=77            y=76            y=75            y=74            y=73            y=72
-  ,,,,            ,x,,,           ,,,,, ,         ,,,,,,,,_       ,x,,,,,,_ %%%   ,,,,,,,,, %_    ,,,,,,,,,
-  ,,,__           ,,,,,           ,x,,,,,,,       ,,,,,,,,,       ,,,,,,, , % %   ,x,,,,,,,_%%%   ,,,,,,,,,,_%%
-  ,x,       __    xx,,,,,   __    ,x,,,,,,  __    ,x,,x,,,, __     x,,,xx,, %%%   ,x,,,,x, %%%%   ,x,,x,x,,, X%
-  ,, ,_    %%%%   ,,__,,,  %%%%   ,,,,,,,   %       ,,,,, _   _    ,,,,,,,,   _   ,,,,,,,,,_%_%   ,,,,,,x,,_%%_
-  ,, _     %%%%   ,,,,  ,  %%%%    _,,,,,__%%%%    _,,,,,_% _%%    _,,,,,,  %%%   ,_,,,,,,,%%%%   ,,,,,,,,,,%%%
-  _ __++%% %%X%   _ __  _%%%%%%   _ __ %_%%%%%%   _ __ %_%%%%%%   _  _, %+%%%%%   ,   ,%+%+%%%%   ,,,,  ,, %%%%
-     _+%+%%%%%%      _ %%%%%%X%      _ +%%%%%%%      _ %%%%%%%%      _ +%%%%%X%         +%+%%%%   _  _  _+_%%X%
-   __+++T%%%TXX    _ _+%T%%T%X%    _ _ +TXT%TX%      _ +TTXT%X%      _ %T%TX%X%      _ +TT%%XX%       _+T+%%%X%
-     n+++%++%%%       ++T%%%%%%        %%%%%%%%        _%%%%%%%        %%%%%%%%        ++%%%%%%         +_%%%%%
-   _ n+%T+%%%%%    _  n%%+%+%_%    _ _n,%%%%+%%    _ _ %%+%%%%%      _ +%%%%,_%      _ +_+,_ %       _  + ,
-   ,,,,%%%%%_%_     ,,,,,,,%,,_      ,,,_,,,_,_      _ ,,,,_,,_      _,,,,,,,,_      , ,,,,,, _    _,,_  ,,  ,,
-   ,,,,,,,,,, ,   ,,,,,,,,,,,,,      _,,,,,,,,       ,,,,,,,,,_       ,_,_,,,,,     ,  ,,,,,,,,   ,,,,   ,,,,,,
-   ,,x,,x,,,_ ,    ,,,x,xx,,,,,    _,,,xx,x,,x,      ,,,x,,x,x,       ,,xx,,xx,   ,,  _,x,x,,x,    ,,,  x ,x,x_
-  y=71            y=70            y=69            y=68            y=67            y=66            y=65
-    ,,,,x,,       ,,,,,,,,,_       , , ,,_ _ _     _     _ _ _     x     _ _ x           _ _ x           _
-  ,,,,,,,,,__     ,,,,,,x,,__%     ,,,,,_, _%%%    x   _x  _ x     x  _ x    x        _ x             _ x
-  ,x,x,,x,,_ X%   ,xx,,,x,  %X%    x,,,,x,__%X%   xxxxxxxxxxxXx   xx xx x xx xx   x  xx   xx  x   x  xx   xx
-  ,x,,,,,,,_% _   ,,,,,,,, %%%%   ,,,,, __ %_X%    x    x   _x              _x              _x              _x
-  ,,, ,,,,,%%%%   ,,,,,,,,%%%X%   ,_,,_     %%     x  _ x_ _       x  _            x  _               _
-  ,,,, ,,_%%%X%   ,,,   , _%%%%   ,, ,    _% %%         x _ _%%    _    x _ _      x    x _ _x     x    x   _x
-  _  _  _ _%%%%   _ __  t _%%x%   _ __  t _ %x    _ __  t _  x      _   t    x      _   t    x     _
-      __T_ %%X%       tt*tt_xXx      tt t txxx      tt    xx        t     x _      tt     x _      tt    xxt_
-        ___%%%%         t_   x          t_   x          t_   x          t    x
-            _     __        __    __        __    __        __    _x    t   _x    _x    t    x     x    t    x
-   ,  __  , , ,   ,,  __  _ ,,,    ,  _     , ,   ,_  _     _,     x                         x
-  , ,    ,,,,,,   ,,,      ,,,,   ,,,   x   _,,   ,_    x   _x,    x    x   _x          x   _x          x   _
-  ,x,   x ,,xx,   ,x   _x   ,x,   xx   xxx _,xx   _x   xxxxxxxx   xxx_ x  xx xx    xxx x  xx  x      xxx _x   x
-  y=64
-
-        x
-  x xxx   xx
-             x
-
-   x    x   _x
-   x
-   tt    xxt
-
-   x    t    x
-
-        x
-      xx xx   x
-
-
-forest centre tall_mangrove @6 | felled as mangrove | cut at 0 70 0 | own canopy 288, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -8..5 (left to right), z -8..5 (top to bottom)
-  y=83             y=82             y=81             y=80             y=79             y=78             y=77
-                                          , _%       _ ,    %%%       ,,,,  % %%%      ,,,,, %%%%%       ,,,, %%X%%
-           ++             +++             _%+        ,_,_, %%%%%_     ,,,,_ %%%%%_ _   ,,,,,_%%%%%_ ,   ,,,,,_%%%%%_,
-           +_            +++_+            +%%%+       ,,,  %%%%%      ,,,,_ %%X%%      ,,x,, _%X%%  ,   ,,x,,_%%X%   ,
-        +++++            +++++            +%T%+      _,,  _%%%%%_     ,,,,,_%%%%%_ ,   ,,,, _%%X%%_,,   ,,,,,_%%%% _,,
-         ++              +++++            %%+++       _,,__%%T%%_     __,___%%X%%_,    ,,,,__%%%%%_ ,   ,,,,__ %%%__,,
-         _++            _++++          _ _+%+++         _ _%%%%%         _ _%%T%%      ,, _%_%+%%% ,,    ,,, _%%%%%  ,
-                      ++ ++++        + +++ +%++       +++_ +%%%        +++_+%%+%+       _,%++%%T+_ _     _,+%+%%++% _,
-                    + +_+  _+        +++++ ++_        +++++++++         ++++++ ++       ,,++++++++      ,_,%%+++T++
-   __              _++++_+ ++       _+++++++++       __+T++++T+       _+++T+++T+       ,,,++T++T++      ,,,+T+T+T +
-   ,,,,            ,,,%_+  ___        +++++++++       +++++++++        +++++++          ,,%+++++++       ,,%%++++++
-  ,,,,,            _,,,,_  + R      _,,++++ +        _ +++    _       _ +++++  _       _ _%++_+__       ,,,+%++++_
-  ,,,,,            ,,,,,              ,  _,,,_            _   ,          _ _ ,,,          _ _ ,,,,_        _____ ,___
-  ,,x, _   ,,      _,,,,_           ,,,,,,, ,,       ,, ,,,,,,,,,     ,,,,,,,,,,,,,    , , ,,_,,,,,     ,,,,,,,,,,,,,,
-  ,,,,,,  ,,,      ,,x,,,,  ,       ,,,,,,,,,_,      ,,,,,,,,,,,_     ,,,,,,,,x,,,,    ,,,,,,,,,,,,,,   ,,,,,,, ,,,,,
-  y=76             y=75             y=74             y=73             y=72             y=71             y=70
-  ,,x,, %%%%%      ,,,,,  %%%   ,   ,_,,,%%%%%       __,,,%%%%%%%,,    _,,,,%%%%%%,,    _,,,,,%%%%,,,    ,,,,,  _%  ,,
-  ,,,,,__%X%%_,,   ,,x,,,%%%%   ,    ,,,,%%%% %%,     ,,,,%%%%%%%,,    ,,,,,%%%%%%,,    ,,,,,,%%%%,,,    ,,,,,, x %,,,
-  ,,x, _%%X%% ,,   ,,x,,,%%X%  ,,   ,,x,,%%%X%%_,,    ,x,,%X%X%%%,,   _,xxx,%XX%X%,,   _,xxx,,%XX%%,,   _,xx,xxxXx%,,,
-   ,x,,__%%% _,,   ,,,,,__% %% ,,    ,,,,%%%%%   ,    ,,,,%%%%%%%,,    ,,,,,%%%%%%,,    ,,,,,, %%%%,,    ,,,,,,,x%%,_,
-  ,,,,,_  _  _,,   ,,,,,  %_   ,,   __,,,%%%__%,,,    ,,,,%%%%%%%,      ,,,,%%%%%%     _,,,,,,%%%%%,    _,,,,,__x%%,
-  ,,,_ __ +_   ,    ,,_,_ _ _  ,,   _,__ _ _ _  ,,   _ _  _ ___  ,,   _ _ __ ___   _   _ _ __ __   __   _ _ __  t   __
-  ,_ ,+++ +   _,    _ , +++    ,,    _   + +    ,,   _     ++++  ,,   ,,          _,   ,, ,        ,,    ,,,    t   ,,
-  ,_,,+++++ + ,,    _ ,,+++++_  ,   ,_   ++++   ,,   ,_    _+ +_,,,   ,,,_      _,,,   ,,,_    _ _,,,   ,,,_    t _,,
-  _,x,%T+TT _  ,   _ x,,+T+T _ ,,   ,_x ,++TT _ ,,   ,,x  +++T _  ,     x     T _,,,   x,x,_  _T_ ,,x   ,xx,_  t*tt_,,
-  ,_,,%++++++_,_    _,,,++++_ _,,   ,_  _++++  _ ,   ,,  _++ +  __,   ,_  _     _,,,   ,,,,_   _ _ ,,   ,,,,_   t _,,,
-   ,,,+++++_  _      ,,,++++_  _,     _   +++_  _    ,_     ++_  _,   ,,     _ _ ,,,   ,,_      _ _,,   ,,,     x_  ,,
-  ________   __    ________   __    ___ ____   __    ___ _ ___   __   ___ _ _ _  ___   _ _   _ x  _,,   _       x  _ ,
-  ,,,,,,  ,,,,,,   ,,,,,,,,,,,,,_     ,,,,, ,,_, _       ,,_,,,_  _    _   _, , _  _    _      x _  ,    _x     _ __,,
-  ,,,,,,,,,,,,,,   ,,,,,,,,,,,,,      ,,,,,,,,,       ,, ,,,,,,        , ,,,,,,          ,,    x    _     x          _
-  y=69             y=68             y=67             y=66             y=65             y=64
-  _, ,, ,_x   ,,   _      _x        _       x        _ x     x        _ x     x          x     x
-    _,,_,_x   ,,     x   __   _,,     x    _   _       x    _   _            _   _                _
-  _ x_,x, xxx  ,   _xxx x    x xx   _xxx x    x x_   xx xxx    xxx_       xx    x          xx    x
-     ,,    _  __     x    _    ,,          _t    _          _t                t                t
-  ___,,, _x        _ x    _x        _ x    _t        _      _t                t                t
-    _ _   t   __       _   x    _     x     x          x     x          x     x          x     x
-    ,,        ,      _                x                x                x                x     x
-   ,,,      _ _,               _,     x         _                _                _
-  ,,x ttttt ttt,   __x_t_      t,    xxxxxxx    tx    xx t  x    tx    x  t  x    tx    x  t  x    tx
-  ,,,,    t _, ,      _      __,,     x        _,      x     x  __      x     x  _       x     x  _
-  ,,,     x_ ,,,           x   ,,     _     x   _      x     x          x     x          x     x
-  _       t  _,,   _ _        _,,   _ x        _ ,   _ x                x                x
-   _x     t  ___    _x     t  _,,     x     t  __            t  _             t                t
-               _                _                _
-
-
-forest centre tall_mangrove @6 | felled as mangrove | cut at 0 67 0 | own canopy 131, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -5..5 (left to right), z -4..5 (top to bottom)
-  y=74          y=73          y=72          y=71          y=70          y=69          y=68          y=67
-  ,,_,,,,,,,,     ,,,,,,_,,      ,,,, ,,,      ,,_,,,,_        x, , _             _             _             _
-  _    ,,__,,   _  ,,,,__,,   _  %,_,__,,   _  __%,__,_   _  __x___        __ ____        _  ___        _   _
-  _ ,+,   ,,,   _,++,,,+++,   _,_+++++++,   __++++++ ,,   _ +++x+_+     _  _ x+_           x _  _        x _  _
-  ,,,    _%%,   ,,++++ ++%,   ,,++++++++,     +++++++,_    ++++++++,_        +_ , _         _ _,,        t_  ,
-  ,,__++_+%%,   ,,+++++++T,   ,,+T++++T%,   _,++TT+T+,,   __+++TT++,,   x_   T++,,,   x_   T__ _,   xx  t*xxxxx
-  ,,_+   _%%,   ,,,++__++%,    ,+++++++,,     _++++++,,   _R_++++++,,   _ __ + +,,,   _ _      ,,   _ _  t    ,
-  ,, _    ,,,   , ,+++ ++%,   _,+++++++,,   __++++++,,,   __ _+++ ,,,   __ _ ++  ,,   __ _     ,,    _ _ _   ,,
-  ,,_      ,,   , _      _,   , _  _   ,,     _  _ _ ,,     _  _ __,,        x __,,        x __,,        x ____
-  ,,,,,     ,   ,,_,,,_ _,,     ,,, , _,,     _  ,  _,,    _   _  _,,    _   x __,,    _     __,_    _     __,,
-  ,,,,,   _,,   ,,,,,,  _,,   , ,,,,,  ,,     ,,,,  _,,   ,, ,,,  _,,   ,   _x ,_,,   ,,      _,,   _       _,,
-  y=66          y=65          y=64
-
-          _          _             t
-       x _  _        x _  _        x    _
-       x_  _         x_            x
-   xx_ttxt        xtt_xt        xt xxtt
-  _    t    _
-     _ t             x             x
-       x  __         x   _         x   _
-   _     __          t __          t
-            _
-
-
-forest centre tall_mangrove @6 | felled as mangrove | cut at 0 71 0 | own canopy 438, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -7..8 (left to right), z -3..5 (top to bottom)
-  y=88               y=87               y=86               y=85               y=84               y=83
-                                         _                  _          _       _     _    __      _     _    __
-    _+_               +++_     ++++      +_+++    ++         +++++ +_++++       + ++++_+++++         +++_++++__
-    ++ +             _+++++     +++_    _++++_+   _++++    _++++++ ++++++_    _  +++++ ++++++    _  ++++++++++_
-   +++++              +++++    + +++     ++T+++   +++++     +++T+++++++T++     ++++T+++++T+++     _  ++TT++T++++
-  _+   _             _+++++      ++     _+++++    +++++    _++++++++ +++++    _++++++++++++++        +++++++++,_
-    R                 +_+++    +___      +++ +    +_++      ++++++   +++++      ++++++  +++ +       _++++++++,
-                         _                  _                  _        _         _ _      _         _++ +_   _
-                                                                                                      %%%%+     ,
-                                                                                                      ,,,   _,,,
-  y=82               y=81               y=80               y=79               y=78               y=77
-   _     _   ___            _   ___            _ _ ___              _ __               _ ___ _      _     _   _ _
-          +++++            ++++ +       _     +  +         _%%_%%__%+ +       _ %%%%%_ +++_+_    _  %%%%%% +++ _
-      +_++++++__          _++++++__     %    _+ +   __     %%%%%%%++ ++__     %%%%%%%%++++++_    %%%%%%%%%+++++_
-       _+T+T+++ ,           TT++% ,,,   % %_  +T++ %,,,    %%%%_%%T++ %%,_,   %X%%%%%T%+++%+%_    X%%X%XT%++T++__
-        ++++_+_,,           +++_,,,,     %%%_+++++_,,,_,   %%%%%%%+%++%,,,,   %%%%%%%T%++++,,,   %%%%%%%%%+++++
-        +++++,,,,          ++++_,,,,,    _% _+++++ ,,x,,   %%%%%%+T++ ,,,,,   %%%%%%%%+++%,,,,   %X%%%%%%+++%+,
-       ++++__,,_,,        +++++_ ,,,,        ++T++_,,,,,   %%   +++_,_,,x,,   %%%_ +++,__,,,,    %%%% __+ ___ ,_,
-       +%%++_,,_,_        %%T%+_,,_ ,        ++%%,,,,,,,   ,,   ,,,,,,,,,,,   ,,_   ,,,,,,,x,,   ,,,,  ,_, ,,,,,,
-      _,,,,  _,,,        _,,,,,,,,, _       _, ,,,,,,,,,   _ _,_,,,,,,,,,,,   ,,,,_ ,,,,,,,,,,   ,,  _ ,,_,,,,x,,
-  y=76               y=75               y=74               y=73               y=72               y=71
-     _  % ____ _ _      _   %% ____ _   %  _ %%%%%____ _   _,,, %%%%%___ __   ,,,, %%X%%___ __   ,x,,_%%%%%  _ __
-  %%%%%%%%+%++++_    %%%%%%%%%+    _    %,,%%%%%%%%   _    ,,,,_%%X%%         ,x,,_%%%_%         ,x,,_%%%%%
-  %%%%%%%%%+++++_    %%%%%%%%%++++ _    %%%%%%%X%%%%_ _    %%%%%%%%%%% _ _    ,,,, %%%%%_ _      ,x ,   t    _
-  %X%X%X%T%%T+++__   %XX%X%%T%T+++ __   XX%X%%%TT%++  __   %XX%%%%T%%_   _    %X_%% %T ___       xXx   t*tttt_
-  %X%%%%%%%%+++_     %%%%%%%%%%++ _     %,,%%%%%%++  _     %%%%%%%%%%_  _     %%%%%% __ _  _      x__ _ t  _
-  %%%%%%%%%++++,_    ,,,,%%%++++ + _    ,x,,_%__+ +   _    ,,,,____+     _    ,_,, _ _      _    _x_, _ _
-  %%%%_ __ ___ ,,,   ,,,,_ __ ___ ,     ,,,,_ __ __,,,,,   ,x,,_ __ __ ,      ,,,,_  _  _  _,    ,,,,      _  _
-  ,,,      _ ,,,,,   ,,_     __  ,,,,   ,, ,  _ _  ,,,,,   ,,,,  _     ,,,,   ,x,,  _  _ ,,,,,   ,,,,  _  _
-  ,__   ,,_  ,,,,,   ,,_  , ,,_ ,,,,,   ,,,  ,,, , ,,x,_   ,,,, ,,,,_ ,,,,,   ,,,,  ,,_, ,,,,,   ,x,  _, __   ,,_
-  y=70               y=69               y=68               y=67               y=66               y=65
-  ,,,,_ %%%%_ _ __    ,,,_   %__  ___    ,  _ _   _  x         _ __  _  x           _x  _               x
-  ,,,,__%_           ,,, _  _ _          _     t     _      _     t     x      _     t            _     t
-  , ,    t    _             t                  t                        x                  x                  x
-  xxx _ tt   tt      x x__tt     t        xx t      t         x t      t         x t      t         x t      t
-   ___   t  _         ___   t  _         _ _                  _
-   x_  _ _            x_    t            x_    _            x_    x            x     x     x      x     x     x
-         _     _        _   t     _            x     _            x     x            t     x            t
-  _     _  _         _     _  _         _x    _x _         _x    _      x     _x                  x
-  ,x,_ _ __     ,_    x _ _ x_    _ _    x _ _ x_    x _      _ _  _    x _      _           _
-  y=64
-         x
-   _     t
-               x
-     x t      tx
-               x
-   x     x     x
-         t
-   x
-
-
-
 forest centre yellow_poplar @3 | felled as poplar | cut at 0 64 0 | own canopy 72, left 7, orphaned 2 (N 0, O 2, R 0)
   x -7..3 (left to right), z -7..5 (top to bottom)
   y=76          y=75          y=74          y=73          y=72          y=71          y=70          y=69
@@ -4004,45 +2929,43 @@ isolated acacia | felled as acacia | cut at 0 64 0 | own canopy 84, left 5, orph
 
 
 
-isolated azalea_tree | felled as azalea | cut at 0 64 0 | own canopy 81, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -6..2 (left to right), z -3..3 (top to bottom)
-  y=69        y=68        y=67        y=66        y=65        y=64
-
-     ++         ++++++      ++ + +         +
-    ++++++      ++++++       +++++        ++
-   ++++++      ++TTT++      +++T++        ++T+          T           *
-   +++++        ++++++       +++++         +
-    +++         +++++       ++ +++        R
-
-
-
-isolated azalea_tree | felled as azalea | cut at 0 64 0 | own canopy 96, left 3, orphaned 3 (N 0, O 0, R 3)
-  x -3..3 (left to right), z -6..3 (top to bottom)
-  y=70      y=69      y=68      y=67      y=66      y=65      y=64
-
-     + R      +        R ++
-    + +      +++++       +
-   ++++       +T++     ++++        +
-    ++++     ++T++     +++ +      ++++       +
-    ++       ++T++     ++T++      ++++     + +
-    ++       + +++     +++++      +T +     ++T++       T         *
-       R        +      +++++     +++++      + +
-                         +        +++       ++
-
-
-
-isolated azalea_tree | felled as azalea | cut at 0 64 0 | own canopy 103, left 4, orphaned 4 (N 0, O 1, R 3)
+isolated azalea_tree | felled as azalea | cut at 0 64 0 | own canopy 103, left 1, orphaned 1 (N 0, O 1, R 0)
   x -3..3 (left to right), z -6..3 (top to bottom)
   y=71      y=70      y=69      y=68      y=67      y=66      y=65      y=64
 
-    +  R     R ++         +
+    +  +     + ++         +
    ++++       +++      O ++       ++
    ++++      ++T++     +++++      ++++
-   +++ +      +T++     ++T++      ++++     + ++          R
+   +++ +      +T++     ++T++      ++++     + ++          +
     +++       ++       +++++      +T++     +++++       +
              +         +++++     +++++     ++T++      +T+        T         *
                        + ++      + +++      +++       +
                                              ++
+
+
+
+isolated azalea_tree | felled as azalea | cut at 0 64 0 | own canopy 67, left 2, orphaned 2 (N 0, O 2, R 0)
+  x -3..3 (left to right), z -5..2 (top to bottom)
+  y=69      y=68      y=67      y=66      y=65      y=64
+
+     +       +++ O      + O
+    ++++      ++++     +++++      ++
+   ++++       +T++     ++++        + +
+   + + +     ++T++     ++T++      ++
+      ++     +++++     ++ +       +T+        T         *
+       +     + +        +++        +
+
+
+
+isolated azalea_tree | felled as azalea | cut at 0 64 0 | own canopy 78, left 4, orphaned 4 (N 0, O 4, R 0)
+  x -3..5 (left to right), z -3..3 (top to bottom)
+  y=70        y=69        y=68        y=67        y=66        y=65        y=64
+
+     ++         ++++ +      ++++          ++
+     +++        ++++        +++++O       ++         ++
+     +++ +      ++TT+       ++T++O     ++T++        +T           T           *
+      ++        ++++       ++++++O     ++++           +
+                  +++       +++++O     ++          + +
 
 
 
@@ -4220,57 +3143,6 @@ isolated cherry_bees_005 | felled as cherry | cut at 0 64 0 | own canopy 370, le
     +++++   +  ++++               +
 
 
-
-
-isolated mangrove | felled as mangrove | cut at 0 65 0 | own canopy 92, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -3..3 (left to right), z -4..3 (top to bottom)
-  y=70      y=69      y=68      y=67      y=66      y=65      y=64
-                        _         __        ___       ___       ___
-   _+++      _++++     _++       _++++_    _  ++_    _    _    _    _
-   ++        +++++     +++++     +++++      ++_
-   +++++     +++++     ++T++     ++++      ++_+_      _t__       t _
-   +++++      ++++     ++T++     ++T+       +T_      _t*t      tttt
-    +++      ++++     _+ ++     _+ +++    _  +      _  t      _  t
-     +_       ++_        +_R        _         _
-
-
-
-isolated mangrove | felled as mangrove | cut at 0 67 0 | own canopy 163, left 3, orphaned 3 (N 0, O 0, R 3)
-  x -5..4 (left to right), z -4..5 (top to bottom)
-  y=73         y=72         y=71         y=70         y=69         y=68         y=67         y=66         y=65
-
-                    _            _            _ _          ___         _____        _ ___        _____        _t_ _
-                    + +          ++ +        +++++       _+++++       _+++ +       __++ _       __ _ _       __t  _
-     R_+ +        _++ +        _  ++        _+_+++       _+++++       ++_+++_       +t+++_        t   _        t   _
-      ++         _++++_       _++T+++      _ +T+++      _++TT++      _+_T+++      _ t*t       _ttttt       tt   t
-     +++           ++++        + ++++       ++++++       ++++++       ++T+++_       +t+++_            _            _
-         R_        +++__      _+++_+_      _+++++_      _++T++_      _++_++_      _++t++_      _  t  _      _  t  _
-                               _+++         +++++        +++++       _++++        __++ +       __           __
-                               R__           ++_+       _+++++       _+ +++       __+ +        _            _
-                                              _ _          _ _          _ _          ___          ___           _
-  y=64
-
-      _t  _
-      _   _
-           _
-   t    t
-           _
-       t  _
-    __
-    _
-        _
-
-
-isolated mangrove | felled as mangrove | cut at 0 66 0 | own canopy 100, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -3..4 (left to right), z -3..3 (top to bottom)
-  y=70       y=69       y=68       y=67       y=66       y=65       y=64
-                   _     _ _  _     _ _  _     _ _  _     _ _  _     _ _
-    ++        + _+ +    _++++++    __++ +     __++++     __++++     __
-   +++ +       ++++      _+++++     _ ++++     _+t++      _ t +      _ t
-    ++_       + ++++_     +T+++_     _TT+ _     t*t++_     tttt _     t  t
-    ++++_     +++++_      +++++      +_+++     _+t++      _ t++      _ t
-    +++        + ++      R ++++      ++++        +         ++++
-                                        _          _         __         __
 
 
 isolated orange_poplar | felled as poplar | cut at 0 64 0 | own canopy 557, left 60, orphaned 60 (N 0, O 60, R 0)
@@ -4971,137 +3843,6 @@ isolated red_poplar_leaf_litter | felled as poplar | cut at 0 64 0 | own canopy 
                                            _
 
 
-
-
-
-isolated tall_mangrove | felled as mangrove | cut at 0 69 0 | own canopy 458, left 4, orphaned 4 (N 0, O 0, R 4)
-  x -6..8 (left to right), z -6..5 (top to bottom)
-  y=84              y=83              y=82              y=81              y=80              y=79
-
-
-
-                                                               _                 _                 _
-                            _+++++            _ ++++         ++++++++         ++++_++_ R      +  ++++++_ _
-            ++                ++++            ++++++        _+++++++          +++++++++      +  ++++++_
-           +++_R              +++             +++T++       _++++++T+++       _+++++T++++     _++++T+T++  _
-             +              _+++++            _+++++        +_+ ++++++        _+ +++++        +++ +++++
-               R             ++++              + +++_        +++++++  _       R_++++++  _      + _++++_   _
-                                                  _                 _               _ _               _ _
-
-
-  y=78              y=77              y=76              y=75              y=74              y=73
-
-
-
-      _ __              _ __           _  _ _            _  _ _    _       _  _ _    _       _         _
-   ++++ ++ + _        + +++    _       +++++     _         ++++++ ++_        +++  ++++_          ++++++++
-  _++++ +++++       _++++++__+        _+++++++          _  ++++ +++_      _   +++++++++_         ++++++++_
-   _++++TT+++        ++T++T++          +++T+T             +++TT ++++_         ++T++++++         _+T++TT++
-   +++++++++         +++++++           +++++++            ++_+   +++_         _++++++++         _ +++++++_
-   ++++++++__   _     ++++++  _        ++++_    _       _+++++++  +       _   + + _++++_    _    ++++++++_
-            _ _         _     _           _     _           __                __                ____
-
-
-  y=72              y=71              y=70              y=69              y=68              y=67
-
-                                                                                                  _
-                                                                                _                 t
-   _         _            _    _           __                __                __                _t
-        ++++++_           ++++++_          + +++  _          _t+    _           t     _           t     _
-       ++++++++_         ++++++++_         +++++ _ _          t_ _               _                 _
-       +TTTT+++          +TTT+++_          _TT++  _          t*t    _        _ tttt   _        ttt  t   _
-      _++++++++_        _+++++++__        _++++    _         +t++    _          t
-  _     ++++++ _    _     ++++++ _         _++++   _         _+ _              _t _              _t _
-      ____              ____              _ __                __                                  _
-
-
-  y=66              y=65              y=64
-
-        t                 t                 t
-        t                 t                 t
-       _
-
-         _                 _
-     t    t            t    t            t    tt
-
-       _t _              _  _
-        t                 t                 t
-                                            t
-
-
-
-isolated tall_mangrove | felled as mangrove | cut at 0 71 0 | own canopy 256, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -6..4 (left to right), z -3..8 (top to bottom)
-  y=83          y=82          y=81          y=80          y=79          y=78          y=77          y=76
-                                                                _             _             _             _
-                                                              + +           +_+           +_++           _
-                                                              _+++          +++++         ++++           +_+
-                                                               +++_         +++++         ++T +         ++T++
-                                      _         _+ +_         +++++         +++++         ++T++        _+++++
-                     _            +_+ +_        +++++_        +++++_        ++T++_         ++++_        ++T++
-          +          ++_+_        +++++_        +++++_        ++T++_        +++++_        ++T++_       _+++++_
-        _+          ++++_         +++++         ++T++        _+++++        _++T++        __++++        _  + +_
-       ++++         +++++         ++T++         +++++         ++T++         +++++         +++++           ++_
-       +  _         +++++        _+++++        _+++++        _+++++_       _++++__       _+ ++__            __
-       +++           ++            ++++         +++ +         _+++          _++ R         __+_          __ _
-                                                                             _             __            __
-  y=75          y=74          y=73          y=72          y=71          y=70          y=69          y=68
-        _             _
-       _             _
-       ++++_         _+  _         _   _         _   _         _t  _         _t             t             t
-     _++T++        _ +T_+        _  T          ___T_         ttt*t        _t  tt        tt   t_       t    tt
-     _+ T++        _ +++_        _    _        _  _ _           t _           t _           t
-      ++++         _+_+ +_       _ _   _       _ _   _       _ _   _       _ _   _          t             t
-     _+++++_       _+ _+ _       _  _  _       _  _  _          _             _
-     _ __ __         __  _         __  _         __  _         __
-        _
-          __            _             _
-      __ _           _ _           _ _
-       __            __             _
-  y=67          y=66          y=65          y=64
-
-
-        t             t             t             t
-   tt     t      tt     t      tt     tt     tt     tt
-
-        t             t             t             t
-                                    _             t
-
-
-
-
-
-
-
-isolated tall_mangrove | felled as mangrove | cut at 0 69 0 | own canopy 194, left 1, orphaned 1 (N 0, O 0, R 1)
-  x -4..6 (left to right), z -7..5 (top to bottom)
-  y=78          y=77          y=76          y=75          y=74          y=73          y=72          y=71
-
-
-
-
-                                    _             _           _ _           _ _           _ _           _
-        +_        _ ++++++_     _ ++++++_     _  +++++_    +_++++   _    +_+++ _  _     +++  _        _+   _
-        ++++      +++ +_++      ++++ +++      ++_+++++      ++++++       +++++_+_      ++++   _       +++   _
-       _++_       _ ++++++      +++++T++_     ++T+T+++_    +++TT+++__    ++TT++_  _    +++T+ _  _      +T  _
-       +++ R       ++++++        +++++++      +++++++_     +++++++__     +++++++__     ++++   __     ++ _   __
-       _+          +++++++      ++ +++++       +++++++_    +++++++  _    +++++    _    + +++    _    _+_+     _
-                         _           _ _           _ _      _    _ _      _    _ _      _    _ _      _      _
-
-
-  y=70          y=69          y=68          y=67          y=66          y=65          y=64
-
-                                                _             t             t             t
-                    _             t             t             t             t             t
-                    _             t
-      _                           t
-    _    _        _ _  _        _ t           _
-          _         t   _         t
-     _T_ _         t*t _        _ttt_         tt tt_       tt   tt       t     t_      t     tt
-          _         t             t             t
-     _             _             _             _t
-    _                                           t             t             t             t
-                                                                            t             t
 
 
 

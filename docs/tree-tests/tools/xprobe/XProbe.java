@@ -28,6 +28,7 @@ public class XProbe extends JavaPlugin {
     private void go() {
         File dir = getDataFolder();
         World world = Bukkit.getWorlds().get(0);
+        Map<String, long[]> timing = new TreeMap<>(); // config -> count, total ns, max ns (detect-only lines)
         try (PrintWriter out = new PrintWriter(new FileWriter(new File(dir, "actual.txt")))) {
             for (String line : Files.readAllLines(new File(dir, "cuts.txt").toPath())) {
                 if (line.trim().isEmpty()) continue;
@@ -41,8 +42,11 @@ public class XProbe extends JavaPlugin {
                 }
                 if (cut == null) { out.println(id + " GONE"); continue; }
                 DetectedTree d = null;
+                long t0 = System.nanoTime();
                 List<Tree> trees = TimberUtil.detectTree(cut);
                 if (trees != null) for (Tree t : trees) { d = TimberUtil.detectTree(cut, t); if (d != null) break; }
+                long dt = System.nanoTime() - t0;
+                if (!clear) for (String k : new String[]{d == null ? "NONE" : d.tree.name, "ALL"}) { long[] a = timing.computeIfAbsent(k, x -> new long[3]); a[0]++; a[1] += dt; a[2] = Math.max(a[2], dt); }
                 out.println(id + " " + cut.getX() + "," + cut.getY() + "," + cut.getZ() + " " + (d == null ? "NONE" : d.tree.name + " logs " + fmt(d.logs) + " leaves " + fmt(d.leaves)));
                 if (clear) {
                     if (d != null) {
@@ -55,6 +59,9 @@ public class XProbe extends JavaPlugin {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        try (PrintWriter t = new PrintWriter(new FileWriter(new File(dir, "timing.txt")))) {
+            timing.forEach((k, a) -> t.printf(Locale.ROOT, "%-16s cuts %5d  avg %7.3f ms  max %7.2f ms%n", k, a[0], a[1] / 1e6 / a[0], a[2] / 1e6));
+        } catch (IOException e) { e.printStackTrace(); }
         getLogger().info("XPROBE DONE");
         Bukkit.shutdown();
     }
