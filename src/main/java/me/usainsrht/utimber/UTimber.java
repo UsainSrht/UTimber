@@ -21,6 +21,7 @@ public final class UTimber extends JavaPlugin {
     public Set<Tree> trees;
     public boolean debug;
     private MorePaperLib morePaperLib;
+    private PlayerData playerData;
 
     @Override
     public void onEnable() {
@@ -31,6 +32,9 @@ public final class UTimber extends JavaPlugin {
 
         saveDefaultConfig();
         loadConfig();
+
+        playerData = new PlayerData(this);
+        playerData.load();
 
         getServer().getPluginManager().registerEvents(new BreakListener(), this);
         getServer().getPluginManager().registerEvents(new FallingBlockListener(), this);
@@ -52,6 +56,7 @@ public final class UTimber extends JavaPlugin {
         reloadConfig();
 
         loadConfig();
+        playerData.load();
     }
 
     public void loadConfig() {
@@ -80,29 +85,18 @@ public final class UTimber extends JavaPlugin {
      * @return whether timber is enabled for the player.
      */
     public boolean isTimberEnabled(org.bukkit.entity.Player player) {
-        return !getConfig().getStringList("timber_disabled").contains(player.getUniqueId().toString());
+        return !playerData.isTimberDisabled(player.getUniqueId());
     }
 
     /**
-     * Enables or disables timber for the given player.
+     * Enables or disables timber for the given player. Stored in players.yml.
      */
     public void setTimberEnabled(org.bukkit.entity.Player player, boolean enabled) {
-        String uuid = player.getUniqueId().toString();
-        java.util.List<String> disabledList = getConfig().getStringList("timber_disabled");
+        playerData.setTimberDisabled(player.getUniqueId(), !enabled);
+    }
 
-        if (enabled) {
-            if (disabledList.remove(uuid)) {
-                getConfig().set("timber_disabled", disabledList);
-                saveConfig();
-            }
-            return;
-        }
-
-        if (!disabledList.contains(uuid)) {
-            disabledList.add(uuid);
-            getConfig().set("timber_disabled", disabledList);
-            saveConfig();
-        }
+    public PlayerData playerData() {
+        return playerData;
     }
 
 

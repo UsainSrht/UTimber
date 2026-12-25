@@ -3,9 +3,6 @@ crouch_disable: true
 # Action bar warning shown when starting to break a potential tree while crouching. Leave empty to disable.
 crouch_warning_message: "&eTimber is disabled while sneaking"
 
-# Players listed here have timber disabled.
-timber_disabled: []
-
 tree_falling_damage: true
 
 damage_tool_by_log_count: false
