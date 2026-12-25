@@ -3,10 +3,14 @@ package me.usainsrht.utimber.model;
 import me.usainsrht.utimber.TimberUtil;
 import me.usainsrht.utimber.UTimber;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 
+import java.util.ArrayDeque;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import static me.usainsrht.utimber.TimberUtil.isLeaf;
@@ -62,11 +66,13 @@ public class TreeDetector {
     public void start() {
         if (tree.largeLog) {
             // determine where the base log in 2x2 large log
+            Block level = TimberUtil.largeLogLevel(baseBlock, tree);
+            if (level == null) level = baseBlock;
             Tree.Part[] relativeBlocks = new Tree.Part[4];
-            relativeBlocks[0] = visit(baseBlock.getRelative(BlockFace.EAST));
-            relativeBlocks[1] = visit(baseBlock.getRelative(BlockFace.SOUTH));
-            relativeBlocks[2] = visit(baseBlock.getRelative(BlockFace.WEST));
-            relativeBlocks[3] = visit(baseBlock.getRelative(BlockFace.NORTH));
+            relativeBlocks[0] = visit(level.getRelative(BlockFace.EAST));
+            relativeBlocks[1] = visit(level.getRelative(BlockFace.SOUTH));
+            relativeBlocks[2] = visit(level.getRelative(BlockFace.WEST));
+            relativeBlocks[3] = visit(level.getRelative(BlockFace.NORTH));
             otherLogsBlockFaces = new HashSet<>();
             if (relativeBlocks[0] == Tree.Part.LOG && relativeBlocks[1] == Tree.Part.LOG) {
                 largeLogBaseFace = BlockFace.NORTH_WEST;
@@ -188,6 +194,76 @@ public class TreeDetector {
         }
     }
 
+    public static final int[][] FACES = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+    // vanilla leaves decay beyond this many leaf steps from a log
+    public static final int LEAF_SUPPORT_DISTANCE = 6;
+
+    /**
+     * leaves touching a neighbouring tree belong to whichever trunk is closer through the leaves, like vanilla leaf
+     * decay distance. drop the leaves that are at least as close to a log of the same kind that is not being felled
+     * (a neighbouring tree, or a branch out of reach). only this tree's own log and leaf types count
+     */
+    void dropNeighbourLeaves() {
+        // every leaf within reach of a collected leaf, and the logs touching them that are not felled
+        Map<Block, Integer> region = new HashMap<>();
+        Set<Block> otherLogs = new HashSet<>();
+        ArrayDeque<Block> queue = new ArrayDeque<>();
+        for (Block leaf : leaves) {
+            region.put(leaf, 0);
+            queue.add(leaf);
+        }
+        while (!queue.isEmpty()) {
+            Block block = queue.poll();
+            int depth = region.get(block);
+            for (int[] face : FACES) {
+                Block next = block.getRelative(face[0], face[1], face[2]);
+                if (region.containsKey(next) || otherLogs.contains(next)) continue;
+                Material type = next.getType();
+                if (tree.logs.contains(type)) {
+                    if (!logs.contains(next)) otherLogs.add(next);
+                } else if (depth < LEAF_SUPPORT_DISTANCE - 1 && tree.leaves.contains(type)) {
+                    region.put(next, depth + 1);
+                    queue.add(next);
+                }
+            }
+        }
+        if (otherLogs.isEmpty()) return;
+
+        Map<Block, Integer> otherDistance = distances(otherLogs, region, LEAF_SUPPORT_DISTANCE);
+        Map<Block, Integer> ownDistance = distances(logs, region, Integer.MAX_VALUE);
+        leaves.removeIf(leaf -> {
+            Integer other = otherDistance.get(leaf);
+            return other != null && other <= ownDistance.getOrDefault(leaf, Integer.MAX_VALUE);
+        });
+    }
+
+    /** leaf steps from the given logs to every block of the region, up to maxDistance */
+    static Map<Block, Integer> distances(Set<Block> sources, Map<Block, Integer> region, int maxDistance) {
+        Map<Block, Integer> distance = new HashMap<>();
+        ArrayDeque<Block> queue = new ArrayDeque<>();
+        for (Block source : sources) {
+            for (int[] face : FACES) {
+                Block next = source.getRelative(face[0], face[1], face[2]);
+                if (region.containsKey(next) && !distance.containsKey(next)) {
+                    distance.put(next, 1);
+                    queue.add(next);
+                }
+            }
+        }
+        while (!queue.isEmpty()) {
+            Block block = queue.poll();
+            int d = distance.get(block);
+            if (d >= maxDistance) continue;
+            for (int[] face : FACES) {
+                Block next = block.getRelative(face[0], face[1], face[2]);
+                if (!region.containsKey(next) || distance.containsKey(next)) continue;
+                distance.put(next, d + 1);
+                queue.add(next);
+            }
+        }
+        return distance;
+    }
+
     public DetectedTree result() {
         if (logs.size() < tree.minLogs) {
             if (UTimber.instance.debug) Bukkit.broadcastMessage("min logs not met: " + logs.size() + " < " + tree.minLogs + " " + tree.name);
@@ -229,6 +305,7 @@ public class TreeDetector {
                         .orElse(b.getType()));
             }, (long)(i++ * 0.5));
         }*/
+        if (detectedTree == null && tree.protectNeighbourLeaves) dropNeighbourLeaves();
         return detectedTree != null ? detectedTree : (detectedTree = new DetectedTree(logs, leaves, tree, otherLogsBlockFaces));
     }
 

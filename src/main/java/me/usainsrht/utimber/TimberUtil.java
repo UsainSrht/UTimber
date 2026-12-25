@@ -27,19 +27,7 @@ public class TimberUtil {
         List<Tree> trees = UTimber.instance.trees.stream()
                 .filter(t -> t.logs.contains(baseBlock.getType()))
                 .filter(t -> {
-                    if (t.largeLog) {
-                        Block north = baseBlock.getRelative(BlockFace.NORTH);
-                        Block south = baseBlock.getRelative(BlockFace.SOUTH);
-                        Block east = baseBlock.getRelative(BlockFace.EAST);
-                        Block west = baseBlock.getRelative(BlockFace.WEST);
-
-                        if (isLog(north, t) && isLog(east, t)) return true;
-                        if (isLog(north, t) && isLog(west, t)) return true;
-                        if (isLog(south, t) && isLog(east, t)) return true;
-                        if (isLog(south, t) && isLog(west, t)) return true;
-
-                        return false;
-                    }
+                    if (t.largeLog) return largeLogLevel(baseBlock, t) != null;
                     return true;
                 })
                 .sorted(
@@ -111,6 +99,24 @@ public class TimberUtil {
             }
         }, () -> {
         }, 1L, 1L);
+    }
+
+    // on uneven ground one corner of a 2x2 trunk can start higher than the others
+    public static final int LARGE_LOG_RISE = 2;
+
+    /**
+     * the block of the broken column where the 2x2 trunk pattern is found: the broken block itself,
+     * or up to LARGE_LOG_RISE blocks above it. null if the column is not part of a 2x2 trunk
+     */
+    public static Block largeLogLevel(Block baseBlock, Tree tree) {
+        for (int dy = 0; dy <= LARGE_LOG_RISE; dy++) {
+            Block block = baseBlock.getRelative(0, dy, 0);
+            if (!isLog(block, tree)) return null;
+            boolean northOrSouth = isLog(block.getRelative(BlockFace.NORTH), tree) || isLog(block.getRelative(BlockFace.SOUTH), tree);
+            boolean eastOrWest = isLog(block.getRelative(BlockFace.EAST), tree) || isLog(block.getRelative(BlockFace.WEST), tree);
+            if (northOrSouth && eastOrWest) return block;
+        }
+        return null;
     }
 
     public static boolean isLog(Block block, Tree tree) {

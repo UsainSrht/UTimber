@@ -23,6 +23,7 @@ public class Tree {
     public boolean separateLeaves;
     public boolean diagonalLeaves;
     public boolean ignorePersistentLeaves;
+    public boolean protectNeighbourLeaves;
 
     public Tree(String name, ConfigurationSection config) {
         this.name = name;
@@ -40,6 +41,7 @@ public class Tree {
         separateLeaves = config.getBoolean("separate_leaves", false);
         diagonalLeaves = config.getBoolean("diagonal_leaves", false);
         ignorePersistentLeaves = config.getBoolean("ignore_persistent_leaves", true);
+        protectNeighbourLeaves = config.getBoolean("protect_neighbour_leaves", true);
     }
 
     public enum Part {
