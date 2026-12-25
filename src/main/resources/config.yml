@@ -43,14 +43,15 @@ tree:
       - OAK_LEAVES
     sapling: OAK_SAPLING
     log_distance_x: 0
-    log_distance_y: 6
+    log_distance_y: 7
     large_log: false
-    leaf_distance_x: 2
+    leaf_distance_x: 3
     leaf_distance_y: 4
     min_logs: 4
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   fancy_oak:
     logs:
       - OAK_LOG
@@ -58,15 +59,16 @@ tree:
     leaves:
       - OAK_LEAVES
     sapling: OAK_SAPLING
-    log_distance_x: 4
+    log_distance_x: 5
     log_distance_y: 12
     large_log: false
     leaf_distance_x: 4
     leaf_distance_y: 6
-    min_logs: 9
+    min_logs: 6
     min_leaves: 24
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   azalea:
     logs:
       - OAK_LOG
@@ -84,6 +86,7 @@ tree:
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   birch:
     logs:
       - BIRCH_LOG
@@ -92,7 +95,7 @@ tree:
       - BIRCH_LEAVES
     sapling: BIRCH_SAPLING
     log_distance_x: 0
-    log_distance_y: 9
+    log_distance_y: 12
     large_log: false
     leaf_distance_x: 2
     leaf_distance_y: 3
@@ -100,6 +103,7 @@ tree:
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   spruce:
     logs:
       - SPRUCE_LOG
@@ -116,6 +120,7 @@ tree:
     min_leaves: 8
     separate_leaves: true
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   acacia:
     logs:
       - ACACIA_LOG
@@ -132,6 +137,7 @@ tree:
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   jungle:
     logs:
       - JUNGLE_LOG
@@ -148,6 +154,7 @@ tree:
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   dark_oak:
     logs:
       - DARK_OAK_LOG
@@ -155,7 +162,7 @@ tree:
     leaves:
       - DARK_OAK_LEAVES
     sapling: DARK_OAK_SAPLING
-    log_distance_x: 2
+    log_distance_x: 3
     log_distance_y: 10
     large_log: true
     leaf_distance_x: 6
@@ -164,6 +171,7 @@ tree:
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   cherry:
     logs:
       - CHERRY_LOG
@@ -171,7 +179,7 @@ tree:
     leaves:
       - CHERRY_LEAVES
     sapling: CHERRY_SAPLING
-    log_distance_x: 4
+    log_distance_x: 5
     log_distance_y: 10
     large_log: false
     leaf_distance_x: 7
@@ -180,6 +188,7 @@ tree:
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   pale_oak:
     logs:
       - PALE_OAK_LOG
@@ -196,6 +205,7 @@ tree:
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   poplar:
     logs:
       - POPLAR_LOG
@@ -214,6 +224,7 @@ tree:
     min_leaves: 24
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   large_spruce:
     logs:
       - SPRUCE_LOG
@@ -230,6 +241,7 @@ tree:
     min_leaves: 9
     separate_leaves: false
     diagonal_leaves: true
+    ignore_persistent_leaves: true
   large_jungle:
     logs:
       - JUNGLE_LOG
@@ -242,10 +254,11 @@ tree:
     large_log: true
     leaf_distance_x: 9
     leaf_distance_y: 3
-    min_logs: 40
+    min_logs: 30
     min_leaves: 9
     separate_leaves: false
     diagonal_leaves: true
+    ignore_persistent_leaves: true
   red_mushroom:
     logs:
       - MUSHROOM_STEM
@@ -253,7 +266,7 @@ tree:
       - RED_MUSHROOM_BLOCK
     sapling: red_mushroom
     log_distance_x: 0
-    log_distance_y: 10
+    log_distance_y: 13
     large_log: false
     leaf_distance_x: 2
     leaf_distance_y: 5
@@ -261,6 +274,7 @@ tree:
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: true
+    ignore_persistent_leaves: true
   brown_mushroom:
     logs:
       - MUSHROOM_STEM
@@ -268,7 +282,7 @@ tree:
       - BROWN_MUSHROOM_BLOCK
     sapling: brown_mushroom
     log_distance_x: 0
-    log_distance_y: 10
+    log_distance_y: 13
     large_log: false
     leaf_distance_x: 3
     leaf_distance_y: 0
@@ -276,6 +290,7 @@ tree:
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true
   warped_fungus:
     logs:
       - warped_stem
@@ -284,14 +299,15 @@ tree:
       - shroomlight
     sapling: warped_fungus
     log_distance_x: 0
-    log_distance_y: 12
+    log_distance_y: 25
     large_log: false
     leaf_distance_x: 3
-    leaf_distance_y: 8
+    leaf_distance_y: 14
     min_logs: 4
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: true
+    ignore_persistent_leaves: true
   crimson_fungus:
     logs:
       - crimson_stem
@@ -300,14 +316,15 @@ tree:
       - shroomlight
     sapling: crimson_fungus
     log_distance_x: 0
-    log_distance_y: 12
+    log_distance_y: 25
     large_log: false
     leaf_distance_x: 3
-    leaf_distance_y: 8
+    leaf_distance_y: 14
     min_logs: 4
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: true
+    ignore_persistent_leaves: true
   large_crimson_fungus:
     logs:
       - crimson_stem
@@ -316,14 +333,32 @@ tree:
       - shroomlight
     sapling: crimson_fungus
     log_distance_x: 2
-    log_distance_y: 12
+    log_distance_y: 25
     large_log: false
     leaf_distance_x: 4
-    leaf_distance_y: 8
+    leaf_distance_y: 14
     min_logs: 24
     min_leaves: 12
     separate_leaves: false
     diagonal_leaves: true
+    ignore_persistent_leaves: true
+  large_warped_fungus:
+    logs:
+      - warped_stem
+    leaves:
+      - warped_wart_block
+      - shroomlight
+    sapling: warped_fungus
+    log_distance_x: 2
+    log_distance_y: 25
+    large_log: false
+    leaf_distance_x: 4
+    leaf_distance_y: 14
+    min_logs: 24
+    min_leaves: 12
+    separate_leaves: false
+    diagonal_leaves: true
+    ignore_persistent_leaves: true
   mangrove:
     logs:
       - mangrove_roots
@@ -343,3 +378,4 @@ tree:
     min_leaves: 24
     separate_leaves: false
     diagonal_leaves: false
+    ignore_persistent_leaves: true

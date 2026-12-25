@@ -22,6 +22,7 @@ public class Tree {
     public int minLeaves;
     public boolean separateLeaves;
     public boolean diagonalLeaves;
+    public boolean ignorePersistentLeaves;
 
     public Tree(String name, ConfigurationSection config) {
         this.name = name;
@@ -38,6 +39,7 @@ public class Tree {
         minLeaves = config.getInt("min_leaves", 12);
         separateLeaves = config.getBoolean("separate_leaves", false);
         diagonalLeaves = config.getBoolean("diagonal_leaves", false);
+        ignorePersistentLeaves = config.getBoolean("ignore_persistent_leaves", true);
     }
 
     public enum Part {

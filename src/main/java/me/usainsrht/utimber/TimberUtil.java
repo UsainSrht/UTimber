@@ -6,6 +6,8 @@ import me.usainsrht.utimber.model.TreeDetector;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.type.Leaves;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.FallingBlock;
 import org.bukkit.inventory.ItemStack;
@@ -116,7 +118,13 @@ public class TimberUtil {
     }
 
     public static boolean isLeaf(Block block, Tree tree) {
-        return tree.leaves.contains(block.getType());
+        if (!tree.leaves.contains(block.getType())) return false;
+        // player-placed leaves are persistent, natural ones are not
+        if (tree.ignorePersistentLeaves) {
+            BlockData data = block.getBlockData();
+            if (data instanceof Leaves && ((Leaves) data).isPersistent()) return false;
+        }
+        return true;
     }
 
     public static boolean isTimberTool(Material material) {
